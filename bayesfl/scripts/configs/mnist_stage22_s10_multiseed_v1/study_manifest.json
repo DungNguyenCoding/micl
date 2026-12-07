@@ -1,0 +1,103 @@
+{
+  "study": "mnist_stage22_s10_multiseed_v1",
+  "budget_bytes": 2021090400,
+  "seed0_reused": true,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "ratios": [
+    0.75,
+    0.25,
+    0.05
+  ],
+  "jobs": [
+    {
+      "key": "fola_dense",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "dense",
+      "ratio": 1.0,
+      "rounds": 150,
+      "round_bytes": 13473936
+    },
+    {
+      "key": "fedavg_dense",
+      "gpu": 1,
+      "method": "fedavg",
+      "rule": "dense",
+      "ratio": 1.0,
+      "rounds": 300,
+      "round_bytes": 6736968
+    },
+    {
+      "key": "kl_global_local_keep0p75",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "kl_global_local",
+      "ratio": 0.75,
+      "round_bytes": 10466456,
+      "rounds": 193
+    },
+    {
+      "key": "random_keep0p75",
+      "gpu": 1,
+      "method": "fola",
+      "rule": "random",
+      "ratio": 0.75,
+      "round_bytes": 10466456,
+      "rounds": 193
+    },
+    {
+      "key": "kl_global_local_keep0p25",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "kl_global_local",
+      "ratio": 0.25,
+      "round_bytes": 4050296,
+      "rounds": 498
+    },
+    {
+      "key": "random_keep0p25",
+      "gpu": 1,
+      "method": "fola",
+      "rule": "random",
+      "ratio": 0.25,
+      "round_bytes": 4050296,
+      "rounds": 498
+    },
+    {
+      "key": "kl_global_local_keep0p05",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "kl_global_local",
+      "ratio": 0.05,
+      "round_bytes": 1483896,
+      "rounds": 1362
+    },
+    {
+      "key": "random_keep0p05",
+      "gpu": 1,
+      "method": "fola",
+      "rule": "random",
+      "ratio": 0.05,
+      "round_bytes": 1483896,
+      "rounds": 1362
+    }
+  ],
+  "gpu_rounds_per_seed": {
+    "0": 2203,
+    "1": 2353
+  },
+  "templates": {
+    "fola": "scripts/configs/mnist_stage18_fola_noclip_cnn/run_mnist_stage18_cnn16_32_fola_noclip_fixed1c_s10_n20_seed0_e5_b10_lr0p10_lam0p01_r200.yaml",
+    "fedavg": "scripts/configs/mnist_stage23_recovery/run_mnist_stage23_cnn16_32_fixed1c_s10_n20_fedavg_clip_seed0_e5_b10_lr0p10_r400.yaml"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "study": "mnist_stage22_s10_missing_ratios_v1",
+  "source_study": "mnist_stage22_s10_multiseed_v1",
+  "source_manifest_sha256": "3b6a826665a76464fb2b69cdf8066359bf4706cb9b5004437b20ae7797116a94",
+  "budget_bytes": 2021090400,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "ratios": [
+    0.5,
+    0.1
+  ],
+  "jobs": [
+    {
+      "key": "kl_global_local_keep0p50",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "kl_global_local",
+      "ratio": 0.5,
+      "round_bytes": 7258296,
+      "rounds": 278
+    },
+    {
+      "key": "random_keep0p50",
+      "gpu": 1,
+      "method": "fola",
+      "rule": "random",
+      "ratio": 0.5,
+      "round_bytes": 7258296,
+      "rounds": 278
+    },
+    {
+      "key": "kl_global_local_keep0p10",
+      "gpu": 0,
+      "method": "fola",
+      "rule": "kl_global_local",
+      "ratio": 0.1,
+      "round_bytes": 2125496,
+      "rounds": 950
+    },
+    {
+      "key": "random_keep0p10",
+      "gpu": 1,
+      "method": "fola",
+      "rule": "random",
+      "ratio": 0.1,
+      "round_bytes": 2125496,
+      "rounds": 950
+    }
+  ],
+  "note": "Only r=.50/.10 KL and random. Uses source seed partitions and scientific defaults."
+}
