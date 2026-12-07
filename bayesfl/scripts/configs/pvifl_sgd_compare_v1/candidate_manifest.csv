@@ -1,0 +1,7 @@
+dataset,candidate,optimizer,lr,config
+mnist,sgd01,sgd,0.0001,scripts/configs/pvifl_sgd_compare_v1/mnist/sgd01.yaml
+mnist,sgd02,sgd,0.0005,scripts/configs/pvifl_sgd_compare_v1/mnist/sgd02.yaml
+mnist,sgd03,sgd,0.001,scripts/configs/pvifl_sgd_compare_v1/mnist/sgd03.yaml
+cifar10_f0p5,sgd01,sgd,0.001,scripts/configs/pvifl_sgd_compare_v1/cifar10_f0p5/sgd01.yaml
+cifar10_f0p5,sgd02,sgd,0.003,scripts/configs/pvifl_sgd_compare_v1/cifar10_f0p5/sgd02.yaml
+cifar10_f0p5,sgd03,sgd,0.01,scripts/configs/pvifl_sgd_compare_v1/cifar10_f0p5/sgd03.yaml
