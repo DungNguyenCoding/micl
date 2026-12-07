@@ -39,6 +39,7 @@ def core_round_bytes(
     m: int | None = None,
     method: str = "fola",
     downlink_mode: str = "unicast",
+    pvifl_local_init: str = "cavity",
 ) -> dict:
     """Return modeled per-round logical array bytes.
 
@@ -53,15 +54,21 @@ def core_round_bytes(
         raise ValueError("Require integer d>0 and k>=0")
     method = str(method).lower()
     downlink_mode = str(downlink_mode).lower()
-    if method not in {"fola", "fedavg"}:
-        raise ValueError("core_round_bytes supports method=fola or fedavg")
+    if method not in {"fola", "fedavg", "pvifl"}:
+        raise ValueError("core_round_bytes supports method=fola, pvifl or fedavg")
     if downlink_mode not in {"unicast", "multicast"}:
         raise ValueError("downlink_mode must be unicast or multicast")
     if sparse and method != "fola":
         raise ValueError("Sparse coordinate transport is implemented only for FOLA")
 
-    per_dense_message = (8 if method == "fola" else 4) * int(d)
+    per_dense_message = (8 if method in {"fola", "pvifl"} else 4) * int(d)
     down = per_dense_message * (1 if downlink_mode == "multicast" else int(k))
+    if pvifl_local_init not in {"cavity", "global"}:
+        raise ValueError("pvifl_local_init must be cavity or global")
+    if pvifl_local_init == "global":
+        if method != "pvifl" or downlink_mode != "unicast":
+            raise ValueError("Diagnostic global initialization requires unicast PVIFL")
+        down *= 2
 
     if sparse:
         if isinstance(m, bool) or not isinstance(m, Integral) or not 0 <= m <= d:
@@ -77,7 +84,12 @@ def payload_components(arrays, *, method: str, sparse_upload: bool = False, tens
     total = array_bytes(arrays)
     if sparse_upload and len(arrays) == 3:
         bitmap, mean, cov = (int(a.nbytes) for a in arrays)
-    elif method == "fola" and len(arrays) == 2 * tensor_count:
+    elif method == "pvifl" and tensor_count > 0 and len(arrays) == 4 * tensor_count:
+        # [cavity means, cavity precisions, global means, global precisions]
+        bitmap = 0
+        mean = array_bytes(arrays[:tensor_count]) + array_bytes(arrays[2*tensor_count:3*tensor_count])
+        cov = array_bytes(arrays[tensor_count:2*tensor_count]) + array_bytes(arrays[3*tensor_count:])
+    elif method in {"fola", "pvifl"} and len(arrays) == 2 * tensor_count:
         bitmap, mean, cov = 0, array_bytes(arrays[:tensor_count]), array_bytes(arrays[tensor_count:])
     else:
         bitmap, mean, cov = 0, total, 0

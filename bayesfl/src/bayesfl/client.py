@@ -20,11 +20,13 @@ from bayesfl.posterior.packing import (
     pack_fola,
     unpack_fola,
 )
-from bayesfl.posterior.sparse import compress_update
+from bayesfl.posterior.sparse import compress_update, layout_manifest, snapshot_id
+from bayesfl.posterior.pvifl import pack_pvifl, unpack_pvifl
 from bayesfl.runtime_utils import release_cuda_memory, resolve_device, seed_everything
 from bayesfl.training.bbb import train_bbb
 from bayesfl.training.deterministic import train_fedavg
 from bayesfl.training.fola import train_fola
+from bayesfl.training.pvifl import train_pvifl
 
 
 class BayesFLNumPyClient(fl.client.NumPyClient):
@@ -51,6 +53,11 @@ class BayesFLNumPyClient(fl.client.NumPyClient):
         if self.cfg.method == "fola":
             precisions = [np.full_like(a, self.cfg.fola.initial_precision, dtype=np.float32) for a in arrays]
             return pack_fola(arrays, precisions)
+        if self.cfg.method == "pvifl":
+            precisions = [np.full_like(a, 1.0 / (self.cfg.pvifl.prior_std ** 2), dtype=np.float32) for a in arrays]
+            if self.cfg.pvifl.prior_mean_mode == "zero":
+                arrays = [np.zeros_like(a, dtype=np.float32) for a in arrays]
+            return pack_pvifl(arrays, precisions)
         return arrays
 
     def fit(self, parameters, config):
@@ -98,6 +105,56 @@ class BayesFLNumPyClient(fl.client.NumPyClient):
                 updated = model_to_ndarrays(model)
                 metrics.update(update_norms(updated, parameters))
                 metrics.update(bbb_posterior_summary(model))
+
+            elif self.cfg.method == "pvifl":
+                if int(config.get("pvi_client_id", -1)) != self.client_id:
+                    raise ValueError("PVIFL cavity was dispatched to the wrong logical client")
+                if config.get("layout_id") != layout_manifest(layout, representation="mean_and_variational_precision")["layout_id"]:
+                    raise ValueError("PVIFL cavity layout does not match the local model")
+                if config.get("covariance_representation") != "precision":
+                    raise ValueError("PVIFL requires precision-parameterized cavity messages")
+                mode = self.cfg.pvifl.local_init
+                if config.get("pvi_local_init", "cavity") != mode:
+                    raise ValueError("PVIFL local initialization protocol mismatch")
+                count = 2 * layout.size
+                if len(parameters) != count * (2 if mode == "global" else 1):
+                    raise ValueError("Unexpected PVIFL downlink array count")
+                cavity_means, cavity_precisions = unpack_pvifl(
+                    parameters[:count],
+                    layout,
+                    precision_min=self.cfg.pvifl.precision_min,
+                    precision_max=self.cfg.pvifl.precision_max,
+                )
+                init_means = init_precisions = None
+                if mode == "global":
+                    global_arrays = parameters[count:]
+                    if snapshot_id(global_arrays, layout, server_round,
+                                   representation="mean_and_variational_precision") != config.get("base_snapshot_id"):
+                        raise ValueError("PVIFL warm-start snapshot mismatch")
+                    init_means, init_precisions = unpack_pvifl(
+                        global_arrays, layout,
+                        precision_min=self.cfg.pvifl.precision_min,
+                        precision_max=self.cfg.pvifl.precision_max,
+                    )
+                updated, metrics = train_pvifl(
+                    model,
+                    loader,
+                    self.cfg,
+                    device=device,
+                    cavity_mean_arrays=cavity_means,
+                    cavity_precision_arrays=cavity_precisions,
+                    client_size=client_size,
+                    initial_mean_arrays=init_means,
+                    initial_precision_arrays=init_precisions,
+                    first_block=(server_round == 1),
+                )
+                local_means, _ = unpack_pvifl(
+                    updated,
+                    layout,
+                    precision_min=self.cfg.pvifl.precision_min,
+                    precision_max=self.cfg.pvifl.precision_max,
+                )
+                metrics.update(update_norms(local_means, cavity_means))
 
             elif self.cfg.method == "fola":
                 broadcast = [np.asarray(a).copy() for a in parameters] if self.cfg.sparse_enabled else parameters

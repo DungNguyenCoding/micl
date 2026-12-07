@@ -94,6 +94,32 @@ class BBBConfig:
 
 
 @dataclass
+class PVIFLConfig:
+    # Synchronous PVI: q(theta)=p(theta) * product_k t_k(theta), with
+    # diagonal-Gaussian q and diagonal-Gaussian approximate likelihood factors.
+    # prior_mean_mode=model_init is a matched-initialisation adaptation;
+    # zero is the paper's standard zero-mean prior.
+    local_init: str = "cavity"  # cavity | global; the KL reference is always cavity
+    diagnostics: bool = False  # paired first-batch probes and server factor statistics
+    first_init_std: Optional[float] = None
+    logstd_lr: Optional[float] = None
+    probe_mc: int = 1
+    prior_mean_mode: str = "model_init"  # model_init | zero
+    prior_std: float = 1.0
+    damping: float = 0.025
+    optimizer: str = "adam"
+    lr: float = 0.002
+    optimizer_eps: float = 1e-8
+    mc_train: int = 1
+    mc_eval: int = 20
+    log_std_min: float = -5.0
+    log_std_max: float = 2.0
+    precision_min: float = 1e-8
+    precision_max: float = 1e8
+    grad_clip_norm: Optional[float] = None
+
+
+@dataclass
 class FOLAConfig:
     prior_lambda: float = 1.0
     lambda_scale_by_size: bool = True
@@ -174,6 +200,7 @@ class ExperimentConfig:
     training: TrainingConfig
     bbb: BBBConfig = field(default_factory=BBBConfig)
     fola: FOLAConfig = field(default_factory=FOLAConfig)
+    pvifl: PVIFLConfig = field(default_factory=PVIFLConfig)
     runtime: RuntimeConfig = field(default_factory=RuntimeConfig)
     output: OutputConfig = field(default_factory=OutputConfig)
 
@@ -254,12 +281,12 @@ class ExperimentConfig:
         if self.federation.num_clients < 1 or self.federation.clients_per_round < 1:
             raise ValueError("Client counts must be positive")
 
-        if self.method not in {"fedavg", "bbb", "fola"}:
+        if self.method not in {"fedavg", "bbb", "fola", "pvifl"}:
             raise ValueError(f"Unsupported method: {self.method}")
         if self.data.dataset not in {"mnist", "cifar10"}:
             raise ValueError(f"Unsupported dataset: {self.data.dataset}")
-        if self.training.optimizer.lower() != "sgd":
-            raise ValueError("This baseline intentionally supports SGD only.")
+        if self.method != "pvifl" and self.training.optimizer.lower() != "sgd":
+            raise ValueError("FedAvg, BBB and FOLA intentionally support SGD only; PVIFL has its own optimizer.")
         if self.federation.clients_per_round > self.federation.num_clients:
             raise ValueError("clients_per_round cannot exceed num_clients")
         if self.training.rounds < 1 or self.training.local_epochs < 1:
@@ -296,6 +323,63 @@ class ExperimentConfig:
             raise ValueError("bbb.aggregation must be gaussian_product or fedavg_variational")
         if self.fola.mode not in {"online_recurrence", "paper_reference"}:
             raise ValueError("fola.mode must be online_recurrence or paper_reference")
+        if self.method == "pvifl":
+            pvi = self.pvifl
+            pvi.optimizer = pvi.optimizer.lower()
+            pvi.prior_mean_mode = pvi.prior_mean_mode.lower()
+            pvi.local_init = pvi.local_init.lower()
+            if pvi.local_init not in {"cavity", "global"}:
+                raise ValueError("pvifl.local_init must be cavity or global")
+            if not isinstance(pvi.diagnostics, bool):
+                raise ValueError("pvifl.diagnostics must be a boolean")
+            if pvi.first_init_std is not None:
+                s = pvi.first_init_std
+                if not math.isfinite(s) or s <= 0:
+                    raise ValueError("Invalid pvifl.first_init_std")
+                if not pvi.log_std_min <= math.log(s) <= pvi.log_std_max:
+                    raise ValueError("first_init_std outside log_std bounds")
+                if not pvi.precision_min <= 1.0 / s**2 <= pvi.precision_max:
+                    raise ValueError("first_init_std outside precision bounds")
+            if pvi.logstd_lr is not None:
+                if not math.isfinite(pvi.logstd_lr) or pvi.logstd_lr <= 0:
+                    raise ValueError("Invalid pvifl.logstd_lr")
+            if type(pvi.probe_mc) is not int or pvi.probe_mc < 1:
+                raise ValueError("pvifl.probe_mc must be a positive integer")
+            if pvi.optimizer not in {"adam", "sgd"}:
+                raise ValueError("pvifl.optimizer must be adam or sgd")
+            if pvi.prior_mean_mode not in {"model_init", "zero"}:
+                raise ValueError("pvifl.prior_mean_mode must be model_init or zero")
+            if not math.isfinite(pvi.prior_std) or pvi.prior_std <= 0:
+                raise ValueError("pvifl.prior_std must be finite and positive")
+            if not math.isfinite(pvi.damping) or not 0.0 < pvi.damping <= 1.0:
+                raise ValueError("pvifl.damping must be in (0,1]")
+            if not math.isfinite(pvi.lr) or pvi.lr <= 0:
+                raise ValueError("pvifl.lr must be finite and positive")
+            if not math.isfinite(pvi.optimizer_eps) or pvi.optimizer_eps <= 0:
+                raise ValueError("pvifl.optimizer_eps must be finite and positive")
+            if pvi.mc_train < 1 or pvi.mc_eval < 1:
+                raise ValueError("pvifl.mc_train and mc_eval must be positive")
+            if not math.isfinite(pvi.log_std_min) or not math.isfinite(pvi.log_std_max) or pvi.log_std_min >= pvi.log_std_max:
+                raise ValueError("Invalid PVIFL log_std bounds")
+            if not (math.isfinite(pvi.precision_min) and math.isfinite(pvi.precision_max)
+                    and 0 < pvi.precision_min < pvi.precision_max):
+                raise ValueError("Invalid PVIFL precision bounds")
+            if pvi.grad_clip_norm is not None and (not math.isfinite(pvi.grad_clip_norm) or pvi.grad_clip_norm <= 0):
+                raise ValueError("pvifl.grad_clip_norm must be positive when provided")
+            if self.training.local_epochs > 10:
+                raise ValueError("PVIFL preserves the project local-epoch limit E<=10")
+            if self.federation.clients_per_round != self.federation.num_clients:
+                raise ValueError("Synchronous PVIFL requires full client participation every round")
+            if not self.communication.deterministic_client_schedule:
+                raise ValueError("Synchronous PVIFL requires deterministic_client_schedule=true")
+            if self.communication.downlink_mode != "unicast":
+                raise ValueError("Synchronous PVIFL sends client-specific cavity posteriors and requires downlink_mode=unicast")
+            if self.wireless is not None and self.wireless.enabled:
+                raise ValueError("PVIFL is currently a dense non-wireless method; wireless PVIFL is not implemented")
+            if self.compression.selection_rule != "dense":
+                raise ValueError("PVIFL does not use FOLA sparse compression")
+            if self.compression.covariance_representation != "precision":
+                raise ValueError("PVIFL transmits diagonal variational precision")
         if self.fola.initial_precision < 0:
             raise ValueError("fola.initial_precision must be >= 0")
         if self.fola.aggregation_epsilon <= 0:
@@ -346,7 +430,22 @@ class ExperimentConfig:
 
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)
-        # Legacy disabled configs serialize identically, preserving fingerprints.
+        # Preserve legacy serialized configs/fingerprints: the new PVIFL section
+        # is present only for PVIFL runs, just as disabled wireless is omitted.
+        if self.method != "pvifl":
+            data.pop("pvifl", None)
+        else:
+            # Old v1 configs/checkpoints keep their existing fingerprint.
+            if self.pvifl.local_init == "cavity":
+                data["pvifl"].pop("local_init", None)
+            if not self.pvifl.diagnostics:
+                data["pvifl"].pop("diagnostics", None)
+            if self.pvifl.first_init_std is None:
+                data["pvifl"].pop("first_init_std", None)
+            if self.pvifl.logstd_lr is None:
+                data["pvifl"].pop("logstd_lr", None)
+            if self.pvifl.probe_mc == 1:
+                data["pvifl"].pop("probe_mc", None)
         if not self.wireless_enabled:
             data.pop("wireless", None)
         return data
@@ -372,6 +471,7 @@ def load_config(path: str | Path) -> ExperimentConfig:
         training=_make_section(TrainingConfig, raw.get("training")),
         bbb=_make_section(BBBConfig, raw.get("bbb")),
         fola=_make_section(FOLAConfig, raw.get("fola")),
+        pvifl=_make_section(PVIFLConfig, raw.get("pvifl")),
         runtime=_make_section(RuntimeConfig, raw.get("runtime")),
         output=_make_section(OutputConfig, raw.get("output")),
         compression=_make_section(CompressionConfig, raw.get("compression")),

@@ -15,6 +15,8 @@ from bayesfl.metrics import predictive_metric_bundle
 from bayesfl.models.factory import build_model
 from bayesfl.posterior.gaussian import softplus_np
 from bayesfl.posterior.packing import ParameterLayout, ndarrays_to_model, unpack_fola
+from bayesfl.posterior.pvifl import unpack_pvifl
+from torch.func import functional_call
 from bayesfl.runtime_utils import resolve_device, seed_everything
 
 
@@ -48,6 +50,13 @@ class CentralEvaluator:
         if method == "fola":
             mean_arrays, precision_arrays = unpack_fola(parameters, self.layout)
             ndarrays_to_model(self.model, mean_arrays)
+        elif method == "pvifl":
+            mean_arrays, precision_arrays = unpack_pvifl(
+                parameters,
+                self.layout,
+                precision_min=self.cfg.pvifl.precision_min,
+                precision_max=self.cfg.pvifl.precision_max,
+            )
         else:
             ndarrays_to_model(self.model, parameters)
             precision_arrays = None
@@ -62,26 +71,52 @@ class CentralEvaluator:
             mc = self.cfg.bbb.mc_eval
         elif method == "fola":
             mc = 1 if self.cfg.fola.paper_mean_only_eval else self.cfg.fola.mc_eval
+        elif method == "pvifl":
+            mc = self.cfg.pvifl.mc_eval
         else:
             mc = 1
 
         mean_tensors = None
         precision_tensors = None
-        if method == "fola":
+        if method in {"fola", "pvifl"}:
             params = [p for _, p in self.model.named_parameters()]
             mean_tensors = [
                 torch.as_tensor(a, device=self.device, dtype=p.dtype)
                 for p, a in zip(params, mean_arrays)
             ]
+            precision_min = (
+                self.cfg.fola.precision_min if method == "fola"
+                else self.cfg.pvifl.precision_min
+            )
             precision_tensors = [
                 torch.as_tensor(a, device=self.device, dtype=p.dtype).clamp_min(
-                    self.cfg.fola.precision_min
+                    precision_min
                 )
                 for p, a in zip(params, precision_arrays)
             ]
 
         for x, y in self.test_loader:
             x = x.to(self.device, non_blocking=True)
+
+            if method == "pvifl":
+                assert mean_tensors is not None and precision_tensors is not None
+                names = [name for name, _ in self.model.named_parameters()]
+                mean_params = dict(zip(names, mean_tensors))
+                mean_logits = functional_call(self.model, mean_params, (x,))
+                all_point_probs.append(torch.softmax(mean_logits, dim=1).cpu().numpy())
+                samples = []
+                for _ in range(mc):
+                    sampled_params = {
+                        name: mean + torch.randn_like(mean) * torch.rsqrt(precision)
+                        for name, mean, precision in zip(names, mean_tensors, precision_tensors)
+                    }
+                    logits = functional_call(self.model, sampled_params, (x,))
+                    samples.append(torch.softmax(logits, dim=1))
+                stack = torch.stack(samples, dim=0)
+                all_primary_probs.append(stack.mean(dim=0).cpu().numpy())
+                all_sample_probs.append(stack.cpu().numpy())
+                all_labels.append(y.numpy())
+                continue
 
             if method == "fola":
                 assert mean_tensors is not None and precision_tensors is not None
@@ -130,7 +165,26 @@ class CentralEvaluator:
         seed_everything(self.cfg.runtime.seed + 99_991 * int(server_round))
         primary_probs, labels, sample_probs, point_probs = self._collect_probabilities(parameters)
 
-        if self.cfg.method != "fola":
+        if self.cfg.method == "pvifl":
+            metrics, ece = predictive_metric_bundle(
+                primary_probs,
+                labels,
+                sample_probabilities=sample_probs,
+                n_bins=15,
+            )
+            if point_probs is None:
+                raise RuntimeError("PVIFL posterior-mean probabilities were not collected")
+            mean_metrics, _ = predictive_metric_bundle(
+                point_probs,
+                labels,
+                sample_probabilities=None,
+                n_bins=15,
+            )
+            for key, value in mean_metrics.items():
+                metrics[f"pvifl_mean_{key}"] = value
+            for key in ("accuracy", "nll", "brier", "ece", "mce", "mean_confidence"):
+                metrics[f"pvifl_mc_{key}"] = metrics[key]
+        elif self.cfg.method != "fola":
             metrics, ece = predictive_metric_bundle(
                 primary_probs,
                 labels,
@@ -208,6 +262,16 @@ class CentralEvaluator:
                     metrics.get("fola_mc_ece", float("nan")),
                     metrics.get("fola_mc_mutual_information", float("nan")),
                 )
+        elif self.cfg.method == "pvifl":
+            self.logger.info(
+                "Round %d centralized PVIFL eval: predictive_acc=%.4f mean_acc=%.4f nll=%.6f ece=%.4f mi=%.6f",
+                server_round,
+                metrics["accuracy"],
+                metrics["pvifl_mean_accuracy"],
+                metrics["nll"],
+                metrics["ece"],
+                metrics["mutual_information"],
+            )
         else:
             self.logger.info(
                 "Round %d centralized eval: loss=%.6f acc=%.4f ece=%.4f mi=%.6f",
@@ -269,11 +333,37 @@ class CentralEvaluator:
                         "zero_precision_fraction": float(np.mean(raw_p <= 0)),
                     }
                 )
+        elif self.cfg.method == "pvifl":
+            means, precisions = unpack_pvifl(
+                parameters, self.layout,
+                precision_min=self.cfg.pvifl.precision_min,
+                precision_max=self.cfg.pvifl.precision_max,
+            )
+            for name, mean, precision in zip(names, means, precisions):
+                sigma = 1.0 / np.sqrt(np.asarray(precision, dtype=np.float64))
+                self.posterior_recorder.append({
+                    "round": server_round,
+                    "parameter": name,
+                    "kind": "pvifl",
+                    "numel": mean.size,
+                    "mean_abs": float(np.mean(np.abs(mean))),
+                    "sigma_mean": float(np.mean(sigma)),
+                    "precision_mean": float(np.mean(precision)),
+                    "precision_min": float(np.min(precision)),
+                    "precision_max": float(np.max(precision)),
+                })
 
     def _save_checkpoint(self, server_round: int, parameters: Sequence[np.ndarray]) -> None:
         payload: dict[str, np.ndarray] = {}
-        if self.cfg.method == "fola":
-            means, precisions = unpack_fola(parameters, self.layout)
+        if self.cfg.method in {"fola", "pvifl"}:
+            if self.cfg.method == "fola":
+                means, precisions = unpack_fola(parameters, self.layout)
+            else:
+                means, precisions = unpack_pvifl(
+                    parameters, self.layout,
+                    precision_min=self.cfg.pvifl.precision_min,
+                    precision_max=self.cfg.pvifl.precision_max,
+                )
             for name, arr in zip(self.layout.names, means):
                 payload[f"mean__{name}"] = np.asarray(arr)
             for name, arr in zip(self.layout.names, precisions):

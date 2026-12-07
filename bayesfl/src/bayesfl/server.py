@@ -20,6 +20,7 @@ from bayesfl.data.datasets import load_test_loader
 from bayesfl.evaluation import CentralEvaluator
 from bayesfl.models.factory import count_bayesian_random_variables, initialize_model
 from bayesfl.posterior.packing import ParameterLayout, initial_fola_state, model_to_ndarrays
+from bayesfl.posterior.pvifl import initial_pvifl_state, unpack_pvifl
 from bayesfl.strategies.research_strategy import ResearchStrategy
 from bayesfl.runtime_utils import seed_everything
 
@@ -40,6 +41,12 @@ def run_flower_simulation(
     layout = ParameterLayout.from_model(initial_model)
     if cfg.method == "fola":
         initial_arrays = initial_fola_state(initial_model, cfg.fola.initial_precision)
+    elif cfg.method == "pvifl":
+        initial_arrays = initial_pvifl_state(
+            model_to_ndarrays(initial_model),
+            prior_std=cfg.pvifl.prior_std,
+            prior_mean_mode=cfg.pvifl.prior_mean_mode,
+        )
     else:
         initial_arrays = model_to_ndarrays(initial_model)
 
@@ -71,6 +78,14 @@ def run_flower_simulation(
         storages = [p.untyped_storage().data_ptr() for p in initial_model.parameters()]
         if len(set(storages)) != len(storages):
             raise ValueError("Aliased distinct parameter storage needs a dedicated sparse layout adapter")
+    pvi_prior_mean_arrays = None
+    if cfg.method == "pvifl":
+        pvi_prior_mean_arrays, _ = unpack_pvifl(
+            initial_arrays,
+            layout,
+            precision_min=cfg.pvifl.precision_min,
+            precision_max=cfg.pvifl.precision_max,
+        )
     state = RunState(cfg, layout, initial_arrays, run_dir,
                      partition_sha256=partition_metadata["sha256"], resume=resume)
     initial_arrays = state.current
@@ -85,6 +100,7 @@ def run_flower_simulation(
         run_dir=run_dir,
         logger=logger,
         state=state,
+        pvifl_prior_mean_arrays=pvi_prior_mean_arrays,
     )
     strategy.evaluate_fn = lambda rnd, arrays, _config: evaluator.evaluate(rnd, arrays)
 

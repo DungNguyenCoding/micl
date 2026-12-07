@@ -18,11 +18,13 @@ from bayesfl.posterior.sparse import dedicated_rng
 from bayesfl.posterior.aggregation import aggregate_fola
 from bayesfl.posterior.gaussian import gaussian_product, inverse_softplus_np, softplus_np
 from bayesfl.posterior.packing import ParameterLayout, pack_fola, unpack_fola
+from bayesfl.posterior.pvifl import SynchronousPVIState
+from bayesfl.posterior.pvifl_diagnostics import factor_diagnostics
 from .common import normalized_example_weights, weighted_average_arrays, weighted_metrics
 
 
 class ResearchStrategy(FedAvg):
-    """One strategy class with method-specific aggregation math."""
+    """One strategy class with method-specific aggregation math (FedAvg/BBB/FOLA/PVI)."""
 
     def __init__(
         self,
@@ -33,6 +35,7 @@ class ResearchStrategy(FedAvg):
         run_dir: Path,
         logger,
         state: RunState | None = None,
+        pvifl_prior_mean_arrays: Sequence[np.ndarray] | None = None,
     ) -> None:
         fraction_fit = cfg.federation.clients_per_round / float(cfg.federation.num_clients)
         super().__init__(
@@ -54,6 +57,43 @@ class ResearchStrategy(FedAvg):
         self.cfg = cfg
         self.layout = layout
         self.logger = logger
+        self.pvifl_state = None
+        if cfg.method == "pvifl":
+            if pvifl_prior_mean_arrays is None:
+                raise ValueError("PVIFL requires the configured prior mean arrays")
+            checkpoint_arrays = self.state.auxiliary_arrays or None
+            self.pvifl_state = SynchronousPVIState(
+                layout=layout,
+                num_clients=cfg.federation.num_clients,
+                prior_mean_arrays=pvifl_prior_mean_arrays,
+                prior_std=cfg.pvifl.prior_std,
+                damping=cfg.pvifl.damping,
+                precision_min=cfg.pvifl.precision_min,
+                precision_max=cfg.pvifl.precision_max,
+                checkpoint_arrays=checkpoint_arrays,
+            )
+            self.pvifl_state.validate_global_matches(self.state.current)
+            if checkpoint_arrays is None:
+                self.state.auxiliary_arrays = self.pvifl_state.checkpoint_arrays()
+                self.state.auxiliary_metadata = {
+                    "method": "pvifl_synchronous",
+                    "num_clients": int(cfg.federation.num_clients),
+                    "dimension": int(sum(np.prod(s) for s in layout.shapes)),
+                    "layout_id": self.state.layout_id,
+                    "factor_dtype": "float32",
+                    "damping": float(cfg.pvifl.damping),
+                }
+            else:
+                meta = self.state.auxiliary_metadata
+                expected_dimension = int(sum(np.prod(s) for s in layout.shapes))
+                if (
+                    meta.get("method") != "pvifl_synchronous"
+                    or meta.get("layout_id") != self.state.layout_id
+                    or int(meta.get("num_clients", -1)) != int(cfg.federation.num_clients)
+                    or int(meta.get("dimension", -1)) != expected_dimension
+                    or meta.get("factor_dtype") != "float32"
+                ):
+                    raise ValueError("PVIFL factor checkpoint metadata does not match this run")
         self.client_metrics = CsvRecorder(run_dir / "metrics" / "client_metrics.csv")
         self.round_metrics = CsvRecorder(run_dir / "metrics" / "round_train_metrics.csv")
 
@@ -113,6 +153,44 @@ class ResearchStrategy(FedAvg):
         return proxies
 
     def configure_fit(self, server_round, parameters, client_manager):
+        if self.cfg.method == "pvifl":
+            if self.pvifl_state is None:
+                raise RuntimeError("PVIFL server factor state is not initialized")
+            proxies = self._resolve_identities(client_manager)
+            logical_to_proxy = {
+                self._identity_by_proxy[proxy_id]: proxy
+                for proxy_id, proxy in proxies.items()
+            }
+            recipients = [str(cid) for cid in range(self.cfg.federation.num_clients)]
+            arrays = parameters_to_ndarrays(parameters)
+            # Build the actual recipient payloads. The diagnostic warm start
+            # is transmitted explicitly, not hidden in scalar metadata or a file.
+            messages, accounting = {}, {}
+            mode = self.cfg.pvifl.local_init
+            for cid in range(self.cfg.federation.num_clients):
+                cavity = self.pvifl_state.cavity_arrays(cid)
+                payload = cavity + arrays if mode == "global" else cavity
+                message = ndarrays_to_parameters(payload)
+                messages[cid] = message
+                accounting[str(cid)] = (payload, sum(len(t) for t in message.tensors))
+            extra = self.state.prepare_round(
+                server_round, recipients, arrays, client_downlinks=accounting,
+            )
+            fit_config = self.on_fit_config_fn(server_round) if self.on_fit_config_fn else {}
+            instructions = []
+            self._recipient_by_proxy = {}
+            for cid in range(self.cfg.federation.num_clients):
+                proxy = logical_to_proxy[cid]
+                self._recipient_by_proxy[proxy.cid] = str(cid)
+                instructions.append((
+                    proxy,
+                    FitIns(
+                        messages[cid],
+                        {**fit_config, **extra, "pvi_client_id": int(cid), "pvi_local_init": mode},
+                    ),
+                ))
+            return instructions
+
         if self.cfg.communication.deterministic_client_schedule or self.cfg.sparse_enabled:
             proxies = self._resolve_identities(client_manager)
         if self.cfg.communication.deterministic_client_schedule:
@@ -194,17 +272,47 @@ class ResearchStrategy(FedAvg):
             raise RuntimeError(f"Round {server_round}: rejected/failed/absent client results; first={first!r}")
         results = valid_results
         weights = normalized_example_weights(counts)
+        pvi_round_diagnostics, pvi_client_diagnostics = {}, {}
         if self.cfg.method == "fedavg":
             aggregated = weighted_average_arrays(client_arrays, weights)
         elif self.cfg.method == "bbb":
             aggregated = self._aggregate_bbb(client_arrays, weights)
         elif self.cfg.method == "fola":
             aggregated = self._aggregate_fola(client_arrays, weights)
+        elif self.cfg.method == "pvifl":
+            if self.pvifl_state is None:
+                raise RuntimeError("PVIFL server factor state is not initialized")
+            pvi_updates = {}
+            for (_, fit_res), arrays in zip(results, client_arrays):
+                cid_raw = fit_res.metrics.get("client_id")
+                if cid_raw is None:
+                    raise RuntimeError("PVIFL client_id missing from local posterior update")
+                cid = int(round(float(cid_raw)))
+                if cid in pvi_updates:
+                    raise RuntimeError(f"Duplicate PVIFL client update: {cid}")
+                pvi_updates[cid] = arrays
+            pvi_proposal = self.pvifl_state.propose_updates(pvi_updates)
+            aggregated = pvi_proposal.global_arrays
+            if self.cfg.pvifl.diagnostics:
+                pvi_round_diagnostics, pvi_client_diagnostics = factor_diagnostics(
+                    self.pvifl_state, pvi_proposal, self.state.current,
+                )
         else:  # pragma: no cover
             raise ValueError(self.cfg.method)
         aggregated = self.state.finish_round(
             aggregated, masks=masks, counts=counts, client_metrics=[dict(r.metrics) for _, r in results],
         )
+        if self.cfg.method == "pvifl":
+            self.pvifl_state.commit(pvi_proposal)
+            self.state.auxiliary_arrays = self.pvifl_state.checkpoint_arrays()
+            self.state.auxiliary_metadata = {
+                "method": "pvifl_synchronous",
+                "num_clients": int(self.cfg.federation.num_clients),
+                "dimension": int(self.pvifl_state.dimension),
+                "layout_id": self.state.layout_id,
+                "factor_dtype": "float32",
+                "damping": float(self.cfg.pvifl.damping),
+            }
 
         # Snapshot only COPIES of the FOLA states. The actual aggregated
         # arrays returned to Flower are never reconstructed/compressed here,
@@ -239,9 +347,18 @@ class ResearchStrategy(FedAvg):
                 "num_examples": int(res.num_examples),
                 **dict(res.metrics),
             }
+            if self.cfg.method == "pvifl" and self.cfg.pvifl.diagnostics:
+                client_row.update(pvi_client_diagnostics[int(res.metrics["client_id"])])
             self.client_metrics.append(client_row)
 
         metrics = weighted_metrics([(int(res.num_examples), dict(res.metrics)) for _, res in results])
+        if self.cfg.method == "pvifl":
+            metrics.update({
+                **pvi_round_diagnostics,
+                "pvi_damping": float(self.cfg.pvifl.damping),
+                "pvi_global_precision_min": float(pvi_proposal.min_global_precision),
+                "pvi_global_precision_max": float(pvi_proposal.max_global_precision),
+            })
         row = {**metrics, "round": server_round, "num_clients": len(results), "num_examples": sum(counts), **self.state.evaluation_fields()}
         self.round_metrics.append(row)
         self.logger.info(

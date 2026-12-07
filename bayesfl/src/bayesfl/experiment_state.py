@@ -53,12 +53,35 @@ def load_resume_bundle(run_dir: Path) -> tuple[dict, list[np.ndarray]]:
     return state, arrays
 
 
+def load_resume_auxiliary(run_dir: Path, state: dict) -> dict[str, np.ndarray]:
+    """Load method-specific state committed atomically with the global arrays."""
+    keys = state.get("auxiliary_array_keys", {})
+    if not keys:
+        return {}
+    root = Path(run_dir) / "resume"
+    pointer = json.loads((root / "latest.json").read_text())
+    arrays_name = pointer["arrays_file"]
+    if Path(arrays_name).name != arrays_name:
+        raise ValueError("Invalid auxiliary checkpoint path")
+    result = {}
+    with np.load(root / arrays_name, allow_pickle=False) as data:
+        for name, key in keys.items():
+            if key not in data.files:
+                raise ValueError(f"Missing auxiliary checkpoint array: {key}")
+            result[str(name)] = data[key].copy()
+    return result
+
+
 class RunState:
     def __init__(self, cfg: ExperimentConfig, layout: ParameterLayout, initial_arrays: Sequence[np.ndarray],
                  run_dir: Path, *, partition_sha256: str = "unspecified", resume: bool = False):
         self.cfg, self.layout, self.run_dir = cfg, layout, Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        self._layout_representation = "mean_and_raw_precision" if cfg.method == "fola" else "parameter"
+        self._layout_representation = (
+            "mean_and_raw_precision" if cfg.method == "fola"
+            else "mean_and_variational_precision" if cfg.method == "pvifl"
+            else "parameter"
+        )
         self.manifest = layout_manifest(layout, representation=self._layout_representation)
         self.layout_id = self.manifest["layout_id"]
         self.d = dimension(layout)
@@ -69,11 +92,19 @@ class RunState:
         self.cumulative_examples_seen = 0
         self.last_round_stats = {}
         self.last_evaluation = {}
+        self.auxiliary_arrays: dict[str, np.ndarray] = {}
+        self.auxiliary_metadata: dict = {}
         saved = None
         if resume:
             if not cfg.communication.deterministic_client_schedule:
                 raise ValueError("Resume requires communication.deterministic_client_schedule: true")
             saved, self.current = load_resume_bundle(self.run_dir)
+            self.auxiliary_arrays = load_resume_auxiliary(self.run_dir, saved)
+            self.auxiliary_metadata = dict(saved.get("auxiliary_metadata", {}))
+            if cfg.method == "pvifl" and not self.auxiliary_arrays:
+                raise ValueError("PVIFL resume checkpoint is missing client factor state")
+            if cfg.method != "pvifl" and self.auxiliary_arrays:
+                raise ValueError("Unexpected auxiliary factor state in non-PVIFL checkpoint")
             if saved["config_fingerprint"] != config_fingerprint(cfg):
                 raise ValueError(
                     "Resume changed optimization/protocol settings; only rounds, byte limit, "
@@ -121,6 +152,13 @@ class RunState:
                     raise ValueError("Metrics do not end at the committed evaluated round")
         if cfg.method == "fola":
             posterior_vectors(self.current, layout)
+        elif cfg.method == "pvifl":
+            from bayesfl.posterior.pvifl import unpack_pvifl
+            unpack_pvifl(
+                self.current, layout,
+                precision_min=cfg.pvifl.precision_min,
+                precision_max=cfg.pvifl.precision_max,
+            )
         else:
             layout.validate(self.current)
         self.broadcast = None
@@ -130,21 +168,29 @@ class RunState:
         self._recipients = set()
         atomic_json(self.run_dir / "communication" / "layout_manifest.json", self.manifest)
         atomic_json(self.run_dir / "communication" / "protocol.json", dict(
-            method=cfg.method_id, covariance_representation="precision" if cfg.method == "fola" else "not_applicable",
+            method=cfg.method_id, covariance_representation="precision" if cfg.method in {"fola", "pvifl"} else "not_applicable",
             precision_policy=cfg.compression.precision_policy,
             score_precision_floor=cfg.score_precision_floor, score_dtype="float64",
-            payload_dtype="float32" if cfg.method == "fola" else "actual_array_dtypes",
-            sparse_enabled=cfg.sparse_enabled, bitmap_policy="always", bitorder="little",
-            missing_coordinate_policy="broadcast_posterior", sparse_downlink=False,
+            payload_dtype="float32" if cfg.method in {"fola", "pvifl"} else "actual_array_dtypes",
+            sparse_enabled=cfg.sparse_enabled,
+            bitmap_policy=("not_applicable" if cfg.method == "pvifl" else "always"), bitorder="little",
+            missing_coordinate_policy=("client_specific_pvi_cavity" if cfg.method == "pvifl" else "broadcast_posterior"),
+            sparse_downlink=False,
             downlink_mode=cfg.communication.downlink_mode,
             downlink_transmissions_per_round=(1 if cfg.communication.downlink_mode == "multicast" else cfg.federation.clients_per_round),
-            aggregation="uploaded_baseline_with_all_omitted_coordinate_restoration" if cfg.sparse_enabled else "uploaded_baseline",
+            aggregation=("synchronous_pvi_damped_factor_product" if cfg.method == "pvifl" else
+                         "uploaded_baseline_with_all_omitted_coordinate_restoration" if cfg.sparse_enabled else "uploaded_baseline"),
             accounting_kind=self.accounting_kind, budget_metric=cfg.communication.budget_metric,
             control_metadata_and_transport_headers_included=False,
             initialization="server_local; identity queries have no model arrays",
+            pvi_factor_policy=(
+                "server_stores_one_diagonal_gaussian_likelihood_factor_per_client; client_receives_cavity_and_global"
+                if cfg.method == "pvifl" and cfg.pvifl.local_init == "global" else
+                "server_stores_one_diagonal_gaussian_likelihood_factor_per_client; client_receives_its_cavity"
+                if cfg.method == "pvifl" else "not_applicable"),
             evaluation="central_only; no additional model communication",
             auxiliary_policy="same named_parameters-only layout as baseline; no buffers transmitted",
-            precision_zero_note="Raw paper_reference omega may be zero. floor_for_score is a score-only surrogate, not KL of raw zero precision.",
+            precision_zero_note=("Raw paper_reference omega may be zero. floor_for_score is a score-only surrogate, not KL of raw zero precision." if cfg.method == "fola" else "PVIFL precision is a strictly positive variational precision; factors themselves may be improper." if cfg.method == "pvifl" else "not_applicable"),
             next_round_prediction=self.next_round_cost(),
         ))
 
@@ -174,6 +220,8 @@ class RunState:
             if self.cfg.communication.downlink_mode == "multicast"
             else k * dense_message
         )
+        if self.cfg.method == "pvifl" and self.cfg.pvifl.local_init == "global":
+            down_total *= 2  # each unicast carries cavity plus global posterior
         return int(down_total + k * per_upload)
 
     def stop_reason(self) -> str:
@@ -184,7 +232,8 @@ class RunState:
             return "communication_budget"
         return "running"
 
-    def prepare_round(self, round_id: int, recipients, arrays, *, serialized_tensor_bytes: int | None = None) -> dict:
+    def prepare_round(self, round_id: int, recipients, arrays, *, serialized_tensor_bytes: int | None = None,
+                      client_downlinks=None) -> dict:
         if self.pending_round is not None or round_id != self.round_id + 1:
             raise ValueError("Rounds must be sequential and the preceding round completed")
         if self.stop_reason() != "running":
@@ -197,6 +246,18 @@ class RunState:
             for a, b in zip(arrays, self.current)
         ):
             raise ValueError("Flower broadcast differs from the current committed global state")
+        if client_downlinks is not None:
+            if self.cfg.method != "pvifl" or self.cfg.communication.downlink_mode != "unicast":
+                raise ValueError("Client-specific downlink payloads require unicast PVIFL")
+            if set(client_downlinks) != set(recipients):
+                raise ValueError("PVIFL downlink recipient mismatch")
+            count = len(arrays) * (2 if self.cfg.pvifl.local_init == "global" else 1)
+            expected = array_bytes(arrays) * (2 if self.cfg.pvifl.local_init == "global" else 1)
+            for payload, wire_bytes in client_downlinks.values():
+                if len(payload) != count or array_bytes(payload) != expected or wire_bytes < expected:
+                    raise ValueError("PVIFL downlink payload size mismatch")
+        elif self.cfg.method == "pvifl" and self.cfg.pvifl.local_init == "global":
+            raise ValueError("Global PVIFL initialization requires explicit downlink accounting")
         self.broadcast = [np.asarray(a).copy() for a in arrays]
         for a in self.broadcast:
             a.setflags(write=False)
@@ -226,13 +287,20 @@ class RunState:
             )
         else:
             for cid in recipients:
+                recipient_components = components
+                recipient_serialized_bytes = serialized_tensor_bytes
+                if client_downlinks is not None:
+                    payload, recipient_serialized_bytes = client_downlinks[cid]
+                    recipient_components = payload_components(
+                        payload, method=self.cfg.method, tensor_count=self.layout.size,
+                    )
                 self.ledger.record(
                     round_id=round_id,
                     client_id=cid,
                     direction="downlink",
                     phase="fit",
-                    components=components,
-                    serialized_tensor_bytes=serialized_tensor_bytes,
+                    components=recipient_components,
+                    serialized_tensor_bytes=recipient_serialized_bytes,
                     accounting_kind=self.accounting_kind,
                     layout_id=self.layout_id,
                     d=self.d,
@@ -240,7 +308,7 @@ class RunState:
                     base_snapshot_id=self.base_snapshot_id,
                 )
         return dict(server_round=round_id, round_id=round_id, base_snapshot_id=self.base_snapshot_id,
-                    layout_id=self.layout_id, covariance_representation="precision" if self.cfg.method == "fola" else "not_applicable", d=self.d)
+                    layout_id=self.layout_id, covariance_representation="precision" if self.cfg.method in {"fola", "pvifl"} else "not_applicable", d=self.d)
 
     def receive_packet(self, *, round_id: int, recipient_id, arrays, metrics: dict,
                        num_examples: int, expected_client_id: int | None = None,
@@ -277,6 +345,13 @@ class RunState:
             else:
                 if self.cfg.method == "fola":
                     posterior_vectors(arrays, self.layout)
+                elif self.cfg.method == "pvifl":
+                    from bayesfl.posterior.pvifl import unpack_pvifl
+                    unpack_pvifl(
+                        arrays, self.layout,
+                        precision_min=self.cfg.pvifl.precision_min,
+                        precision_max=self.cfg.pvifl.precision_max,
+                    )
                 else:
                     self.layout.validate(arrays)
                     if any(not np.isfinite(a).all() for a in arrays):
@@ -340,7 +415,7 @@ class RunState:
                     round_id=self.round_id, model_version=self.round_id, d=self.d, m=m,
                     keep_ratio_requested=self.cfg.compression.keep_ratio if sparse else 1.0,
                     keep_ratio_actual=m / self.d, layout_id=self.layout_id,
-                    covariance_representation="precision" if self.cfg.method == "fola" else "not_applicable",
+                    covariance_representation="precision" if self.cfg.method in {"fola", "pvifl"} else "not_applicable",
                     precision_policy=self.cfg.compression.precision_policy,
                     score_precision_floor=self.cfg.score_precision_floor,
                     **{**defaults, **self.last_round_stats},
@@ -369,8 +444,16 @@ class RunState:
         stem = f"round_{self.round_id:06d}"
         arrays_path = root / (stem + ".npz")
         tmp = root / (stem + ".npz.tmp")
+        payload = {f"array_{i:04d}": a for i, a in enumerate(self.current)}
+        auxiliary_keys = {}
+        for name, array in sorted(self.auxiliary_arrays.items()):
+            key = "aux__" + str(name)
+            if not key.replace("_", "").isalnum():
+                raise ValueError(f"Invalid auxiliary checkpoint key: {name}")
+            payload[key] = np.asarray(array)
+            auxiliary_keys[str(name)] = key
         with tmp.open("wb") as f:
-            np.savez_compressed(f, **{f"array_{i:04d}": a for i, a in enumerate(self.current)})
+            np.savez_compressed(f, **payload)
         tmp.replace(arrays_path)
         state = dict(version=1, round_id=self.round_id, array_count=len(self.current),
                      config_fingerprint=config_fingerprint(self.cfg), partition_sha256=self.partition_sha256,
@@ -384,6 +467,9 @@ class RunState:
                      deterministic_client_schedule=self.cfg.communication.deterministic_client_schedule,
                      downlink_mode=self.cfg.communication.downlink_mode,
                      accounting_kind=self.accounting_kind)
+        if auxiliary_keys:
+            state["auxiliary_array_keys"] = auxiliary_keys
+            state["auxiliary_metadata"] = self.auxiliary_metadata
         atomic_json(root / (stem + ".json"), state)
         atomic_json(root / "latest.json", dict(state_file=stem + ".json", arrays_file=stem + ".npz"))
         # Retain latest and previous committed generations, not a second full

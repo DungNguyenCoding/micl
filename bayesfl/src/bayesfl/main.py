@@ -28,15 +28,18 @@ def _project_root() -> Path:
 
 
 def _default_config(dataset: str, method: str) -> Path:
+    if method == "pvifl":
+        name = "pvifl_mnist_s10.yaml" if dataset == "mnist" else "pvifl_cifar10_a0p01_f1.yaml"
+        return _project_root() / "scripts" / "configs" / "pvifl" / name
     base_method = "fola" if method.startswith("fola") else "fedavg" if method.startswith("fedavg") else method
     return _project_root() / "scripts" / "configs" / f"{base_method}_{dataset}.yaml"
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Bayesian Federated Learning baseline")
+    parser = argparse.ArgumentParser(description="Bayesian Federated Learning: FedAvg, BBB, FOLA, and synchronous PVI")
     parser.add_argument("--config", type=str, default=None, help="YAML experiment config")
     parser.add_argument("--dataset", choices=["mnist", "cifar10"], default=None)
-    parser.add_argument("--method", choices=["fedavg", "bbb", "fola", "fedavg_dense", "fola_dense", "fola_sparse", "fola_sparse_kl_global_local", "fola_sparse_kl_local_global", "fola_sparse_random"], default=None)
+    parser.add_argument("--method", choices=["fedavg", "bbb", "fola", "pvifl", "fedavg_dense", "fola_dense", "fola_sparse", "fola_sparse_kl_global_local", "fola_sparse_kl_local_global", "fola_sparse_random"], default=None)
     parser.add_argument("--rounds", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--selection-rule", choices=["dense", "kl_global_local", "kl_local_global", "random"])
