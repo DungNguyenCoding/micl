@@ -61,3 +61,44 @@ Choose and document the intended physical scenario before long simulations.
 
 Dependencies and `.gitignore` are not changed. Reuse the existing Python 3.10/CUDA
 research environment; do not install the author's CPU stack over it.
+
+## Additional Bayesian method: synchronous PVIFL / PVI
+
+An additional dense non-wireless method, `method: pvifl`, is implemented alongside
+`fedavg`, `bbb`, and `fola`. It is synchronous Partitioned Variational Inference with
+per-client diagonal-Gaussian likelihood factors, cavity distributions, and damped
+natural-parameter factor aggregation. It is not FOLA and does not use the FOLA
+squared-gradient precision estimator. See
+[docs/PVIFL_IMPLEMENTATION.md](docs/PVIFL_IMPLEMENTATION.md) for the paper derivation,
+implementation choices, checkpoint semantics, matched MNIST/CIFAR profiles, and staged
+tuning recommendations.
+
+Initial locked-condition configs (no training is launched by reading or validating them):
+
+```text
+scripts/configs/pvifl/pvifl_mnist_s10.yaml
+scripts/configs/pvifl/pvifl_cifar10_a0p01_f1.yaml
+scripts/configs/pvifl/pvifl_cifar10_a0p01_f0p5.yaml  # optional matched half-data profile
+```
+
+Paper-prior (`prior_mean_mode: zero`) variants are also provided:
+
+```text
+scripts/configs/pvifl/pvifl_mnist_s10_paperprior.yaml
+scripts/configs/pvifl/pvifl_cifar10_a0p01_f1_paperprior.yaml
+scripts/configs/pvifl/pvifl_cifar10_a0p01_f0p5_paperprior.yaml
+```
+
+Example commands (run only after reviewing the config and completing the documented
+smoke-test gates):
+
+```bash
+python -m bayesfl.main --config scripts/configs/pvifl/pvifl_mnist_s10.yaml
+python -m bayesfl.main --config scripts/configs/pvifl/pvifl_cifar10_a0p01_f1.yaml
+```
+
+PVIFL currently requires all clients every round, client-specific unicast cavity
+messages, and `training.local_epochs <= 10`. It is dense and non-wireless; sparse
+FedKLS and the wireless allocator remain FOLA-only. The CIFAR profile uses
+`local_data_fraction=1.0` (full local partitions) with Dirichlet alpha 0.01; it is
+non-IID but not additionally subsampled.
