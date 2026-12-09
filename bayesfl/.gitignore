@@ -11,7 +11,7 @@ dist/
 data/
 
 # Logs
-logs/*.log
+logs/*
 
 # Experiment outputs
 # Ignore everything in outputs/ by default
@@ -55,3 +55,16 @@ outputs/*
 /outputs/**/communication/events.jsonl
 /outputs/**/metrics/client_metrics.csv
 /outputs/**/metrics/round_train_metrics.csv
+# Generated experimental data and results
+/data/
+/outputs/
+/reports/
+/logs/
+/backups/
+
+# Temporary development files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.backup.py
+/scripts/queues/*.lock
