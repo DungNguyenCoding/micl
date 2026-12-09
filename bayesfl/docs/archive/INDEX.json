@@ -1,0 +1,763 @@
+{
+  "schema": 1,
+  "source_archive": "bayesfl.zip",
+  "archive": "pre_rebuild_20261209.zip",
+  "archive_sha256": "96067fe785a014f9e1618784f3bd05a755373b3e933d929488074407a3b662e5",
+  "files": [
+    {
+      "path": "docs/ALGORITHM_NOTES.md",
+      "bytes": 1942,
+      "sha256": "c1d26ef7a7102f8a57fe2996cc3f581061bb1987fc3d6c012d450fcd337e916c"
+    },
+    {
+      "path": "docs/BASELINE_ARCHIVE_README.md",
+      "bytes": 534,
+      "sha256": "e1e7d0513e863d73b9b2f96f5888161f8afd7908742c61b10476b30db7f82d51"
+    },
+    {
+      "path": "docs/BASELINE_HANDOFF_README.md",
+      "bytes": 656,
+      "sha256": "1a42447bb2dd2648772895f584adabd219b707cb414546d87c3a3b634f71b93d"
+    },
+    {
+      "path": "docs/CHAT_HANDOFF.md",
+      "bytes": 24947,
+      "sha256": "447d942f5768d7a1d609a6850c40b0a09a31c031eb724b33974335bda65efbda"
+    },
+    {
+      "path": "docs/CLEANUP_STATE.md",
+      "bytes": 3818,
+      "sha256": "cf9c44011258ae4f7bcc1c17cfda909e7be4730d81be70ecaf5d0da23658af9e"
+    },
+    {
+      "path": "docs/COMMAND_RULES.md",
+      "bytes": 2677,
+      "sha256": "7915b81e031b75dd90bde5b1b679010815e623a51a0b8b0ca4e296305f367d2d"
+    },
+    {
+      "path": "docs/COMMUNICATION_ACCOUNTING.md",
+      "bytes": 2903,
+      "sha256": "c3fbf1c516e4533c02a90d100ad95112d2f8d64f5086dede2eec2a360eb2861d"
+    },
+    {
+      "path": "docs/DATA_AND_GIT.md",
+      "bytes": 1959,
+      "sha256": "cf3cbfe1237458805dfcca9afbd527d6c08140ece1e49e1116ee57429122aeda"
+    },
+    {
+      "path": "docs/DECISIONS_AND_NEXT_WORK.md",
+      "bytes": 1804,
+      "sha256": "0de60c176181dbe556cd1510095d827fdd7433de2500d5cde1ca13643e7affbd"
+    },
+    {
+      "path": "docs/DOCUMENTATION_VALIDATION.md",
+      "bytes": 2896,
+      "sha256": "3ecf9ba6c65c5c3700a03134165a05c0f09fd2b52d5b7f3d66bce35524a70048"
+    },
+    {
+      "path": "docs/DOC_CHANGELOG.md",
+      "bytes": 1237,
+      "sha256": "f91f0723c7e55f6149fb11a49732c22c16b1a3798e6e97165c9cda53f85e894f"
+    },
+    {
+      "path": "docs/evidence/CIFAR_R120_RESULTS_HISTORICAL.txt",
+      "bytes": 3518,
+      "sha256": "cbfa081699ceeae1e67e1ac352d3641108ddbc6a901aed6f42659fb9d9219f8f"
+    },
+    {
+      "path": "docs/evidence/CLEANUP_DRY_RUN_20261026_194253.csv",
+      "bytes": 32147,
+      "sha256": "e7d2f3c3d93b87a8649fa6f166789d62fac458d7fe0459ac1f2191545242fb0c"
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "bytes": 1014,
+      "sha256": "7c138f2b387b4d660b8926012d91e11ae1dd7de3f191521a3596001322dcb4be"
+    },
+    {
+      "path": "docs/evidence/SOURCE_INVENTORY_EXCERPT_20261026.txt",
+      "bytes": 3356,
+      "sha256": "8f6fe749a474a8238345cdb2ab0d2be22a74acf39357eb439d85da4a7ebf9a5f"
+    },
+    {
+      "path": "docs/evidence/STAGE2_MOVE_AND_VERIFY_TERMINAL.txt",
+      "bytes": 30947,
+      "sha256": "0ba5e52fb6efef5f94135d938a08eefe381df29feb0b627467f699ea96cad461"
+    },
+    {
+      "path": "docs/evidence/STAGE3_REGISTRY_20261026_211438.txt",
+      "bytes": 231749,
+      "sha256": "32ba1fd08e67fe2b2e8f23ddf2e401020b7909f6fb24a883e58a970cc5668ceb"
+    },
+    {
+      "path": "docs/EVIDENCE_AND_GAPS.md",
+      "bytes": 2875,
+      "sha256": "3cec1c263aff4099371c12c6207115aa77a4742236bda84efd89ead1334d92a4"
+    },
+    {
+      "path": "docs/EXPERIMENT_REGISTRY.json",
+      "bytes": 60302,
+      "sha256": "42f23e160dd1e0f09e8e3de28617cabfb4585655124d750d71f05478efa515fe"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/CHANGE_MANIFEST.json",
+      "bytes": 187558,
+      "sha256": "0fc92f7900f75be4837d8c3156a30f3ffec73eb046a7e38125ad2de70ef55ae5"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/COMMAND_RULES_LEGACY.txt",
+      "bytes": 20250,
+      "sha256": "5b099af768232a13916a0f94d83555649a22dcdd106fad76113e6c2294a56c34"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/docs/ALGORITHM_NOTES.md",
+      "bytes": 3917,
+      "sha256": "ca5bef4006e486c7458e3b1f4bdfcb8ba72ee4379205b8e15e8f5edd09da2f4b"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/docs/BASELINE_ARCHIVE_README.md",
+      "bytes": 9039,
+      "sha256": "6d15a00e098d646a78fbff6fa5ca13706e7dca9b36b8d69eabdd8e07adc5d43d"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/docs/BASELINE_HANDOFF_README.md",
+      "bytes": 92988,
+      "sha256": "3bc6322d891a7f87cfdd0d7af55c0b7cd004526b683794d7505043cb9f73452c"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/docs/PAPER_CIFAR10_PROFILE.md",
+      "bytes": 3407,
+      "sha256": "8a618df7a239f04902334252ce214c8042f6b13605affca4685c50e5f969b215"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/docs/SPARSE_IMPLEMENTATION_GUIDELINE.md",
+      "bytes": 49485,
+      "sha256": "0f85f55c2e14e3fb7a4e75f6a7b6b38d44da8c57e62f6bb3a980e8951b9d4edc"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/IMPLEMENTATION_REPORT.md",
+      "bytes": 15951,
+      "sha256": "16a0aef524e6ef7cbda86faa424b563ffec9e6f534ecbc200a99edf0014a8ebf"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/MULTICAST_TRANSITION_LEGACY.txt",
+      "bytes": 14781,
+      "sha256": "b2ef09c8eb919c8148e58b692d21ef3de0ea908dc6c0f65060cd1a8d53f035b2"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/PACKAGE_MANIFEST.txt",
+      "bytes": 2884,
+      "sha256": "72c79974ceb38ae8c502d666cd4be3e70de1aae3d492a058f60a453f571ad39c"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/pyproject.toml",
+      "bytes": 800,
+      "sha256": "1f94cd39a633f632a7da9eb351f1eeb6a31a911ff02f830c5512945ceb1226be"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/README.md",
+      "bytes": 2291,
+      "sha256": "57cf1c0f669c54003a23071613206e7bc78ec85a48907cb269536db8fc57da0c"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/requirements.txt",
+      "bytes": 379,
+      "sha256": "b4d49924646e9db423f724405bf92eae932555efea08b688c46f472bf2134054"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/SPARSE_README.md",
+      "bytes": 20942,
+      "sha256": "8bbeaa795b382ca8c1780f806b2495ac32ccc2269b4b668af26665c4ddec3d00"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/VALIDATION.md",
+      "bytes": 897,
+      "sha256": "a5422e2c5430f1854d137df159b17b42e77de15ab60cc48f381292dc3cb2bac8"
+    },
+    {
+      "path": "docs/history/pre_refresh_20261026/VALIDATION_SPARSE.md",
+      "bytes": 5524,
+      "sha256": "4e58b6a98eb9942c06f29f58ff5f390a5ef3d699918b3b602c9f842b3abddc1f"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/AGENTS.md",
+      "bytes": 1785,
+      "sha256": "64d056c6fcd03a0a3aaf0fe9175c9399a3541b7658c17667eb4b092889d52462"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/ALGORITHM_NOTES.md",
+      "bytes": 5502,
+      "sha256": "d019e15509a1342a7add407f82b30ae1decbefc6cb932dccc8c104be1cd5b4cb"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/CHAT_HANDOFF.md",
+      "bytes": 18035,
+      "sha256": "55f79daec56977a68527740e7295047f9f831b2c59b0bea17b61585ea29295cd"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/COMMAND_RULES.md",
+      "bytes": 6567,
+      "sha256": "dcee673372b5353bbf72aad55423e659bfd5000e8ffa084e53991b002077edab"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/COMMUNICATION_ACCOUNTING.md",
+      "bytes": 4007,
+      "sha256": "04c288a3c3091f61e6af8abaf066d3efc2f33b7568271df20090de5d4f50d01f"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/DATA_AND_GIT.md",
+      "bytes": 4832,
+      "sha256": "df947c8e383fbb91c26b477f8ec3a9eed6283974ec26d198b364cb03ebb914b5"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/DECISIONS_AND_NEXT_WORK.md",
+      "bytes": 3575,
+      "sha256": "cc3a5d24726b5cce47c02e2caa656923cc47f5415af4bd186b95904e5fff2e00"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/DOCUMENTATION_VALIDATION.md",
+      "bytes": 2406,
+      "sha256": "6681a12a0901ec682cd4e78ad2a97da1310efef5d9850cfe961bd1df485d6a9a"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/DOC_CHANGELOG.md",
+      "bytes": 1565,
+      "sha256": "2e936aced5b1c5a5d9544c15c68d2b5943df36a6c8206e520129ccfbe61e99f7"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/EVIDENCE_AND_GAPS.md",
+      "bytes": 6009,
+      "sha256": "6240b8624f05cc36656e0bd874680123b515385d94e95d42a29d640d736734e8"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/EXPERIMENT_REGISTRY.json",
+      "bytes": 57714,
+      "sha256": "1f0ad2d0b101c9a0f890726f012ef8daf34702d0836bec659faa0092e78414eb"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/LOCKED_EXPERIMENTS.md",
+      "bytes": 6161,
+      "sha256": "f31c444086373c239f6384a7ae136da936f7440185249d814591b536d745fb76"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/PAPER_CIFAR10_PROFILE.md",
+      "bytes": 1155,
+      "sha256": "80a346532fdf3a4e92bdce63aa612477a7cf1a1c21b41410537822e1bb591d92"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/README.md",
+      "bytes": 2652,
+      "sha256": "305fb327704dcbf3f2c0da28c0305d50b3717c51c5028429aa454ec76e6b1632"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/REPOSITORY_MAP.md",
+      "bytes": 6405,
+      "sha256": "6b1e8ca9eb3a98f2da23b96aba63665d510a96ed0e963eebb599ca5c7a1c5e13"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/RESULTS_AND_PLOTTING.md",
+      "bytes": 5862,
+      "sha256": "e03a286c4ae4924388adb23368729f4cd789251385361d13ef8d069dd4fac4e8"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/RUNBOOK.md",
+      "bytes": 7308,
+      "sha256": "6952298666418f72bcd87263a88a6dd533f52fc7521cb264e5ee9c36ecdd2c03"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/SCRIPT_REGISTRY.md",
+      "bytes": 4234,
+      "sha256": "585f47161b6a950aebce6670e26e1371b597ff266ee72260831d2e1e8bcccb98"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/START_HERE.md",
+      "bytes": 2511,
+      "sha256": "c5c9394e63dbcbd9759c5dc9f1eca167519a2560e8f319883f5697a556f34cc0"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/docs/tools/README.md",
+      "bytes": 20743,
+      "sha256": "d309a081df5f037f3c8014a697e884ca89cdccc2e1145167679b34baa58e602d"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/IMPLEMENTATION_REPORT.md",
+      "bytes": 1578,
+      "sha256": "35d90fd241a920e6322709f929d2a7951bf56d6bc9aa035f91ae4def3c5301b3"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/README.md",
+      "bytes": 416,
+      "sha256": "385be199254ecda284b7f8218d8e3ef86b45bf387430c13b40a97ebff832c6ec"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/SPARSE_README.md",
+      "bytes": 1188,
+      "sha256": "c2e74bc09497abd3e67c53e1fb5bc9290287640f7b505e59032e84a7f996cb37"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/VALIDATION.md",
+      "bytes": 1674,
+      "sha256": "26f8d0ae2bfdd9759137bf85f19f27acffaac2ccf076f4d1800e6178b953cb1b"
+    },
+    {
+      "path": "docs/history/pre_wireless_v1/VALIDATION_SPARSE.md",
+      "bytes": 1643,
+      "sha256": "f39195ec4d54defed736f80cbca8abcb4a014d53f5e4159a9dfb41d78a3fca1b"
+    },
+    {
+      "path": "docs/history/README.md",
+      "bytes": 1251,
+      "sha256": "2dbffa37def09da035d105ab3a2bc9ad2c7d1d44935ae5b5bb792d9f8d016a58"
+    },
+    {
+      "path": "docs/LOCKED_EXPERIMENTS.md",
+      "bytes": 7177,
+      "sha256": "5f8ef50bfd2ebf2910504d56c30e9d3355b970f2751c631cd1b5a5557121e8fa"
+    },
+    {
+      "path": "docs/PAPER_CIFAR10_PROFILE.md",
+      "bytes": 937,
+      "sha256": "d351747e2b2b11dd0efc18109dab6aaa9b47b8f50bb98f1e8f13e441886ade7a"
+    },
+    {
+      "path": "docs/PVIFL_IMPLEMENTATION.md",
+      "bytes": 16334,
+      "sha256": "c057e9b79b5b68dbf61dfb72f457e3fbe1c4ab293a1163b4da6e08bd9089190e"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1965,
+      "sha256": "113c035d5ef499323415aaa66284833f69e8eeba69b82f960f900c2e10e17365"
+    },
+    {
+      "path": "docs/REPOSITORY_MAP.md",
+      "bytes": 2512,
+      "sha256": "fff5ca9a2e358a347066180a7510db323ce4b9f952487e6213f70d52cdb5d632"
+    },
+    {
+      "path": "docs/RESULTS_AND_PLOTTING.md",
+      "bytes": 2482,
+      "sha256": "188d833662d77be9138be02ee15604109767c8048797da2f43f4494b7ab2877a"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "bytes": 1960,
+      "sha256": "5be784cf746a7af1d359041960e36cf0c158ea6af9cd1c624e04bae0ec396180"
+    },
+    {
+      "path": "docs/RUN_REGISTRY.md",
+      "bytes": 27193,
+      "sha256": "4ff02ba759dd3ee1da5506a0e63122cfef422f7ab4d589f046b2701384e5b0e3"
+    },
+    {
+      "path": "docs/SCRIPT_REGISTRY.md",
+      "bytes": 2172,
+      "sha256": "83e86e3cfc05ea7e326d66c97775fc89d09acc51ba4d6cce7934cd4d79a47f64"
+    },
+    {
+      "path": "docs/SPARSE_IMPLEMENTATION_GUIDELINE.md",
+      "bytes": 1729,
+      "sha256": "fdcb5053a9ec5649144a834001178d9d558b00feceb1f989ec33cc7d1feea145"
+    },
+    {
+      "path": "docs/stage41/IMPLEMENTATION_V1.md",
+      "bytes": 7053,
+      "sha256": "eecb65838da61af4fea193e6a126a15ab8d8d2493d6151d3a1acf54e4be2840e"
+    },
+    {
+      "path": "docs/START_HERE.md",
+      "bytes": 1670,
+      "sha256": "462c960b61ae52943db90bd779c92990f35d78679f77ca90d77303e669d7ee54"
+    },
+    {
+      "path": "docs/tools/export_handoff.py",
+      "bytes": 17418,
+      "sha256": "d2dfced8f069d462b414af625ef7dfff9fdb82b9e3e50cde2e468b2e41469b21"
+    },
+    {
+      "path": "docs/tools/README.md",
+      "bytes": 23178,
+      "sha256": "e922b9bcb516a53f5e56995295c93b7243a284fe0359b9d0e5244b35a17dc8b7"
+    },
+    {
+      "path": "docs/wireless/CHAT_HANDOFF_PAIRED_R11.md",
+      "bytes": 3856,
+      "sha256": "97819ebb8aee1c127bc5c8f9984c7fa4bee2d73b9a6f28768687ecf0fa42265f"
+    },
+    {
+      "path": "docs/wireless/CIFAR10_STAGED_PLAN.md",
+      "bytes": 17550,
+      "sha256": "03ecd11da75c4dff5f87b238b1c79959010017b8a5fa3f81db85fcf6a193d604"
+    },
+    {
+      "path": "docs/wireless/CIFAR_PAIRED_PRELONG_GATE.md",
+      "bytes": 8087,
+      "sha256": "4f685291052fb2afe7ff8640d8433d974102be06f55da34e905be6d9a6b8c9c6"
+    },
+    {
+      "path": "docs/wireless/CONFIGURATION.md",
+      "bytes": 4675,
+      "sha256": "881ba106377440977d8b779822de28ef1f34012c6e941000d88e1c3a668c1482"
+    },
+    {
+      "path": "docs/wireless/DECISIONS_AND_OPEN_ITEMS.md",
+      "bytes": 465,
+      "sha256": "497098abb9ec4866a45dae76c88b14b5b4d20e675480a2fa5e2c640e0b35e1b8"
+    },
+    {
+      "path": "docs/wireless/DESIGN_REVIEW.md",
+      "bytes": 432,
+      "sha256": "acc2d3433133272ec4cf27674c01a43ebe66e7060fe0d40e8a58fd4ff6795eef"
+    },
+    {
+      "path": "docs/wireless/evidence/cifar10_scheduling_pilot_v1/resource_preflight.txt",
+      "bytes": 4446,
+      "sha256": "9f2bcb3d03cf160bb42e661f1a58948df2b5bf1a56de1736c68fd687c39c4cce"
+    },
+    {
+      "path": "docs/wireless/evidence/cifar10_scheduling_pilot_v1/setup_checks.json",
+      "bytes": 1603,
+      "sha256": "f8c5d4a7827dd56d8f2b41d23706166ca1452ea8bfb382b43cfb675413274b9e"
+    },
+    {
+      "path": "docs/wireless/IMPLEMENTATION.md",
+      "bytes": 7539,
+      "sha256": "07b90352a8d078faa054ce36d616fe376ad2463ab5739ab159c5489bc00df613"
+    },
+    {
+      "path": "docs/wireless/IMPLEMENTATION_PLAN.md",
+      "bytes": 450,
+      "sha256": "f528656a9aea6e872e269935b33f0ebbb28972443cfe918e756dbf61aed9dff2"
+    },
+    {
+      "path": "docs/wireless/JOINT_CIFAR10_SENSITIVITY_R150_20261112.md",
+      "bytes": 9283,
+      "sha256": "73f1d092368afb24e8ad1768cfbb128bba085ca98db1a9de86483f71a6d1c647"
+    },
+    {
+      "path": "docs/wireless/JOINT_ONLY_SIX_SCENARIO_SENSITIVITY_PLAN_v1.md",
+      "bytes": 6123,
+      "sha256": "2561b713591e0df10f8a78d6c037c7a330bc610f5321b9c7c2cf8d560bd4d414"
+    },
+    {
+      "path": "docs/wireless/JOINT_R150_AUDIT_RUNBOOK_v1.md",
+      "bytes": 2184,
+      "sha256": "735672a8733affca7213caa784f409f59e13ccbcd7c4685258890de49ed04844"
+    },
+    {
+      "path": "docs/wireless/JOINT_SENSITIVITY_PLOTS_RUNBOOK_v1.md",
+      "bytes": 3973,
+      "sha256": "3358acfc69ef2f7d4d0705cec0c84b40ad8bce6ac81ecc1bb8d65bbe326e4c5f"
+    },
+    {
+      "path": "docs/wireless/OUTPUTS.md",
+      "bytes": 4053,
+      "sha256": "48656904d45292b7adb5811d3f284c24f16807156fa540ea8d06c6c581602ab1"
+    },
+    {
+      "path": "docs/wireless/preimplementation/DECISIONS_AND_OPEN_ITEMS.md",
+      "bytes": 4156,
+      "sha256": "064e95da8749212e062dc27815c6158d35c8230225ba4a4daa4999844f0867db"
+    },
+    {
+      "path": "docs/wireless/preimplementation/DESIGN_REVIEW.md",
+      "bytes": 15714,
+      "sha256": "7a76903044e99a11c98b5b98d58c3ad27ef8d4b7d60912003c387ab9c429d209"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/baseline_primary_endpoints.txt",
+      "bytes": 2074,
+      "sha256": "0c87a2cdc332692d0fcd768178d3ea58d7b501a969b8bd61b874c187a30b926a"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/baseline_pytest.txt",
+      "bytes": 854,
+      "sha256": "0b1cc1480e0401627606bb630baba2ae21d166c2ed447903aac8b66a66d2ee57"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/baseline_source_excerpts.txt",
+      "bytes": 46258,
+      "sha256": "04be18beac5667787bc74576b80e79f27e6ea07aed9d24fc3d8ed8afdadb0d42"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/primary_configuration_audit.json",
+      "bytes": 112696,
+      "sha256": "887b6c840591085644bfe7cd9c43d8c56ac1e60c6cfdbb09ee1e798340074a77"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/proposal_sources.txt",
+      "bytes": 91326,
+      "sha256": "051608ac2ed304a2716acfb23e7b5ddeafb2c0e91212d523922f85643036115b"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/review_checks.json",
+      "bytes": 944,
+      "sha256": "7d95ba4b18a858c08a8f50c164f30bff241c3d24646bdbd49d41d515e01eb4b4"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/review_checks.py",
+      "bytes": 4946,
+      "sha256": "305f70fbf89817f0755e344f1ecc99af1237f474987217033687ed984e340268"
+    },
+    {
+      "path": "docs/wireless/preimplementation/evidence/source_manifest.json",
+      "bytes": 3509,
+      "sha256": "3a2df599dde4d1635ff63c9cc831b1f22e06b6c3db695527b1e30770db37bcc2"
+    },
+    {
+      "path": "docs/wireless/preimplementation/IMPLEMENTATION_PLAN.md",
+      "bytes": 16494,
+      "sha256": "89c4e9f7b2e90848f285d78dd12fc7f71170efdacbd9fb2057106ea93644957f"
+    },
+    {
+      "path": "docs/wireless/preimplementation/README.md",
+      "bytes": 3730,
+      "sha256": "ce620b3f10680b456c9e0758dcd1e862e669f2ce0ed1506d51b778ab6b54ba59"
+    },
+    {
+      "path": "docs/wireless/preimplementation/REVIEW_MANIFEST.json",
+      "bytes": 2715,
+      "sha256": "ba4b808b48ee49d339626e8f4f4586de7e47ab206699e9ab3095fed3f310c820"
+    },
+    {
+      "path": "docs/wireless/preimplementation/SOURCE_AUDIT.md",
+      "bytes": 5335,
+      "sha256": "6044e91f6a036afecf28a555674c96055759ab4875804dd45fc14d967ea07cc9"
+    },
+    {
+      "path": "docs/wireless/preimplementation/VALIDATION_PLAN.md",
+      "bytes": 7356,
+      "sha256": "0048e160e929bc20b9926802e587cec6b212f623e336c1e975b58bfb07883be5"
+    },
+    {
+      "path": "docs/wireless/proposal/CHANGELOG.md",
+      "bytes": 1270,
+      "sha256": "a5414abc94b32887482d63759a5afb54b08174c5a1af7296dc1696c37012cba8"
+    },
+    {
+      "path": "docs/wireless/proposal/IMPLEMENTATION.md",
+      "bytes": 8541,
+      "sha256": "2036c3f7ec01aeb03e2c33e2be8ee7468ee054f8ee47d337ee315eeeac5b59e7"
+    },
+    {
+      "path": "docs/wireless/proposal/implementation.tex",
+      "bytes": 8481,
+      "sha256": "6aecec5b22a83972d804fc464d7b8558036f97c2e7a9c0405bb8927e4eb86b4b"
+    },
+    {
+      "path": "docs/wireless/proposal/joint_problem.tex",
+      "bytes": 5102,
+      "sha256": "1f6bc2c408ea3b97e4a0f8894f6a4254ec93826ba78e17f74e7dcad3bcbb3ed4"
+    },
+    {
+      "path": "docs/wireless/proposal/main.tex",
+      "bytes": 1734,
+      "sha256": "a5fb06f89c59596cad97c56837c860b80962fd1f7581d3a9308154cb77268e55"
+    },
+    {
+      "path": "docs/wireless/proposal/method1.tex",
+      "bytes": 11521,
+      "sha256": "d5dec72c9fc7a6c88499ef49820d4185bd1a68520cc4dae25d2ad74bcc681452"
+    },
+    {
+      "path": "docs/wireless/proposal/paper_section.tex",
+      "bytes": 34354,
+      "sha256": "97db19fa5454658446373763e05218ca932f1eca106b415aa6e5a01359abb25f"
+    },
+    {
+      "path": "docs/wireless/proposal/preamble.tex",
+      "bytes": 817,
+      "sha256": "b68d4a5ceeafb0f42af92800186be93389000ac93bb23dcab28e36cbecf7c70c"
+    },
+    {
+      "path": "docs/wireless/proposal/README.md",
+      "bytes": 3467,
+      "sha256": "b988fb9899acbfb4fd72f91678496f09f8d683d462800508246f48e8cc184d0f"
+    },
+    {
+      "path": "docs/wireless/proposal/references.tex",
+      "bytes": 910,
+      "sha256": "84451d5aeef17df26618eb5cfe24feb97884f8159328ea34d313ce8eee6c7018"
+    },
+    {
+      "path": "docs/wireless/proposal/wireless_model.tex",
+      "bytes": 8684,
+      "sha256": "bb0578fec9a771b8f45e9556b5dc3fd833688a0742618579421fd6a09e78aef8"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/independent_summary.json",
+      "bytes": 1724,
+      "sha256": "d2d53dc5ad5c5d36194e163748ad24d0ff367e64eaa1199debc966798e5326ab"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_accuracy_R150.png",
+      "bytes": 101915,
+      "sha256": "8705b020c29f629fb9ca5f259980e386aea0be48e4b9e718e35077b157acc21d"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_clients_true_weighted_KL.csv",
+      "bytes": 549923,
+      "sha256": "20b79bcefa3508722ec96a972d1a3c7f83bd61a5f960386457cb4ad520964131"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_client_retention_summary.csv",
+      "bytes": 2132,
+      "sha256": "f55fdf9f384ae716d3f3c8fbf48d13b0efad973b34a9b68f126464b099fdf0a8"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_control_event_breakdown.csv",
+      "bytes": 596,
+      "sha256": "46aec07e747a98b7a928db05dcde3973728a7d99b909e3645542d2489b1f4617"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_discarded_KL_R2_R150.png",
+      "bytes": 78716,
+      "sha256": "cfba3b4101966a42deb1c8a5f9bb02153eb1d8421b621fd24e2494ba3f7c681b"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_nll_R150.png",
+      "bytes": 90722,
+      "sha256": "42fb5fba43c55815896708abab941e99fb5c1e67f77a5816057ac4e2c62885a5"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/JOINT_R150_REVIEW.md",
+      "bytes": 10370,
+      "sha256": "3069b96c5e5c2e5312ac2f2c714e5834d31831fba96ed82eb429b0a525605e3f"
+    },
+    {
+      "path": "docs/wireless/r150_joint_20261110/joint_retention_R150.png",
+      "bytes": 110788,
+      "sha256": "6b06d0897ea0439593abc22f7163b1f75b300c80596c602d009efdc3cd0b81fb"
+    },
+    {
+      "path": "docs/wireless/README.md",
+      "bytes": 5776,
+      "sha256": "f24a86da72f3e6f2ce0aa2f4fdcf2d725b0384e6ad155f7be94eb2e391ec1ed2"
+    },
+    {
+      "path": "docs/wireless/RUNBOOK.md",
+      "bytes": 6967,
+      "sha256": "2d6def8bc37d5255e48b50987734187f84f4ec4199a1761f9792340a467d61a6"
+    },
+    {
+      "path": "docs/wireless/SAME_POSTERIOR_PROBE.md",
+      "bytes": 8631,
+      "sha256": "c466fb800d8877e7f71f6fd7c0a5a0fd7b8945830915c5fc0fef261637d4a8d0"
+    },
+    {
+      "path": "docs/wireless/SOURCE_AUDIT.md",
+      "bytes": 429,
+      "sha256": "d6c96d791e65fb7716a7ef3addf89d57f007d7e928bd5b054d8e0daaa94f807b"
+    },
+    {
+      "path": "docs/wireless/STATUS.md",
+      "bytes": 5207,
+      "sha256": "7c5b98b7b7171799db721dcf4fe6d49b5943e37d5c5a0dc1d872498516a029bd"
+    },
+    {
+      "path": "docs/wireless/VALIDATION.md",
+      "bytes": 6859,
+      "sha256": "c3dad0c05693e42aca1d5d6fa999485dcdb9ec3e86c2397c82ca61f67c33a2b3"
+    },
+    {
+      "path": "docs/wireless/VALIDATION_PLAN.md",
+      "bytes": 438,
+      "sha256": "4e8ed94d2cedf24d6775546216b66b3118f60920d0be2e750da7502d56f1e794"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1315,
+      "sha256": "cf9bd1f9f9f6e29c0e6cdf1d59dbb6b2e664acc560cc28f32d902894553e564c"
+    },
+    {
+      "path": "CHANGE_MANIFEST.json",
+      "bytes": 187558,
+      "sha256": "0fc92f7900f75be4837d8c3156a30f3ffec73eb046a7e38125ad2de70ef55ae5"
+    },
+    {
+      "path": "CIFAR_PAIRED_PRELONG_MANIFEST.json",
+      "bytes": 1707,
+      "sha256": "b10be6ee01cc75efc0f485c3302d237d23dc262df658bd9f6b96209c430aec57"
+    },
+    {
+      "path": "CIFAR10_WIRELESS_PILOT_SETUP_MANIFEST.json",
+      "bytes": 1560,
+      "sha256": "9847205074889e5a8b9fba769a9a099de6b9b53128e7571fffa952c41d450963"
+    },
+    {
+      "path": "DOCS_UPDATE_MANIFEST.json",
+      "bytes": 18390,
+      "sha256": "d24767bcba46f0ecdf3cd66c0aeb13adce95f3813c5a6d15b378acb615c38cf6"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "bytes": 909,
+      "sha256": "72c3ee4563c980aa4e21a98d62a24cb876817889293d30334185d165236feaac"
+    },
+    {
+      "path": "INSTALL_CIFAR_PAIRED_PRELONG.md",
+      "bytes": 6462,
+      "sha256": "be748ce5995dc1d48e4da67284e412f41e782021950e42b06844425bbc647da2"
+    },
+    {
+      "path": "INSTALL_CIFAR10_PILOT.md",
+      "bytes": 1411,
+      "sha256": "3d96fda4b903281de9178e66aea5ffbb7b00516692763d6c3638b443850cf043"
+    },
+    {
+      "path": "PACKAGE_MANIFEST.txt",
+      "bytes": 2884,
+      "sha256": "72c79974ceb38ae8c502d666cd4be3e70de1aae3d492a058f60a453f571ad39c"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 800,
+      "sha256": "1f94cd39a633f632a7da9eb351f1eeb6a31a911ff02f830c5512945ceb1226be"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5110,
+      "sha256": "33a0d40fcf960c3410c561fd2bde6290b44230a7a77b85e0bb45d71ee86aec2b"
+    },
+    {
+      "path": "README_JOINT_SENSITIVITY.txt",
+      "bytes": 164,
+      "sha256": "5320070a7db2ca280ae813f9c56e4ed0970e724569bc8303789693c7982d76ba"
+    },
+    {
+      "path": "README_MNIST_STAGE22_MULTISEED.md",
+      "bytes": 7612,
+      "sha256": "e14687638009a1b4dff4601152c575b79cece846f17b35a9fb49cedddf7beff6"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 379,
+      "sha256": "b4d49924646e9db423f724405bf92eae932555efea08b688c46f472bf2134054"
+    },
+    {
+      "path": "SPARSE_README.md",
+      "bytes": 941,
+      "sha256": "75d843a5a1e0b30cc9c4c1d943b152a3836cca7d5b6f9a445d3cd7b004b50670"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 596,
+      "sha256": "6f32ecbac8df12f902d983ad3fb244f7f76f0e3f641b8a9f60f289e252621f43"
+    },
+    {
+      "path": "VALIDATION_SPARSE.md",
+      "bytes": 932,
+      "sha256": "9d65bc9042af5ef03a131680d73998696f1931d462acc66a1b7419010ab63dc8"
+    },
+    {
+      "path": "WIRELESS_CHANGE_MANIFEST.json",
+      "bytes": 33512,
+      "sha256": "3c0124dfd14a30852f9ef72a59a502db799df2fbe3686ec73b79b0a035d6a418"
+    },
+    {
+      "path": "WIRELESS_IMPLEMENTATION_REPORT.md",
+      "bytes": 4030,
+      "sha256": "3dba8df2bb59bb4e1f6439bf686a8ce15ae96aa0ec0d633d904a5cfa2833df66"
+    }
+  ]
+}

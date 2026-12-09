@@ -1,33 +1,77 @@
-# Source and artifact map — wireless v1
+# Repository map and boundaries
 
-| Path | Responsibility |
-|---|---|
-| src/bayesfl/main.py | Original CLI plus explicit opt-in wireless routing/time-cap flag |
-| src/bayesfl/config.py | Legacy configs plus strictly parsed wireless section; disabled fingerprint compatible |
-| src/bayesfl/server.py | Original Flower path; rejects an accidentally misrouted enabled wireless config |
-| src/bayesfl/client.py | Original one-fit legacy client, unchanged |
-| src/bayesfl/training/ | Original FOLA/FedAvg/BBB learning code, unchanged |
-| src/bayesfl/models/ | Original model definitions, including current MNIST CNN |
-| src/bayesfl/data/ | Original preprocessing/partition/cache logic |
-| src/bayesfl/posterior/ | Original packing/scoring/reducer and fixed-ratio sparse protocol v1 |
-| src/bayesfl/communication.py, experiment_state.py, budget_server.py | Original byte-budget controller/accounting/resume |
-| src/bayesfl/evaluation.py | Original centralized evaluator, also used by wireless runner |
-| src/bayesfl/wireless/ | New isolated controller/protocol/channel/allocator modules |
-| scripts/ | Existing tools preserved plus explicitly named wireless tools |
-| docs/tools/export_handoff.py | Legacy24 plus opt-in explicit wireless-run exports |
-| tests/wireless/ | New numerical, protocol, runtime, tooling and optional real Flower tests |
-| validation/wireless/ | This release's actual CPU/compatibility/endpoint logs |
-| outputs/ | Existing paper results stay in place; new wireless outputs use new identities |
-| docs/history/pre_wireless_v1/ | Documentation immediately preceding this release |
+The Git root may be `~/DungNDH/micl`, one level above this project. Paths below are relative to
+`bayesfl/`. Other research repositories/directories under `micl/` are outside this refactor.
 
-Wireless modules: `payload.py` exact integer bytes; `oracle.py` client tails/thresholds;
-`allocation.py` server price coordination/baselines; `channel.py` rates/traces/timing;
-`protocol.py` grants/codec/prior fill; `client.py` preparation/persistent store/trainer calls;
-`transport.py` local/actual Flower RPC adapters; `controller.py` phase orchestration;
-`state.py` accounting/commit/strict resume; `runner.py` real data/model/evaluator assembly;
-`reporting.py` standard-library dynamic metric checks; `smoke.py` synthetic integration.
+```text
+bayesfl/
+  .gitignore
+  README.md
+  requirements.txt
+  packaging/pyproject.toml
+  src/bayesfl/
+    main.py, client.py, server.py, config.py, evaluation.py
+    training/, posterior/, models/, data/
+    wireless/
+    stage41/
+  scripts/
+    configs/stage41/
+    experiments/stage41_queue.py
+    analysis/stage41_benchmark.py
+    maintenance/
+    ... existing historical plotters, queues and generators ...
+  tests/pytest.ini
+  docs/                         # 13 active guides, plus indexed reference assets
+  data/                         # local datasets; not committed
+  outputs/
+    stage41/<study>/<run>/       # real metrics + local checkpoints
+    run_.../                    # preserved historical runs
+    partitions/                 # exact partition metadata; selected small arrays
+  logs/stage41/<study>/          # controller and run logs, PIDs, exit markers
+  reports/
+    stage41/<study>/             # generated summaries and review ZIPs
+    benchmarks/stage41_dense_v1/ # curated portable evidence, committed
+  plots/stage41/<benchmark>/     # reproducible generated figures, ignored
+  plots/publication/            # deliberate small publication selections
+  validation/                   # existing historical validation evidence
+```
 
-Model-array counters are not output-file sizes. Lightweight source/metrics ZIPs are not
-complete resume backups. Preserve partitions, checkpoint arrays and append-only ledgers
-separately for continuation. The sibling `bayesfl_historical_archive/` and cleanup
-manifests remain unchanged and are not part of the wireless installer.
+`stage41_v1` in an existing path is a historical namespace, not a stale run that should be moved.
+New queues use `stage41` for the topic folder; exact old paths remain valid.
+
+## Two implementations are intentionally separate
+
+`python -m bayesfl.main` dispatches legacy FedAvg/BBB/FOLA/`pvifl`, including the opt-in wireless
+routes. `python -m bayesfl.stage41.runner train --method pvi_vi` dispatches Stage 41.
+Its `--method fedavg` is the matched ResNet-20 baseline, not the old BasicCNN result.
+
+Stage 41 files:
+- `model.py`: ResNet-20, Gaussian layers, Flipout and BN split.
+- `data.py`: CIFAR subset, fixed partition, normalization and fingerprints.
+- `protocol.py`: sites, multicast packets, commit masks and byte accounting.
+- `train.py`: client updates, optimizers, persistent uncertainty state.
+- `runner.py`: CLI, checkpoints/RNG state, evaluation and compact exports.
+
+## Why package and test metadata moved
+
+The requested root has only three ordinary files. `pyproject.toml` was not disposable:
+it defined the editable package, entry points, dependencies and pytest configuration.
+Its replacement in `packaging/` retains the project/dependency declarations, changes source
+discovery to `../src`, and uses an inline readme. This is a source-tree **editable** packaging
+entry; standalone source-distribution/wheel publication is not promised.
+
+Use `PYTHONPATH="$PWD/src"` for research commands, or optional
+`python -m pip install --no-deps -e ./packaging`. Do not install into a different environment
+by accident. `tests/pytest.ini` is passed explicitly to pytest. A narrow legacy root-discovery
+patch recognizes `packaging/pyproject.toml`, including when commands run outside the project.
+
+## Compatibility kept deliberately
+
+`docs/EXPERIMENT_REGISTRY.json` is the unchanged legacy registry read by wireless study
+generators and checks. `docs/tools/export_handoff.py` keeps its legacy API.
+These small compatibility assets avoid editing historical experiments to fit a documentation
+layout. Their scope is labeled and they do not replace the Stage 41 benchmark manifest.
+
+No existing `outputs/`, `reports/`, `plots/`, `validation/`, or source-history archive is moved
+by the documentation installer. The prior documentation and root records are backed up outside
+the Git repository before replacement.

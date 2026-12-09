@@ -1,0 +1,2 @@
+round,mean_accuracy_pct,mean_nll,mean_ece_pct,predictive_accuracy_pct,predictive_nll,predictive_ece_pct,mc_samples
+150,57.85999894142151,1.2082135677337646,10.938318334228825,57.89999961853027,1.2478866577148438,14.793485967766173,32

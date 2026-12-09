@@ -1,0 +1,5 @@
+# Keep hash-sensitive experiment evidence in its original byte representation.
+**/metrics/*.csv -text
+**/*.json -text
+**/*.yaml -text
+**/*.npz binary

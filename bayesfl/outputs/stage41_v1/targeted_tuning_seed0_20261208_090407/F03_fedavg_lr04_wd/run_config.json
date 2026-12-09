@@ -1,0 +1,41 @@
+{
+  "companion_verified": false,
+  "data_kind": "cifar10",
+  "data_sha256": "52a81f4c07f9f552a3ddf6036939c11a1a045026dc30aee0031264ef1d5d91b3",
+  "deterministic": false,
+  "device_type": "cuda",
+  "eval_chunk": 2000,
+  "eval_every": 10,
+  "eval_rng_isolated": true,
+  "mc_eval": 8,
+  "mc_final": 32,
+  "partition_sha256": "a22b167a36d9f6332893d76abc39f3e48bd357a15d14dce1dfcaacfc1e130904",
+  "settings": {
+    "batch_size": 32,
+    "beta": 0.1,
+    "damping": 0.03,
+    "epochs": 2,
+    "fedavg_weight_decay": 0.0005,
+    "lr_min_frac": 0.01,
+    "method": "fedavg",
+    "momentum": 0.9,
+    "mu_lr": 0.04,
+    "prior_sigma": 0.05,
+    "rho_lr": 0.001,
+    "sched_rounds": 400,
+    "seed": 0,
+    "sigma0": 0.01,
+    "transport": "multicast"
+  },
+  "source_sha256": {
+    "__init__.py": "3a793af013bda4d36f49810de3495f9aa3b59f40bb694278f0b5b64558340be0",
+    "data.py": "05bb959327bdac7ce8c2c81678ebb6a5ccafcde8ab8a02f62581201fdacff379",
+    "model.py": "050fd54a833c6b620522bf9aa6907f701967035e17f8fad42ab87e6c79f5c039",
+    "protocol.py": "f3a662b77bdffc8fa0dc74f0a08b465d670683e626fd0309ba37105ca1b6a46b",
+    "runner.py": "3021317b94e0cdf37bfc3252d5a1a4fb8a62fa47cdc5456535e42f008ae3937a",
+    "train.py": "641e37a416301222d0b5d0cfd23d6415e3be1e697e0033310e26f599ec2663e0"
+  },
+  "test_sha256": "f9b1e2130bab680db56eb06d886f7f1ad0f1183907ceff4659d1735c890f5b04",
+  "torch_version": "2.11.0+cu128",
+  "version": "1.0.0"
+}

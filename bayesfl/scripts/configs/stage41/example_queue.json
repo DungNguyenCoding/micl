@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "note": "TEMPLATE ONLY. Seed 4 is illustrative future work, not authorized or already run. Dry-run is the default.",
+  "jobs": [
+    {
+      "name": "P01_seed4",
+      "profile": "P01",
+      "seed": 4
+    },
+    {
+      "name": "F02_seed4",
+      "profile": "F02",
+      "seed": 4
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Curated metric snapshots include SHA-256 identities: do not convert line endings.
+benchmarks/** -text

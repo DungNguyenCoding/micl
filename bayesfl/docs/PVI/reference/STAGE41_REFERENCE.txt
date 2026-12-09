@@ -1,0 +1,330 @@
+PVI-VI, Dirichlet alpha = 0.1: best configuration (Stage 41) - reimplementation spec
+====================================================================================
+
+Reference runs : results_fl/VG_a0.1_b1e-1_lr0.08_p0.05_h500{,_s1,_s2,_s3}   (seeds 0, 1, 2, 3)
+Source code    : fl.py + common.py (fl.py unchanged since 2026-11-14 09:08, i.e. before these runs on 2026-11-17)
+Target result  : test accuracy (MC-32 predictive, final round) 63.51 +- 0.62  (mean +- sample sd over the 4 seeds)
+Companion file : specs/partition_alpha0.1_partseed0.json  (the exact client partition; see section 3)
+
+Everything below describes what the code actually does. Section 12 lists the details that are easy to get wrong.
+
+
+1. Environment
+--------------
+- PyTorch 2.11.0+cu128, CUDA 12.8, cuDNN 9.19, NumPy 2.4.6, one NVIDIA RTX 5090.
+- Single process, GPU-resident data. The 100 clients are simulated sequentially inside one round.
+- torch.manual_seed(seed); np.random.seed(seed); torch.backends.cudnn.benchmark = True.
+  The code is not bit-deterministic: same-seed reruns differ by about 0.5-1.5 pt. Reproduce the seed mean, not individual seeds
+  (acceptance range in section 11).
+- Precision:
+  - Local training is float32.
+  - The server's natural parameters (lambda_sum, eta_sum, mu_g, lambda_g) are float64.
+  - The per-client site factors are stored in float32.
+
+
+2. Data
+-------
+- CIFAR-10, python version (data_batch_1..5 = 50,000 training images, test_batch = 10,000 test images).
+- Training subset: 10,000 images, class-balanced (1,000 per class).
+  - rng = np.random.RandomState(0)
+  - for c in 0..9: idx_c = rng.choice(np.where(y_all == c)[0], 1000, replace=False)
+  - Concatenate in class order 0..9. Subset sample j = original training index subset_orig_index[j].
+  - y_all is the 50,000 labels of data_batch_1..5 concatenated in file order.
+- Test set: all 10,000 test images.
+- Preprocessing: x / 255, then per-channel normalisation.
+  - mean = (0.4914, 0.4822, 0.4465)
+  - std  = (0.2470, 0.2435, 0.2616)
+- No data augmentation (aug = 0).
+
+
+3. Client partition (100 clients, per-class Dirichlet(0.1), part_seed = 0; the same partition for all 4 seeds)
+----------------------------------------------------------------------------------------------------------------
+- rng = np.random.RandomState(0); idx = [[] for 100 clients]
+- for c in 0..9:
+  - ic = np.where(y_subset == c)[0]; rng.shuffle(ic)
+  - cuts = (np.cumsum(rng.dirichlet(0.1 * np.ones(100))) * len(ic)).astype(int)[:-1]
+  - client k gets np.split(ic, cuts)[k]
+- Empty-client repair (not triggered here; 0 empty clients): an empty client takes one random sample from the currently
+  largest client, using rng_fix = RandomState(part_seed + 12345).
+- Each client's index list is then sorted.
+- Result: every client has data. Total 10,000; size min 4, median 70, max 702; 4.06 classes per client on average.
+- Client sizes n_k, k = 0..99:
+    126  50  11  13  46  15  50 107  95  22   32   5 251   8  61 123  81 702 225 211
+    138 310 141  34   7  31 112  57 107  67  127 346 149  36 409  54  87 100 134 196
+    119 188  17  30  88 155  93  13 117 164   32 140 239  85  79   4  17  18 255  88
+     56  66  56  97  68  17 150 162  47  42   56  27   7  90 124  33 181 215  19  13
+     49  26  61 159  43 116  58  95  43  72   16  19  65 292  61  18  30 126 179 129
+- Weights: w_k = n_k / N, N = 10,000.
+- The companion JSON holds the full partition. Use it if your RNG path differs.
+  - clients[k] = subset indices
+  - clients_orig[k] = original CIFAR-10 training indices
+  - subset_orig_index, subset_label, client_sizes
+- Check value: sha256 of ";".join(",".join(map(str, clients[k])) for k in 0..99) =
+  a22b167a36d9f6332893d76abc39f3e48bd357a15d14dce1dfcaacfc1e130904
+
+
+4. Model
+--------
+- Architecture: ResNet-20 (He et al. 2016) with BatchNorm and option-A (parameter-free) shortcuts. ReLU activations.
+- Layer sequence:
+  - conv3x3(3 -> 16), BN, ReLU
+  - 3 stages x 3 BasicBlocks, channels 16 / 32 / 64; the first block of stages 2 and 3 has stride 2
+  - global average pool
+  - fc(64 -> 10)
+- BasicBlock:
+  - out = ReLU(BN(conv3x3(x)))
+  - out = BN(conv3x3(out))
+  - return ReLU(out + shortcut(x))
+  - Shortcut when the shape changes (option A): x[:, :, ::2, ::2] zero-padded in channels by (cout - cin) / 2 on each side.
+    Otherwise the shortcut is the identity.
+- Every conv has a bias (bias=True), and so does the fc. All 19 convs and the fc are Bayesian, including their biases:
+  D = 269,034 Gaussian coordinates.
+- BatchNorm2d (19 layers): PyTorch defaults, eps 1e-5, momentum 0.1, affine.
+  - The BN layers are deterministic (point estimates, no prior or KL).
+  - BN affine parameters (1,376) and running statistics are trained or averaged as described in sections 7 and 8.
+- Initial means mu0, drawn once from torch's RNG after torch.manual_seed(seed):
+  - conv weight mu: kaiming_normal_ (fan_in, gain sqrt(2)), i.e. N(0, 2 / (cin * 9))
+  - fc weight mu: N(0, 1 / 64), i.e. std 0.125
+  - all bias mu: 0
+  - BN: weight 1, bias 0, running_mean 0, running_var 1
+- Bit-exact detail: the code first builds a deterministic ResNet-20 (det_model), which consumes RNG, and then the Bayesian one.
+  Module registration order is fc, conv1, ... (the fc is created first). This matters only for exact RNG reproduction.
+
+
+5. Variational family and forward pass
+--------------------------------------
+- Mean-field Gaussian q(theta) = N(mu, diag(sigma^2)) over the D coordinates.
+- Parameterisation: sigma = softplus(rho); rho = sigma + log(-expm1(-sigma)) (inverse softplus).
+- Training forward pass: Flipout (Wen et al. 2018), 1 MC sample per step (mc_train = 1). For a conv or linear op with input x
+  (batch B), one call is:
+  - eps_w ~ N(0, 1) with the weight's shape, and eps_b ~ N(0, 1) with the bias's shape: one draw per forward call, shared by the batch.
+  - dw = sigma_w * eps_w;  db = sigma_b * eps_b
+  - s_in  in {-1, +1}^(B x C_in): random signs per example and input channel (broadcast over H, W)
+  - s_out in {-1, +1}^(B x C_out): random signs per example and output channel
+  - y = op(x, mu_w, mu_b + db) + s_out * op(x * s_in, dw, no bias)
+  - The bias noise db is shared by the batch and not sign-flipped.
+- "Mean network" = the same net with weights = mu (no noise).
+
+
+6. PVI state and initialisation
+-------------------------------
+- Hyper-parameters:
+  - prior p = N(0, prior_sigma^2) with prior_sigma = 0.05: lambda_p = 1 / 0.05^2 = 400, eta_p = 0
+  - sigma0 = 0.01: initial global posterior std, lambda0 = 1 / sigma0^2 = 1e4 for every coordinate (weights and biases)
+  - LAM_FLOOR = lambda_p = 400 (equivalently sigma <= 0.05; this is also the sigma cap)
+- The global posterior is q = p * prod_k t_k. Each site t_k is stored in natural parameters (T_lam_k, T_eta_k), float32.
+- Initial sites: split q0 over the clients by w_k.
+  - T_lam_k = w_k * (lambda0 - lambda_p)
+  - T_eta_k = w_k * (lambda0 * mu0 - eta_p)
+  - Then lambda_sum = lambda_p + sum_k T_lam_k = lambda0 and eta_sum = eta_p + sum_k T_eta_k = lambda0 * mu0.
+- Global posterior: lambda_g = max(lambda_sum, 400); mu_g = eta_sum / lambda_g.
+- Global BN state BN_g = the initial BN of the Bayesian model.
+- Per-client persistent state: the Adam state of the rho optimizer (empty before the client's first round). Nothing else persists:
+  the SGD momentum on mu is reset every round.
+
+
+7. One round (r = 0, 1, ..., 599; every round, all 100 clients; synchronous)
+---------------------------------------------------------------------------
+Every client in a round starts from the same (mu_g, lambda_g, BN_g, lambda_sum, eta_sum). The server update happens after all
+100 clients have finished.
+
+Schedules (r is the 0-based round index):
+- cos(r, base) = base * [0.01 + 0.99 * 0.5 * (1 + cos(pi * min(r, 500) / 500))]
+- lr_mu(r)  = cos(r, 0.08): 0.08 -> 0.0008 over 500 rounds, then held at 0.0008
+- lr_rho(r) = cos(r, 1e-3): 1e-3 -> 1e-5 likewise
+
+Client k (n_k samples):
+
+a) Cavity (prior of the local step):
+   - lam_c = lambda_sum - T_lam_k
+   - ok_c  = lam_c > 400
+   - lam_c = max(lam_c, 400)
+   - mu_c  = (eta_sum - T_eta_k) / lam_c where ok_c, else mu_g
+
+b) Initialise the local q_k at the GLOBAL posterior (not the cavity):
+   - mu  <- mu_g
+   - rho <- softplus^-1(lambda_g^-1/2)
+   - Load BN_g (affine parameters and running statistics) into the model. The model is in train mode, so BN uses batch
+     statistics and updates its running statistics with momentum 0.1.
+
+c) Optimisers:
+   - opt_mu = SGD(all mu + BN affine parameters, lr = lr_mu(r), momentum 0.9, dampening 0, nesterov False, weight_decay 0).
+     It is created fresh every round, so the momentum buffer starts empty.
+   - opt_rho = Adam(all rho, lr = lr_rho(r), betas (0.9, 0.999), eps 1e-8, no weight decay).
+     If client k has a saved Adam state (step count, exp_avg, exp_avg_sq), load it and then set lr = lr_rho(r).
+     The rho values themselves are re-initialised from the global posterior every round; only Adam's moments persist.
+
+d) Constants:
+   - beta = 0.1; coef = beta / n_k (client size, not batch size)
+   - Proximal coefficient per coordinate: a = lr_mu(r) * coef * lam_c
+
+e) Mini-batches: 2 local epochs, batch size 32.
+   - Every epoch, a new random permutation of the client's samples (torch.randperm on the GPU), cut into consecutive batches of 32.
+   - The last batch keeps the remainder. A batch of size 1 is skipped when n_k >= 2 (to avoid single-sample BN).
+   - Steps per round: 2 (n_k = 4) to 44 (n_k = 702); 704 summed over the clients.
+
+f) Per step on batch (x, y):
+   - ce = mean over the batch of cross-entropy(model_flipout(x), y)
+   - kl = sum over the D coordinates of 0.5 * [lam_c * (sigma^2 + (stopgrad(mu) - mu_c)^2) - 1 - log(lam_c * sigma^2)]
+     (= KL(q_k || cavity); mu is detached, so the KL acts only on rho)
+   - loss = ce + coef * kl
+   - backward
+   - opt_mu.step(): mu and the BN affine parameters move along d ce only, with momentum
+   - Exact proximal step for the mean part of the KL, outside the momentum buffer: mu <- (mu + a * mu_c) / (1 + a), elementwise,
+     for every Gaussian coordinate (not BN)
+   - opt_rho.step(): rho moves along d ce (through Flipout) + coef * d/drho of the sigma part of the KL
+
+g) After the last step:
+   - Save client k's Adam state.
+   - Return mu_k = mu (float64), lambda_k = softplus(rho)^-2 (float64), and the client's BN tensors (weight, bias, running_mean,
+     running_var).
+
+h) New site (damping d = 0.03, in natural parameters):
+   - f_lam = lambda_k - lam_c
+   - f_eta = lambda_k * mu_k - lam_c * mu_c   (lam_c and mu_c are the values from step a)
+   - T_lam_k_new = 0.97 * T_lam_k + 0.03 * f_lam
+   - T_eta_k_new = 0.97 * T_eta_k + 0.03 * f_eta   (stored as float32)
+   - Site precisions may be negative; this is allowed.
+
+Server, after all 100 clients:
+
+i) EP safeguard. It never triggered in the reference runs (skip fraction 0 at every evaluated round).
+   - lam_new = lambda_sum + sum_k (T_lam_k_new - T_lam_k)
+   - ok = lam_new > 400
+   - Coordinates with ok = False keep every client's old site; the others take the new sites.
+
+j) Recompute the global posterior:
+   - lambda_sum = 400 + sum_k T_lam_k
+   - eta_sum    = sum_k T_eta_k   (float64 sums)
+   - lambda_g = max(lambda_sum, 400)
+   - mu_g = eta_sum / lambda_g
+
+k) BN_g = sum_k w_k * BN_k for weight, bias, running_mean and running_var (num_batches_tracked is copied, unused).
+   This averages the clients' running variances; it is not a pooled variance.
+
+
+8. Length and stopping
+----------------------
+- The reference runs stopped at exactly 600 rounds (all 4 seeds). This is the earliest possible stop under the code's rule.
+- For reproduction: run 600 rounds.
+- The code's rule, for completeness:
+  - Evaluate at round 1 and every 10 rounds.
+  - Keep the moving average of the last 5 MC-8 test accuracies (evaluations from round 10 on).
+  - best_r = the last evaluation round at which that average beat its previous best by more than 0.3 pt.
+  - Stop at the first evaluation round R with R >= 500 and R - max(best_r, 500) >= 100.
+  - Hard cap 1,500 rounds.
+  - best_r was 460 / 430 / 430 / 420, so every run stopped at 600.
+  - Note: this rule reads test accuracy (there is no validation split). Here it had no effect because it fired at its minimum.
+
+
+9. Evaluation (the reported number)
+-----------------------------------
+- Model: the final global posterior (mu_g, lambda_g) and BN_g after round 600.
+  - Not an EMA or SWA average. Those are logged by the code, evaluation only, and are not the reported number.
+  - BN in eval mode with the aggregated running statistics BN_g. No re-estimation.
+- Predictive: average of softmax over 32 Flipout forward passes (mc_test = 32).
+  - The test set is processed in chunks of 2,000 images.
+  - Each pass draws fresh eps_w and eps_b (shared within the chunk) and fresh per-example sign flips.
+- Metrics on the 10,000 test images:
+  - acc: % of argmax(p) == y
+  - NLL: mean of -log(max(p_y, 1e-12))
+  - ECE: 15 equal-width confidence bins (lo, hi], on max p, weighted by bin frequency, x 100
+  - acc_mean: accuracy of the mean network (weights = mu, eval-mode BN)
+- Use 32 samples. The code's training-time log uses 8 samples (mc_eval = 8), and on the same final model it reads about
+  1 pt lower (62.53 vs 63.51 averaged over the 4 seeds).
+
+
+10. Reference results
+---------------------
+Final metrics, round 600:
+
+            seed 0   seed 1   seed 2   seed 3   mean +- sd
+  acc (%)    64.00    63.37    63.98    62.69   63.51 +- 0.62
+  NLL        1.044    1.055    1.030    1.058   1.047 +- 0.013
+  ECE (%)     7.52     7.76     5.59     6.44    6.83 +- 1.01
+  mean-net   63.33    63.25    63.20    61.77   62.89 +- 0.75
+  sigma med 0.0218   0.0227   0.0218   0.0225  0.0222
+  sigma q05 / q95 (mean): 0.0142 / 0.0388
+  sigma min / max: about 0.009 / 0.05; 0.003-0.005 % of coordinates sit at the 0.05 cap
+
+Trajectory check: training-time log, MC-8 accuracy, mean +- sd over the seeds.
+
+  round      1      10     50     100    200    300    400    500    600
+  acc      12.9   27.9   49.7   50.1   51.1   56.2   63.0   62.8   62.5
+  sd        2.0    3.9    1.1    6.6    3.5    4.1    0.9    0.4    0.5
+  sigma_med .0101 .0105  .0124  .0146  .0184  .0209  .0219  .0221  .0222
+
+- The accuracy oscillates strongly between rounds 50 and 350 (posterior oscillation); the sd across seeds is up to 6.6 pt there.
+  It settles once lr_mu has decayed.
+- sigma grows smoothly from sigma0 = 0.01 and is almost identical across seeds (sd 2 % of the value).
+- Wall time: about 8.4 h per run, with 12 runs sharing one RTX 5090 and a 32-core CPU.
+
+
+11. Acceptance range for a reimplementation
+-------------------------------------------
+- Same-seed reruns of the original code differ by 0.5-1.5 pt, and the seed sd is 0.62.
+- A correct reimplementation should give:
+  - a 4-seed mean MC-32 accuracy within about 62.5-64.5
+  - NLL about 1.03-1.07
+  - sigma median 0.021-0.023 at round 600
+- sigma is the most sensitive check of the rho path (Adam persistence, cosine rho lr, KL coefficient).
+  If sigma stays near 0.01 or runs to the 0.05 cap, that path is wrong.
+
+
+12. Easy-to-miss details
+------------------------
+1. No weight decay anywhere. config.json shows wd 0.0005, but it applies only to FedAvg.
+2. The mean part of the KL is not in the gradient. It is applied as the exact proximal map after each SGD step, outside the
+   momentum buffer (kl_prox = 1).
+3. coef = beta / n_k uses the client's dataset size. CE is a batch mean, so the effective per-sample KL weight is beta / n_k.
+4. The rho Adam state persists per client across rounds (rho_persist = 1), including the step count used for bias correction.
+   The rho values do not persist; they restart from the global sigma every round. The mu momentum does not persist.
+5. Both learning rates follow the cosine schedule (horizon 500, floor 1 % of base): mu 0.08 and rho 1e-3.
+6. The local q starts at the global posterior. The KL is to the cavity, not to the prior.
+7. Damping (0.03) acts on the site natural parameters (lambda, lambda * mu), not on mu.
+8. The global precision is clamped at 1 / prior_sigma^2 = 400 (sigma <= 0.05), and so is the cavity precision.
+9. Biases are Gaussian too: same sigma0, same prior, KL included.
+10. BN affine parameters are trained with the mu optimizer (same lr and momentum, CE only). The server averages all BN tensors,
+    running statistics included, with weights n_k / N.
+11. Flipout bias noise is shared across the batch (not flipped). The weight noise is one eps draw per forward pass, decorrelated
+    across examples by the sign flips.
+12. A last mini-batch of size 1 is dropped. Two epochs are two independent reshuffles.
+13. Full participation: 100 / 100 clients every round. Sequential order 0..99 matters only for RNG.
+14. Report the MC-32 predictive of the final round's raw global model, with server-aggregated BN statistics.
+
+
+13. All config.json values (as logged)
+--------------------------------------
+Active for this method:
+  method pvi_vi | split dir | alpha 0.1 | clients 100 | n_train 10000 | part_seed 0 | seed 0/1/2/3 | aug 0 | act relu
+  rounds 1500 (cap) | converge 1, conv_window 5, conv_tol 0.3, conv_patience 100 | eval_every 10
+  local_epochs 2 | bs 32 | lr 0.08 | lr_sched cos | sched_rounds 500 | lr_min_frac 0.01 | momentum 0.9
+  beta 0.1 | sigma0 0.01 | prior_sigma 0.05 | damping 0.03 | kl_prox 1 | prox_scale 1.0
+  rho_opt adam | rho_lr 0.001 | rho_persist 1 | rho_stop 0 (never) | mc_train 1 | mc_eval 8 | mc_test 32
+  sigma_src vi | sigma_tie none | beta_scale none
+
+Evaluation or logging only (no effect on training):
+  diag_eval 1 (also logs a BN-re-estimated and an EMA model) | ema_decay 0.9,0.97 | swa_starts 150,200,250,300 | ckpt_every 10
+  Note: these extra evaluations draw Flipout noise, so they shift the RNG stream. That matters for bit-exactness only.
+
+Inactive for pvi_vi:
+  wd 0.0005 (FedAvg) | agg norm (PoE methods; PVI uses the site product) | server_lr 1.0 (agg wprod only) | shards 2 (shard split)
+  h0, beta2, clip, h_init, lr_bn (IVON) | lap_* (pvi_laplace) | fisher_every, fisher_start, fisher_ema, beta_sigma (sigma_src fisher)
+  damping_late null, damping_switch 0
+
+
+14. Original command line (seed 0; append --seed 1/2/3 for the others; later flags override earlier ones)
+----------------------------------------------------------------------------------------------------------
+./fl_run.sh VG_a0.1_b1e-1_lr0.08_p0.05_h500 --alpha 0.1 --beta 1e-3 --sigma0 0.01 --split dir --n_train 10000 --clients 100
+  --aug 0 --method pvi_vi --local_epochs 2 --lr 0.05 --momentum 0.9 --wd 0.0005 --prior_sigma 0.1 --agg norm --rho_lr 0.0001
+  --rho_opt adam --damping 0.03 --h0 0.1 --beta2 0.999 --clip 0.001 --h_init persist --lr_bn 0.05 --rounds 1500 --lr_sched cos
+  --sched_rounds 400 --lr_min_frac 0.01 --converge 1 --conv_window 5 --conv_tol 0.3 --conv_patience 100 --diag_eval 1
+  --kl_prox 1 --beta 3e-2 --rho_persist 1 --rho_lr 1e-3 --swa_starts 150,200,250,300
+  --beta 1e-1 --lr 0.08 --prior_sigma 0.05 --sched_rounds 500
+
+Effective: beta 0.1, lr 0.08, prior_sigma 0.05, sched_rounds 500, rho_lr 1e-3 (section 13).
+Saved model: results_fl/<run>/model.pt = {mu: float32[D], lam: float32[D] (canonical order fc, conv1, layers.*.conv1/conv2;
+weight then bias per module), bn: BN state dict}.
+
+Caveat: these hyper-parameters were selected on the test set (no validation split), so 63.51 is slightly optimistic as an
+estimate of generalisation. This does not affect reproduction.

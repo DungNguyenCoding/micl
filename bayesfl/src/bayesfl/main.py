@@ -22,7 +22,7 @@ def _project_root() -> Path:
     # Works in editable installs from this repository.
     here = Path(__file__).resolve()
     for parent in here.parents:
-        if (parent / "scripts" / "configs").exists() and (parent / "pyproject.toml").exists():
+        if (parent / "scripts" / "configs").exists() and ((parent / "pyproject.toml").exists() or (parent / "packaging" / "pyproject.toml").exists()):
             return parent
     return Path.cwd()
 

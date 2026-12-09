@@ -1,0 +1,12 @@
+{
+  "completed_rounds": 150,
+  "cumulative": {
+    "array_bytes": 32773692000,
+    "core_bytes": 32606920800,
+    "modeled_total_bytes": 32773874550
+  },
+  "requested_rounds": 150,
+  "status": "COMPLETE",
+  "stop_reason": "max_rounds",
+  "synthetic": false
+}

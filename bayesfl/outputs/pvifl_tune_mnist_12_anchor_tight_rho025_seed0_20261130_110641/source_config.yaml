@@ -1,0 +1,77 @@
+communication:
+  budget_metric: cumulative_all_array_bytes
+  deterministic_client_schedule: true
+  downlink_mode: unicast
+  max_communication_bytes: null
+compression:
+  covariance_representation: precision
+  keep_ratio: 1.0
+  precision_policy: strict
+  score_precision_floor: null
+  selection_rule: dense
+data:
+  augment: false
+  autoaugment_policy: none
+  crop_fill: 0
+  crop_padding: 0
+  cutout_holes: 0
+  cutout_length: 16
+  dataset: mnist
+  normalize_mean:
+  - 0.1307
+  normalize_std:
+  - 0.3081
+  num_classes: 10
+  partition:
+    labels_per_client: 1
+    samples_per_client: 10
+    type: fixed_labels
+  random_flip: false
+  root: ./data
+federation:
+  clients_per_round: 20
+  num_clients: 20
+method: pvifl
+model:
+  group_norm_groups: 8
+  name: mnist_cnn_16_32_128
+output:
+  checkpoint_every: 10
+  logs_dir: ./logs
+  outputs_dir: ./outputs
+  save_full_client_posteriors: false
+pvifl:
+  damping: 0.025
+  grad_clip_norm: null
+  log_std_max: 2.0
+  log_std_min: -5.0
+  lr: 0.002
+  mc_eval: 20
+  mc_train: 1
+  optimizer: adam
+  optimizer_eps: 1.0e-08
+  precision_max: 100000000.0
+  precision_min: 1.0e-08
+  prior_mean_mode: model_init
+  prior_std: 0.1
+run_name: pvifl_tune_mnist_12_anchor_tight_rho025_seed0
+runtime:
+  central_eval_device: auto
+  client_num_cpus: 2.0
+  client_num_gpus: 0.125
+  seed: 0
+  torch_num_threads: 1
+  verbose_flower: false
+training:
+  batch_size: 10
+  grad_clip_norm: null
+  local_epochs: 5
+  lr: 0.1
+  lr_decay_rounds: 400
+  lr_min: 0.1
+  lr_schedule: constant
+  momentum: 0.0
+  optimizer: adam
+  paper00_strict: false
+  rounds: 20
+  weight_decay: 0.0

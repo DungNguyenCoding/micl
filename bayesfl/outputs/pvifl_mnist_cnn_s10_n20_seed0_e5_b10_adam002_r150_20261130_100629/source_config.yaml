@@ -1,0 +1,75 @@
+run_name: pvifl_mnist_cnn_s10_n20_seed0_e5_b10_adam002_r150
+method: pvifl
+data:
+  dataset: mnist
+  root: ./data
+  num_classes: 10
+  augment: false
+  crop_padding: 0
+  crop_fill: 0
+  random_flip: false
+  autoaugment_policy: none
+  cutout_holes: 0
+  cutout_length: 16
+  normalize_mean: [0.1307]
+  normalize_std: [0.3081]
+  partition:
+    type: fixed_labels
+    samples_per_client: 10
+    labels_per_client: 1
+federation:
+  num_clients: 20
+  clients_per_round: 20
+model:
+  name: mnist_cnn_16_32_128
+  group_norm_groups: 8
+training:
+  optimizer: adam  # PVIFL uses pvifl.optimizer/pvifl.lr
+  lr: 0.1
+  momentum: 0.0
+  weight_decay: 0.0
+  batch_size: 10
+  local_epochs: 5
+  rounds: 150
+  lr_schedule: constant
+  lr_min: 0.1
+  lr_decay_rounds: 400
+  grad_clip_norm: null
+  paper00_strict: false
+pvifl:
+  prior_mean_mode: model_init
+  prior_std: 1.0
+  damping: 0.025
+  optimizer: adam
+  lr: 0.002
+  optimizer_eps: 1.0e-08
+  mc_train: 1
+  mc_eval: 20
+  log_std_min: -5.0
+  log_std_max: 2.0
+  precision_min: 1.0e-08
+  precision_max: 1.0e+08
+  grad_clip_norm: null
+runtime:
+  client_num_cpus: 2.0
+  client_num_gpus: 0.125
+  central_eval_device: auto
+  seed: 0
+  torch_num_threads: 1
+  verbose_flower: false
+output:
+  logs_dir: ./logs
+  outputs_dir: ./outputs
+  checkpoint_every: 10
+  save_full_client_posteriors: false
+compression:
+  selection_rule: dense
+  keep_ratio: 1.0
+  covariance_representation: precision
+  precision_policy: strict
+  score_precision_floor: null
+communication:
+  max_communication_bytes: null
+  budget_metric: cumulative_all_array_bytes
+  downlink_mode: unicast
+  deterministic_client_schedule: true

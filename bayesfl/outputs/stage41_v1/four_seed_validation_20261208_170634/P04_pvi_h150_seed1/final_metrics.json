@@ -1,0 +1,10 @@
+{
+  "mc_samples": 32,
+  "mean_accuracy_pct": 57.02999830245972,
+  "mean_ece_pct": 11.041192838456482,
+  "mean_nll": 1.2346570491790771,
+  "predictive_accuracy_pct": 56.99999928474426,
+  "predictive_ece_pct": 14.378901100280927,
+  "predictive_nll": 1.265613079071045,
+  "round": 150
+}

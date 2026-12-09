@@ -26,10 +26,9 @@ import zipfile
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 TEXT_SUFFIXES = {'.tex', '.py', '.sh', '.yaml', '.yml', '.json', '.md', '.txt', '.toml', '.ini', '.cfg'}
 EXCLUDED_PARTS = {'.git', '__pycache__', '.pytest_cache', '.venv', 'venv', 'node_modules'}
-ROOT_FILES = ('README.md', 'AGENTS.md', 'SPARSE_README.md', 'IMPLEMENTATION_REPORT.md',
-              'VALIDATION.md', 'VALIDATION_SPARSE.md', 'pyproject.toml', 'requirements.txt',
-              'CHANGE_MANIFEST.json', 'PACKAGE_MANIFEST.txt', 'DOCS_UPDATE_MANIFEST.json', '.gitignore',
-              'WIRELESS_CHANGE_MANIFEST.json', 'WIRELESS_IMPLEMENTATION_REPORT.md')
+ROOT_FILES = ('README.md', 'requirements.txt', '.gitignore', 'packaging/pyproject.toml',
+              'tests/pytest.ini', 'outputs/.gitattributes', 'reports/.gitattributes',
+              'docs/archive/pre_rebuild_20261209.zip')
 
 
 def fail(message: str) -> None:
@@ -180,6 +179,23 @@ def selected_export_files(root: Path, registry: dict) -> dict[str, Path]:
                 if p.stat().st_size > 20*1024*1024:
                     fail(f'Unexpectedly large text/fixture; review before sharing: {rel}')
                 files[rel] = p
+    # Curated read-only benchmark evidence is portable and small; never copy all reports.
+    approved = root / 'reports' / 'benchmarks'
+    if approved.is_dir():
+        for current, dirs, names in os.walk(approved, followlinks=False):
+            dirs[:] = sorted(d for d in dirs if d not in EXCLUDED_PARTS)
+            for d in dirs:
+                if (Path(current)/d).is_symlink():
+                    fail(f'Export refuses symlinked benchmark directory: {Path(current)/d}')
+            for name in sorted(names):
+                item = Path(current)/name
+                if item.suffix not in {'.csv', '.json', '.md', '.py'}:
+                    continue
+                rel = item.relative_to(root).as_posix()
+                safe_path(root, rel)
+                if item.stat().st_size > 20*1024*1024:
+                    fail(f'Oversized curated benchmark file: {rel}')
+                files[rel] = item
     for run in registry['runs']:
         if not run['primary_figure']:
             continue
@@ -235,7 +251,7 @@ def export(root: Path, registry: dict, results: list[dict], wireless_results: li
                'python_executable': sys.executable, 'python_version': platform.python_version(),
                'installed_distribution_versions': versions, 'primary_endpoints': results,
                'wireless_endpoints': wireless_results,
-               'scope': f'Current code/docs/configs/tests, {len(results)} legacy primary endpoints and {len(wireless_results)} explicit wireless runs; not a full backup.',
+               'scope': f'Current code/docs/configs/tests, approved compact reports/benchmarks, {len(results)} legacy primary endpoints and {len(wireless_results)} explicit wireless runs; not a full backup.',
                'excluded': ['datasets', 'model weights', 'resume arrays', 'communication events ledgers',
                             'logs', '.git', 'partition NPZs', 'historical experiment trees', 'environment secrets'],
                'snapshot_warning': 'Per-file stability is checked. Whole-tree atomicity is not guaranteed; stop writers before export.'}
@@ -256,7 +272,7 @@ def export(root: Path, registry: dict, results: list[dict], wireless_results: li
         out.writestr('HANDOFF_CAPTURE.json', json.dumps(summary, indent=2)+'\n')
         out.writestr('HANDOFF_FILE_HASHES.json', json.dumps(index, indent=2)+'\n')
         out.writestr('READ_ME_FIRST.txt',
-            'Read bayesfl/docs/CHAT_HANDOFF.md and HANDOFF_CAPTURE.json first.\n'
+            'Read bayesfl/docs/CURRENT_STATE.md, bayesfl/docs/WORKFLOW.md and HANDOFF_CAPTURE.json first.\n'
             'This is a lightweight source/metrics snapshot, not a resume backup.\n'
             'No model weights, raw data, partition NPZs or full resume ledger are included.\n'
             'Review paths, code, configs and metadata before sharing externally.\n')

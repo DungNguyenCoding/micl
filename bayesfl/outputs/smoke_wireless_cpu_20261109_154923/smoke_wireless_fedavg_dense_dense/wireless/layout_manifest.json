@@ -1,0 +1,52 @@
+{
+  "auxiliary_policy": "baseline_named_parameters_only",
+  "bitmap_bitorder": "little",
+  "d": 37,
+  "entries": [
+    {
+      "count": 20,
+      "dtype": "float32",
+      "name": "0.weight",
+      "offset": 0,
+      "representation": "mean_only",
+      "shape": [
+        5,
+        4
+      ]
+    },
+    {
+      "count": 5,
+      "dtype": "float32",
+      "name": "0.bias",
+      "offset": 20,
+      "representation": "mean_only",
+      "shape": [
+        5
+      ]
+    },
+    {
+      "count": 10,
+      "dtype": "float32",
+      "name": "2.weight",
+      "offset": 25,
+      "representation": "mean_only",
+      "shape": [
+        2,
+        5
+      ]
+    },
+    {
+      "count": 2,
+      "dtype": "float32",
+      "name": "2.bias",
+      "offset": 35,
+      "representation": "mean_only",
+      "shape": [
+        2
+      ]
+    }
+  ],
+  "layout_id": "8270671c7f8222d944ba5ffd72bcb3e802098c6848dd99e61f8a1317cff860c0",
+  "order": "named_parameters/C",
+  "version": 1
+}

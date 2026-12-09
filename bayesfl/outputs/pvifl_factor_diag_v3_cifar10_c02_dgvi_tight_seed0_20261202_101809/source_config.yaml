@@ -1,0 +1,86 @@
+communication:
+  budget_metric: cumulative_all_array_bytes
+  deterministic_client_schedule: true
+  downlink_mode: unicast
+  max_communication_bytes: null
+compression:
+  covariance_representation: precision
+  keep_ratio: 1.0
+  precision_policy: strict
+  score_precision_floor: null
+  selection_rule: dense
+data:
+  augment: true
+  autoaugment_policy: cifar10
+  crop_fill: 128
+  crop_padding: 4
+  cutout_holes: 1
+  cutout_length: 16
+  dataset: cifar10
+  normalize_mean:
+  - 0.5
+  - 0.5
+  - 0.5
+  normalize_std:
+  - 0.5
+  - 0.5
+  - 0.5
+  num_classes: 10
+  partition:
+    dirichlet_alpha: 0.01
+    local_data_fraction: 0.5
+    type: paper_dirichlet
+  random_flip: true
+  root: ./data
+federation:
+  clients_per_round: 20
+  num_clients: 20
+method: pvifl
+model:
+  group_norm_groups: 8
+  name: paper_basiccnn
+output:
+  checkpoint_every: 10
+  logs_dir: ./logs
+  outputs_dir: ./outputs
+  save_full_client_posteriors: false
+pvifl:
+  damping: 0.05
+  grad_clip_norm: 10.0
+  log_std_max: 2.0
+  log_std_min: -5.0
+  lr: 0.01
+  mc_eval: 20
+  mc_train: 4
+  optimizer: sgd
+  optimizer_eps: 1.0e-08
+  precision_max: 100000000.0
+  precision_min: 1.0e-08
+  prior_mean_mode: model_init
+  prior_std: 0.3
+  first_init_std: 0.03
+  logstd_lr: null
+  local_init: global
+  diagnostics: true
+  probe_mc: 4
+run_name: pvifl_factor_diag_v3_cifar10_c02_dgvi_tight_seed0
+runtime:
+  central_eval_device: auto
+  client_num_cpus: 2.0
+  client_num_gpus: 0.25
+  seed: 0
+  torch_num_threads: 1
+  verbose_flower: false
+training:
+  batch_size: 32
+  grad_clip_norm: 10.0
+  local_epochs: 5
+  lr: 0.02
+  lr_decay_rounds: 400
+  lr_min: 0.0001
+  lr_schedule: cosine
+  momentum: 0.0
+  optimizer: adam
+  paper00_strict: false
+  rounds: 50
+  weight_decay: 0.0

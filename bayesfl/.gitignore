@@ -1,70 +1,135 @@
-# Python
+# BayesFL documentation/reproducibility policy v2. Scope: this project only.
+# Existing tracked files are NOT removed by these patterns. Run the Git audit.
+# /data/ is anchored: src/bayesfl/data/*.py MUST remain trackable.
+
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
+.venv/
+venv/
 build/
 dist/
-.venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
+/backups/
+/modified_source/
+/data/
+/logs/
+/tmp/
+/.codex/
+/AGENTS.md
+*.backup.py
+*.bak
+*.before_*
+*.lock
+*.pid
+*.exit
 
-# Datasets
-data/
-
-# Logs
-logs/*
-
-# Experiment outputs
-# Ignore everything in outputs/ by default
-outputs/*
-
-# Keep plots
-!outputs/plots/
-!outputs/plots/**
-!outputs/plots/.gitkeep
-
-# Keep reusable partitions
-!outputs/partitions/
-!outputs/partitions/**
-!outputs/partitions/.gitkeep
-
-# Keep FULL simulation results only
-# Any output directory whose run_name starts with "run"
-!outputs/run*/
-!outputs/run*/**
-
-# ==========================================
-# Large archives
-# ==========================================
-*.zip
-*.tar.gz
-
-# ==========================================
-# Model weights and checkpoints
-# ==========================================
+# Heavy/binary experiment artifacts, wherever a script writes them.
 *.pt
 *.pth
 *.ckpt
+*.safetensors
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.log
+*.jsonl
+/checkpoints/
 
+# Keep traversal possible; only the small, plot-ready leaves below are eligible.
+/outputs/**
+!/outputs/**/
+!/outputs/.gitattributes
+!/outputs/**/metrics/global_metrics.csv
+!/outputs/**/metrics/endpoint_metrics.csv
+!/outputs/**/metrics/round_metrics.csv
+!/outputs/**/metrics/round_train_metrics.csv
+!/outputs/**/metrics/wireless_rounds.csv
+!/outputs/**/metrics/wireless_clients.csv
+!/outputs/**/run_config.json
+!/outputs/**/resolved_config.yaml
+!/outputs/**/source_config.yaml
+!/outputs/**/config.yaml
+!/outputs/**/partition_metadata.json
+!/outputs/**/partition.json
+!/outputs/**/layout.json
+!/outputs/**/final_metrics.json
+!/outputs/**/status.json
+!/outputs/**/run_summary.json
+!/outputs/**/environment.json
+!/outputs/**/communication/protocol.json
+!/outputs/**/communication/layout_manifest.json
+!/outputs/**/wireless/protocol.json
+!/outputs/**/wireless/layout_manifest.json
+!/outputs/**/wireless/channel_trace.csv
+!/outputs/partitions/*.json
+!/outputs/partitions/*.npz
+# A compact per-run portability manifest is metadata, NOT a resume checkpoint.
+!/outputs/**/portable_manifest.json
+# These directories always remain local even if they contain allowlisted filenames.
 /outputs/**/checkpoints/
 /outputs/**/resume/
+/outputs/**/wireless_resume/
 /outputs/**/posterior/
-
-# ==========================================
-# Large experiment logs
-# ==========================================
-/outputs/**/communication/events.jsonl
+/outputs/**/source/
 /outputs/**/metrics/client_metrics.csv
-/outputs/**/metrics/round_train_metrics.csv
-# Generated experimental data and results
-/data/
-/outputs/
-/reports/
-/logs/
-/backups/
 
-# Temporary development files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-*.backup.py
-/scripts/queues/*.lock
+# reports/ contains generated exports and curated shareable evidence.
+/reports/**
+!/reports/**/
+!/reports/.gitattributes
+!/reports/**/summary.csv
+!/reports/**/summary.md
+!/reports/**/trajectory.csv
+!/reports/**/comparison.csv
+!/reports/**/adam_vs_sgd.csv
+!/reports/benchmarks/**/*.csv
+!/reports/benchmarks/**/*.json
+!/reports/benchmarks/**/*.md
+!/reports/benchmarks/**/source/*.py
+/reports/**/checkpoints/
+/reports/**/resume/
+/reports/**/wireless_resume/
+/reports/**/posterior/
+/reports/**/client_metrics.csv
+/reports/**/*.npz
+/reports/**/*.npy
+/reports/**/*.pt
+/reports/**/*.pth
+/reports/**/*.zip
+/reports/**/*.log
+/reports/**/*.jsonl
+
+# Regenerate plots; only deliberately selected publication figures are eligible.
+/plots/**
+!/plots/publication/
+!/plots/publication/**/
+!/plots/publication/**/*.pdf
+!/plots/publication/**/*.png
+!/plots/publication/**/*.svg
+!/plots/publication/**/*.csv
+
+# Small, named exceptions: exact historical documentation capsule; test fixtures.
+!/docs/archive/pre_rebuild_20261209.zip
+!/tests/fixtures/**/*.npz
+
+# Never hide package data loaders behind a parent data/ rule.
+!/src/bayesfl/data/
+!/src/bayesfl/data/**

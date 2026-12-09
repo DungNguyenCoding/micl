@@ -1,0 +1,14 @@
+{
+  "array_accounting": "one multicast model + individual actual packet arrays",
+  "clock": "fixed slots, control reservation, modeled preparation max; no simulated sleep",
+  "control_accounting": "canonical UTF-8 JSON of instructions/replies; excludes Flower/network framing",
+  "layout_id": "8270671c7f8222d944ba5ffd72bcb3e802098c6848dd99e61f8a1317cff860c0",
+  "method": "fedavg",
+  "num_clients": 3,
+  "policy": "dense",
+  "power_model": "fixed PSD; ideal successful digital delivery; not AirComp",
+  "protocol": "fedkls_wireless_integer_precision_v2",
+  "round_target_s": 1.0,
+  "selection_rule": "dense",
+  "trace_sha256": null
+}
