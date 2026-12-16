@@ -1,34 +1,19 @@
 # PVI research
 
-**Active implementation:** Stage 41 `pvi_vi` in `src/bayesfl/stage41/`.
-Its matched comparator is `fedavg` in the same runner. The older `method: pvifl` is separate.
+The completed CIFAR-10 Stage 41 PVI and PVI-FedKLS reference is frozen at
+R200/H200, alpha=.1. Next research direction: **dense MNIST PVI**; no MNIST
+Stage 41 implementation or chosen configuration yet. See [CURRENT_STATE](../CURRENT_STATE.md).
 
-Read [METHOD](METHOD.md) for mathematics and state flow; [BENCHMARK](BENCHMARK.md) for frozen
-settings/results; [LEGACY_PVIFL](LEGACY_PVIFL.md) for the earlier unsuccessful implementation.
-The exact supplied [Stage 41 report](reference/STAGE41_REFERENCE.txt) is retained as a reference,
-not overwritten by the adapted R150/R200 results.
+- [METHOD](METHOD.md): dense PVI mathematics, training and communication.
+- [BENCHMARK](BENCHMARK.md): frozen dense PVI/FedAvg settings and results.
+- [SPARSE_FEDKLS](SPARSE_FEDKLS.md): sparse accepted-site protocol and reproduction.
+- [SPARSE_BENCHMARK](SPARSE_BENCHMARK.md): completed fixed-round CIFAR sparse results,
+  seed-0 sweep, four-seed comparisons, portable evidence and limitations.
+- [INSPECTION_R200](INSPECTION_R200.md): bounded historical FOLA and repaired alpha=.01 study.
+- [LEGACY_PVIFL](LEGACY_PVIFL.md): earlier unsuccessful `pvifl` diagnostics.
+- [Stage 41 reference report](reference/STAGE41_REFERENCE.txt): original text.
 
-Dense tuning is complete for the current development objective. The completed studies compare
-PVI after 150/200 rounds with FedAvg after 300/400 at equal core multicast payload.
-Do not mistake H150/H200 (LR decay horizons) for different algorithms.
-
-## Next possible extension, not yet implemented
-
-PVI-based FedKLS would need a sparse **accepted-site update** protocol. A missing coordinate
-retains the client's previous accepted site; it is not automatically replaced using the
-FOLA decoder. Clients and server must apply the same accepted-coordinate mask, including any
-precision rejection. Signed sites are not necessarily normalizable Gaussians.
-
-KL scores should compare valid posterior distributions, not arbitrary signed sites.
-One proposed reference is the posterior resulting from replacing one client's site, compared
-with the broadcast global posterior. Properness and KL direction must be stated explicitly.
-A per-coordinate diagonal KL reconstruction argument is not a proof of joint multi-client
-optimality or accuracy. No selector, packet layout or sparse LR schedule is frozen yet.
-
-Before any implementation: define site state/versioning, inclusion/mask payload, dense limit,
-random comparator, BN/control accounting, properness handling, resume semantics and tests.
-The dense `r=1` limit must agree with the existing implementation under controlled RNG.
-Error feedback, wireless allocation, clipping or changed precision floors are separate
-algorithmic changes; they must not be silently bundled into “compression.”
-
-No sparse PVI or wireless PVI training is authorized by this documentation release.
+Dense `pvi_vi` in `src/bayesfl/stage41/` and PVI-FedKLS in `src/bayesfl/stage41_sparse/`
+are separate entry points; the sparse runner reuses the frozen dense local trainer.
+Neither is the older legacy `method: pvifl`. The next MNIST setting should be additive;
+preserve the CIFAR reference and historical sources without modification.

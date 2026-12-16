@@ -11,9 +11,12 @@ The Git repository may contain other projects. All cleanup/index decisions must 
 | Reevaluate trained weights | above + model checkpoint + dataset + exact evaluation code/environment |
 | Resume identical training | accepted global/client sites, optimizer states, RNG, BN, committed history and exact compatible code/data |
 
-The delivered frozen Stage41 collection supports the first goal. It contains selected evidence
-from16 completed runs and one shared source/partition snapshot. It omits model/checkpoint tensors,
-large client diagnostics and logs. Do not claim the other two goals from a Git metrics clone.
+The frozen Stage41 collections support the first goal. `stage41_dense_v1` preserves 16
+completed dense/FedAvg runs; `stage41_sparse_r200_v1` preserves 22 unique sparse runs and
+references four already frozen dense P01 seeds without duplicating those runs. Each includes
+exact source/partition identities, configuration and recorded metrics/ledgers. Both omit
+model/checkpoint tensors, raw client diagnostics and execution logs. Do not claim the other
+two goals from a Git metrics clone.
 
 ## 2. New .gitignore policy
 
@@ -102,6 +105,10 @@ find the same directory layout on another PC. Some old multiseed summaries conta
 edit original run metadata or claim every historical script is path-independent.
 
 Generated review ZIPs may include large diagnostics useful for the chat; they stay outside Git.
+For a completed study upload only its combined ZIP (if present and complete), rather than
+also uploading its nested individual simulation exports. For portability, commit the compact
+benchmark directories and their analysis code, not those ZIPs. The sparse capsule uses the
+existing allowlist and `reports/.gitattributes`; no .gitignore change is needed.
 A curated benchmark is a deliberately smaller, checked selection, not an arbitrary compressed
 copy of `outputs/`. A summary alone is not enough to reproduce the trajectory plot: retain its
 raw trajectory and byte ledger too.

@@ -1,6 +1,6 @@
 # Documentation map
 
-Updated: 2026-12-09. This is the current navigation layer; historical status statements do not
+Updated: 2026-12-12. This is the current navigation layer; historical status statements do not
 override [CURRENT_STATE.md](CURRENT_STATE.md).
 
 ## Read in this order
@@ -8,7 +8,8 @@ override [CURRENT_STATE.md](CURRENT_STATE.md).
 1. [CURRENT_STATE.md](CURRENT_STATE.md): what is implemented, completed, selected and still unknown.
 2. [WORKFLOW.md](WORKFLOW.md): the agreement between the user and AI chatbox, including what every
    code delivery, queue command and result analysis must contain.
-3. [PVI/BENCHMARK.md](PVI/BENCHMARK.md): the frozen dense PVI/FedAvg comparison and evidence.
+3. [PVI/README.md](PVI/README.md): topic entry point; [dense benchmark](PVI/BENCHMARK.md)
+   and [sparse benchmark](PVI/SPARSE_BENCHMARK.md) preserve completed CIFAR evidence.
 4. [RUNBOOK.md](RUNBOOK.md): execution, monitoring, restart and export operations as needed.
 
 ## One authoritative home per subject
@@ -23,12 +24,15 @@ override [CURRENT_STATE.md](CURRENT_STATE.md).
 | [PVI/README](PVI/README.md) | PVI topic entry point and extension boundaries |
 | [PVI/METHOD](PVI/METHOD.md) | Stage 41 mathematics, model, training and communication contract |
 | [PVI/BENCHMARK](PVI/BENCHMARK.md) | Locked profiles, verified selected results and comparison limits |
+| [PVI/INSPECTION_R200](PVI/INSPECTION_R200.md) | Completed bounded seed-0 historical inspection |
+| [PVI/SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md) | Sparse site protocol and reproduction contract |
+| [PVI/SPARSE_BENCHMARK](PVI/SPARSE_BENCHMARK.md) | Frozen CIFAR fixed-round sweep and multiseed evidence |
 | [PVI/LEGACY_PVIFL](PVI/LEGACY_PVIFL.md) | Earlier `pvifl` implementation and diagnostic history |
 | [FedKLS/README](FedKLS/README.md) | Original FOLA/FedKLS profiles, reconstruction and historical tooling |
 | [wireless/README](wireless/README.md) | Historical wireless protocol, evidence and boundaries |
 | [archive/README](archive/README.md) | Exact old document capsule, index, extraction and provenance |
 
-Together with this index, there are **13 active Markdown guides under docs/**. The old
+Together with this index, active guides are organized by topic; the completed R200 inspection guide remains historical. The old
 151-file documentation snapshot is one compressed, indexed archive, not 100 competing
 current Markdown pages. Its text can be searched without extraction.
 

@@ -1,0 +1,447 @@
+{
+  "bn_floats": 2752,
+  "client_sizes": [
+    934,
+    2,
+    2,
+    935,
+    2,
+    2,
+    2,
+    2,
+    2,
+    70,
+    163,
+    2,
+    75,
+    2,
+    2,
+    8,
+    2,
+    3,
+    2,
+    2,
+    2,
+    32,
+    2,
+    8,
+    2,
+    935,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    930,
+    931,
+    2,
+    2,
+    2,
+    17,
+    2,
+    2,
+    46,
+    12,
+    2,
+    3,
+    2,
+    919,
+    2,
+    7,
+    4,
+    2,
+    448,
+    2,
+    2,
+    296,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    182,
+    2,
+    935,
+    2,
+    2,
+    2,
+    2,
+    2,
+    935,
+    24,
+    31,
+    62,
+    18,
+    2,
+    278,
+    58,
+    2,
+    4,
+    347,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    154,
+    2,
+    2,
+    2,
+    2,
+    34,
+    2,
+    2,
+    2,
+    2,
+    20,
+    2,
+    13
+  ],
+  "expected_steps_per_round": 786,
+  "gaussian_dimension": 269034,
+  "parameters": [
+    {
+      "name": "fc.weight",
+      "shape": [
+        10,
+        64
+      ],
+      "size": 640
+    },
+    {
+      "name": "fc.bias",
+      "shape": [
+        10
+      ],
+      "size": 10
+    },
+    {
+      "name": "conv1.weight",
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "size": 432
+    },
+    {
+      "name": "conv1.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.0.conv1.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.0.conv1.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.0.conv2.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.0.conv2.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.1.conv1.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.1.conv1.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.1.conv2.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.1.conv2.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.2.conv1.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.2.conv1.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.2.conv2.weight",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "size": 2304
+    },
+    {
+      "name": "layers.2.conv2.bias",
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    {
+      "name": "layers.3.conv1.weight",
+      "shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "size": 4608
+    },
+    {
+      "name": "layers.3.conv1.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.3.conv2.weight",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "size": 9216
+    },
+    {
+      "name": "layers.3.conv2.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.4.conv1.weight",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "size": 9216
+    },
+    {
+      "name": "layers.4.conv1.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.4.conv2.weight",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "size": 9216
+    },
+    {
+      "name": "layers.4.conv2.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.5.conv1.weight",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "size": 9216
+    },
+    {
+      "name": "layers.5.conv1.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.5.conv2.weight",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "size": 9216
+    },
+    {
+      "name": "layers.5.conv2.bias",
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    {
+      "name": "layers.6.conv1.weight",
+      "shape": [
+        64,
+        32,
+        3,
+        3
+      ],
+      "size": 18432
+    },
+    {
+      "name": "layers.6.conv1.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    {
+      "name": "layers.6.conv2.weight",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "size": 36864
+    },
+    {
+      "name": "layers.6.conv2.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    {
+      "name": "layers.7.conv1.weight",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "size": 36864
+    },
+    {
+      "name": "layers.7.conv1.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    {
+      "name": "layers.7.conv2.weight",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "size": 36864
+    },
+    {
+      "name": "layers.7.conv2.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    {
+      "name": "layers.8.conv1.weight",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "size": 36864
+    },
+    {
+      "name": "layers.8.conv1.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    {
+      "name": "layers.8.conv2.weight",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "size": 36864
+    },
+    {
+      "name": "layers.8.conv2.bias",
+      "shape": [
+        64
+      ],
+      "size": 64
+    }
+  ]
+}

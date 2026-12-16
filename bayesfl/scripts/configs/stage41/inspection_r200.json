@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "purpose": "seed-0 R200/H200 controlled inspection, not FOLA tuning",
+  "reused": "P01_s0",
+  "jobs": ["PVI_a001", "FOLA_a01", "FOLA_a001"],
+  "rounds": 200,
+  "seed": 0,
+  "core_budget": 43475894400,
+  "partition_seed": 0,
+  "min_client_size": 2,
+  "fola": {"mode": "paper_reference", "prior_lambda": 0.01, "initial_precision": 0.0, "aggregation_epsilon": 0.00001}
+}

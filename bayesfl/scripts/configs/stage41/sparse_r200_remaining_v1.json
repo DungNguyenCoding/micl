@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "objective": "Complete missing seed-0 PVI retention ratios at R200/H200, alpha=0.1",
+  "dense_reference": "P01_s0",
+  "seed": 0,
+  "rounds": 200,
+  "sched_rounds": 200,
+  "jobs": [
+    {
+      "name": "S05_random_keep75",
+      "selector": "random",
+      "keep_ratio": "0.75"
+    },
+    {
+      "name": "S06_kl_keep75",
+      "selector": "kl",
+      "keep_ratio": "0.75"
+    },
+    {
+      "name": "S07_random_keep25",
+      "selector": "random",
+      "keep_ratio": "0.25"
+    },
+    {
+      "name": "S08_kl_keep25",
+      "selector": "kl",
+      "keep_ratio": "0.25"
+    },
+    {
+      "name": "S09_random_keep05",
+      "selector": "random",
+      "keep_ratio": "0.05"
+    },
+    {
+      "name": "S10_kl_keep05",
+      "selector": "kl",
+      "keep_ratio": "0.05"
+    }
+  ]
+}

@@ -129,8 +129,9 @@ python -B -m bayesfl.stage41.runner export \
 ```
 
 The existing runner prints `UPLOAD:` and writes beside the run. Move that **exact file** into
-the corresponding report directory. Do not glob unrelated older exports. Upload the result ZIP,
-and controller/job logs for failures. Full checkpoints remain local unless explicitly requested.
+the corresponding report directory. Do not glob unrelated older exports. For a completed queue, upload only the complete combined study ZIP when available
+(e.g. `PVI_FedKLS_R200_multiseed_*.zip`); it includes the individual exports. Upload
+controller/job logs separately for failures or missing bundle evidence. Full checkpoints remain local unless explicitly requested.
 
 ## 7. Plot-only use on a second PC
 
@@ -149,3 +150,21 @@ by this utility. Results go to reports, plots to plots; the source capsule is ne
 
 For historical FedKLS/wireless scripts, preserve their exact relative output paths and read
 [FedKLS](FedKLS/README.md) / [wireless](wireless/README.md), including the absolute-path caveat.
+
+## Frozen CIFAR sparse PVI-FedKLS benchmark
+
+The three sparse studies are complete. Use [SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md)
+for historical queue/recovery instructions and [SPARSE_BENCHMARK](PVI/SPARSE_BENCHMARK.md)
+for observed results. No queue launch is needed to regenerate the results:
+
+```bash
+python -B scripts/analysis/stage41_sparse_benchmark.py verify
+python -B scripts/analysis/stage41_sparse_benchmark.py summary
+python -B scripts/analysis/stage41_sparse_benchmark.py plot --formats png
+```
+
+The summary directory is `reports/stage41/sparse_r200_summary/`; figures are in
+`plots/stage41/sparse_r200_summary/`. A fresh clone needs both compact benchmark capsules
+under `reports/benchmarks/`. No dataset, CUDA or checkpoint is required. For a future
+approved study, maintain exact directory/log conventions. MNIST commands will be provided
+after its new dense setting is designed and tested.

@@ -17,7 +17,8 @@ behavior. Never claim a GPU run, uploaded-source audit or checkpoint reevaluatio
 not performed. Reopen exact sources rather than reconstructing current code from old chat.
 
 Do not silently change frozen settings, data partitions, historical results or algorithms.
-The user's latest request determines scope. PVI/FedAvg is active; FOLA is historical.
+The user's latest request determines scope. The completed CIFAR-10 PVI/FedAvg/FedKLS benchmarks are frozen; dense MNIST PVI is next.
+FOLA is historical.
 A question about comparisons is not authorization to launch or implement another method.
 
 ## 2. Standard directory convention
@@ -93,7 +94,11 @@ compatibility as explicit contracts; changing them usually requires a new run.
   metrics, final/endpoint metrics, data/layout/code hashes and relevant diagnostics; omit dataset
   bytes, optimizer checkpoints and full weights by default.
 - Explain exactly which files to upload and how to summarize a completed subset while other
-  jobs continue. Never relabel running jobs as failed or fill in missing endpoints.
+  jobs continue. Prefer **one complete combined study result ZIP**, containing all verified
+  run exports and reused-reference evidence (or exact identities), manifests, summaries,
+  and logs. Do not require separate copies of nested individual exports when the combined
+  bundle contains them. Ask for missing/error evidence only when necessary. Never relabel
+  running jobs as failed or fill in missing endpoints.
 
 A queue response is incomplete without monitoring, completion checks, extraction and upload
 instructions. The included Stage 41 queue helper is a reference implementation of this contract,
@@ -116,7 +121,7 @@ Report sample SD (`ddof=1`) over matching seeds. Do not invent predictions at un
 interpolate them as observed measurements, or call SD a confidence interval.
 
 Recommend one bounded next decision. No automatic extra tuning queue when the user requests only
-a summary or explanation. The dense PVI configurations are already frozen for now.
+a summary or explanation. The CIFAR dense and sparse configurations are frozen for now; MNIST needs its own design.
 
 ## 6. Statistical and communication conventions
 
@@ -125,7 +130,10 @@ test-informed exploratory selection; document that honestly without repeatedly i
 replacing completed experiments. Additional validation/partition studies are separate decisions.
 Multiple training seeds do not create an untouched test set or independent partitions.
 
-“Equal payload” must name its ledger. The exact 2× PVI/FedAvg relation is core Gaussian pairs
+Fixed-round CIFAR sparse comparisons are accepted for now. KL/random at each retention
+share the same payload; comparison to dense PVI or other retention ratios uses different
+budgets. Do not imply equal-cumulative-payload training across keep ratios or automatically
+launch such a study. “Equal payload” must name its ledger. The exact 2× PVI/FedAvg relation is core Gaussian pairs
 versus deterministic parameters. BN floats and control messages are additional. Multicast is
 counted once; these are logical simulated bytes, not radio/network measurements. Do not equate
 half the optimizer steps with half the compute cost.
@@ -150,6 +158,6 @@ New topic: `docs/<topic>/README.md`; new benchmark: `reports/benchmarks/<name>/m
 Archive superseded documentation with dates and hashes, not an undated second “current” guide.
 
 Suggested opening message for a new chat:
-“Read README.md, docs/CURRENT_STATE.md, docs/WORKFLOW.md and docs/PVI/BENCHMARK.md from this
-snapshot. Use the actual source and attached result manifests. Do not launch training or alter
+“Read README.md, docs/CURRENT_STATE.md, docs/WORKFLOW.md and docs/PVI/README.md from this
+snapshot, including the linked dense and sparse benchmarks. Use the actual source and attached result manifests. Do not launch training or alter
 frozen benchmarks without my request. Current task: …”

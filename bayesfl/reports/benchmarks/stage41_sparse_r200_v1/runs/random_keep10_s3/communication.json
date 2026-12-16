@@ -1,0 +1,15 @@
+{
+  "array_bytes": 28150280,
+  "bn_down_bytes": 11008,
+  "bn_up_bytes": 1100800,
+  "commit_header_bytes": 9,
+  "core_bytes": 27038472,
+  "core_down_bytes": 2152272,
+  "core_up_bytes": 24886200,
+  "reply_header_bytes": 12,
+  "schema": "site_abs_eta_lambda_f32_le_bitmap_v1",
+  "selected_pair_bytes": 21523200,
+  "selection_bitmap_bytes": 3363000,
+  "selection_bitmap_per_client": 33630,
+  "version_header_bytes": 8
+}

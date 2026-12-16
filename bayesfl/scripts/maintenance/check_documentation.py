@@ -18,7 +18,8 @@ def main():
     docs=sorted((ROOT/"docs").rglob("*.md"))
     required = {"README.md","CURRENT_STATE.md","WORKFLOW.md","RUNBOOK.md","REPOSITORY_MAP.md",
                 "RESULTS_AND_GIT.md","PVI/README.md","PVI/METHOD.md","PVI/BENCHMARK.md",
-                "PVI/LEGACY_PVIFL.md","FedKLS/README.md","wireless/README.md","archive/README.md"}
+                "PVI/LEGACY_PVIFL.md","PVI/SPARSE_BENCHMARK.md","PVI/SPARSE_FEDKLS.md",
+                "FedKLS/README.md","wireless/README.md","archive/README.md"}
     found={path.relative_to(ROOT/"docs").as_posix() for path in docs}
     if not required<=found: raise RuntimeError("Missing core guides: "+repr(sorted(required-found)))
     errors=[]
@@ -46,6 +47,7 @@ def main():
         for path in (ROOT/base).glob("*.py"):
             compile(path.read_text(),str(path),"exec")
     if not a.skip_benchmark:
-        subprocess.run([sys.executable,"-B",str(ROOT/"scripts/analysis/stage41_benchmark.py"),"verify"],check=True)
+        subprocess.run([sys.executable,"-B",str(ROOT/"scripts/analysis/stage41_sparse_benchmark.py"),"verify"],check=True)
+        # The sparse verifier also checks the entire original 16-run dense capsule.
     print(f"PASS: root file contract, {len(docs)} guides/links, {len(idx['files'])} preserved files, legacy registry and helper syntax.")
 if __name__=="__main__": main()

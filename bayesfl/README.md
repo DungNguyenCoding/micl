@@ -3,13 +3,16 @@
 **Start here:** [current state](docs/CURRENT_STATE.md) · [AI–user workflow](docs/WORKFLOW.md) ·
 [documentation map](docs/README.md)
 
-Current research focuses on **Stage 41 PVI-VI and matched FedAvg**, not further FOLA tuning.
+**Current direction: dense MNIST PVI.** CIFAR-10 PVI and PVI-FedKLS at P01 R200/H200,
+alpha=.1 are frozen, including the completed fixed-round sparsity sweep and multiseed results.
+No new CIFAR/FOLA tuning is requested. MNIST configuration and implementation are not yet selected.
 Completed FedKLS, wireless and legacy-PVIFL investigations are preserved as references.
-The repository has two independent training entry points; do not interchange their method names.
+Dense, sparse and historical entry points are separate; do not interchange method names.
 
 | Pipeline | Entry point | Role |
 |---|---|---|
 | Stage 41 | `python -m bayesfl.stage41.runner` | PVI `pvi_vi` and matched ResNet-20 `fedavg`; logical multicast |
+| PVI-FedKLS | `python -m bayesfl.stage41_sparse.runner` | Sparse accepted-site extension; [design and runbook](docs/PVI/SPARSE_FEDKLS.md) |
 | Legacy / wireless | `python -m bayesfl.main` | Historical FedAvg, BBB, FOLA, legacy `pvifl`; opt-in wireless |
 
 ## Everyday setup
@@ -39,18 +42,22 @@ See [environment and installation details](docs/RUNBOOK.md).
 
 Old `stage41_v1` paths are historical, valid paths. **Do not rename completed run directories.**
 
-## Read or replot the completed PVI benchmark — no training
+## Read or replot the completed CIFAR PVI benchmarks — no training
 
 ```bash
 python -B scripts/analysis/stage41_benchmark.py verify
 python -B scripts/analysis/stage41_benchmark.py summary
 python -B scripts/analysis/stage41_benchmark.py plot
+python -B scripts/analysis/stage41_sparse_benchmark.py verify
+python -B scripts/analysis/stage41_sparse_benchmark.py summary
+python -B scripts/analysis/stage41_sparse_benchmark.py plot
 ```
 
-The delivered compact evidence contains all 16 selected runs, exact settings, final metrics,
-round trajectories, one shared partition record and their six-file source snapshot.
-No CUDA, dataset or checkpoint is needed to summarize it; plotting needs NumPy/Matplotlib.
-It is not a training-resume backup.
+See the [dense benchmark](docs/PVI/BENCHMARK.md) (16 runs) and
+[sparse benchmark](docs/PVI/SPARSE_BENCHMARK.md) (22 sparse runs plus four reused dense
+references). Exact source/config hashes, metrics and communication ledgers are preserved.
+No CUDA, dataset or checkpoint is needed to summarize them; plotting needs NumPy/Matplotlib.
+These are not training-resume backups.
 
 ## Documentation and repository maintenance
 

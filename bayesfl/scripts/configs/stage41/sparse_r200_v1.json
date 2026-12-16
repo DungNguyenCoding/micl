@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "objective": "Isolate sparse selector effect at fixed R200/H200, alpha=0.1, seed=0",
+  "dense_reference": "P01_s0",
+  "seed": 0,
+  "rounds": 200,
+  "sched_rounds": 200,
+  "jobs": [
+    {"name": "S01_random_keep50", "selector": "random", "keep_ratio": "0.5"},
+    {"name": "S02_kl_keep50", "selector": "kl", "keep_ratio": "0.5"},
+    {"name": "S03_random_keep10", "selector": "random", "keep_ratio": "0.1"},
+    {"name": "S04_kl_keep10", "selector": "kl", "keep_ratio": "0.1"}
+  ]
+}

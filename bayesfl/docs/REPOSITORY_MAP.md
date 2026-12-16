@@ -14,14 +14,20 @@ bayesfl/
     training/, posterior/, models/, data/
     wireless/
     stage41/
+    stage41_inspection/        # bounded historical FOLA/heterogeneity inspection
+    stage41_sparse/            # frozen additive CIFAR sparse PVI
   scripts/
     configs/stage41/
     experiments/stage41_queue.py
+    experiments/stage41_sparse_queue.py
+    experiments/stage41_sparse_remaining_queue.py
+    experiments/stage41_sparse_multiseed_queue.py
     analysis/stage41_benchmark.py
+    analysis/stage41_sparse_benchmark.py
     maintenance/
     ... existing historical plotters, queues and generators ...
   tests/pytest.ini
-  docs/                         # 13 active guides, plus indexed reference assets
+  docs/                         # active topic guides, plus indexed reference assets
   data/                         # local datasets; not committed
   outputs/
     stage41/<study>/<run>/       # real metrics + local checkpoints
@@ -30,7 +36,8 @@ bayesfl/
   logs/stage41/<study>/          # controller and run logs, PIDs, exit markers
   reports/
     stage41/<study>/             # generated summaries and review ZIPs
-    benchmarks/stage41_dense_v1/ # curated portable evidence, committed
+    benchmarks/stage41_dense_v1/ # frozen dense evidence
+    benchmarks/stage41_sparse_r200_v1/ # frozen sparse evidence
   plots/stage41/<benchmark>/     # reproducible generated figures, ignored
   plots/publication/            # deliberate small publication selections
   validation/                   # existing historical validation evidence
@@ -39,11 +46,15 @@ bayesfl/
 `stage41_v1` in an existing path is a historical namespace, not a stale run that should be moved.
 New queues use `stage41` for the topic folder; exact old paths remain valid.
 
-## Two implementations are intentionally separate
+## Implementations are intentionally separate
 
 `python -m bayesfl.main` dispatches legacy FedAvg/BBB/FOLA/`pvifl`, including the opt-in wireless
 routes. `python -m bayesfl.stage41.runner train --method pvi_vi` dispatches Stage 41.
 Its `--method fedavg` is the matched ResNet-20 baseline, not the old BasicCNN result.
+
+The separate sparse entry point is `python -m bayesfl.stage41_sparse.runner`. It calls the
+unchanged dense local trainer. See [SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md). The bounded R200 inspection add-on and its historical source/results remain untouched.
+The next MNIST implementation will need its own setting/entry point; none is delivered here.
 
 Stage 41 files:
 - `model.py`: ResNet-20, Gaussian layers, Flipout and BN split.
