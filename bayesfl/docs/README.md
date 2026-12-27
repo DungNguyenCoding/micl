@@ -1,6 +1,6 @@
 # Documentation map
 
-Updated: 2026-12-12. This is the current navigation layer; historical status statements do not
+Updated: 2026-12-21. This is the current navigation layer; historical status statements do not
 override [CURRENT_STATE.md](CURRENT_STATE.md).
 
 ## Read in this order
@@ -29,7 +29,8 @@ override [CURRENT_STATE.md](CURRENT_STATE.md).
 | [PVI/SPARSE_BENCHMARK](PVI/SPARSE_BENCHMARK.md) | Frozen CIFAR fixed-round sweep and multiseed evidence |
 | [PVI/LEGACY_PVIFL](PVI/LEGACY_PVIFL.md) | Earlier `pvifl` implementation and diagnostic history |
 | [FedKLS/README](FedKLS/README.md) | Original FOLA/FedKLS profiles, reconstruction and historical tooling |
-| [wireless/README](wireless/README.md) | Historical wireless protocol, evidence and boundaries |
+| [wireless/README](wireless/README.md) | Historical FOLA wireless evidence and current extension navigation |
+| [wireless/PVI_JOINT_ALLOCATION](wireless/PVI_JOINT_ALLOCATION.md) | New PVI allocation method, schemas, gates, commands and limitations |
 | [archive/README](archive/README.md) | Exact old document capsule, index, extraction and provenance |
 
 Together with this index, active guides are organized by topic; the completed R200 inspection guide remains historical. The old

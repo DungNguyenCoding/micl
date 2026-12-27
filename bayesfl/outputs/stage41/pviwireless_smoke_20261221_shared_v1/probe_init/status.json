@@ -1,0 +1,9 @@
+{
+  "branches": 6,
+  "candidate_sha256": "b308f309b3f832b24486563618c9ef98bccdfa8d0154273237638fc7582b2142",
+  "local_fit_calls": 100,
+  "snapshot_version": 0,
+  "source_checkpoint": null,
+  "status": "COMPLETE",
+  "synthetic": false
+}

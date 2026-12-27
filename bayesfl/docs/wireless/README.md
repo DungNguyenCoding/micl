@@ -1,7 +1,11 @@
-# Wireless research — preserved implementation, future extension point
+# Wireless research — historical FOLA and additive PVI study
 
-This topic records the historical **FOLA/FedKLS wireless** implementation. It is not wireless PVI,
-and no radio channel is simulated by the current Stage41 logical multicast comparison.
+Active extension (2026-12-21): [PVI joint allocation implementation and runbook](PVI_JOINT_ALLOCATION.md).
+It is a separate module, with CPU/synthetic evidence only at delivery. Real CUDA pilot/main
+results are pending. The existing dense/fixed-retention Stage 41 runners remain non-radio references.
+
+The remainder of this page records the historical **FOLA/FedKLS wireless** implementation,
+not the new PVI implementation.
 
 Detailed implementation/configuration/runbook/proposal/validation records are preserved under
 `docs/wireless/` inside the [indexed old documentation archive](../archive/README.md).
@@ -70,6 +74,6 @@ full events, allocation histories or resume arrays.
 The known commands/physical values must be read from the archived RUNBOOK/CONFIGURATION before
 launching a historical scenario; no new wireless queue is authorized here.
 
-A future PVI wireless project belongs in this topic but must first define its own site synchronization,
-sparse packet model, feasibility constraints, time/energy ledger and validation gates.
+The new PVI extension defines its separate site synchronization, sparse packet model, feasibility,
+timing and validation gates in the linked owning guide; do not apply the historical FOLA contract to it.
 Do not label the current PVI multicast byte budget a wireless latency result.

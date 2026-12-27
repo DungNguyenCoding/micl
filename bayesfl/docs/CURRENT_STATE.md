@@ -1,18 +1,21 @@
 # Current state and continuation handoff
 
-As of 2026-12-12. This is the single current-status page.
+As of 2026-12-21. This is the single current-status page.
 
 ## Active objective
 
-The CIFAR-10 PVI/FedKLS development is **frozen for the current scope**. The user accepts
-fixed-round sparse results; no additional CIFAR-10 simulations, dense PVI tuning, FOLA
-development, equal-cumulative-payload extension or wireless development is requested.
+The user has authorized an **additive wireless PVI allocation study**. The new
+`src/bayesfl/stage41_wireless/` module compares EQ-KL, JOINT-KL, EQ-DN2 and JOINT-DN2
+with the unchanged P01 learner. See [wireless PVI implementation/runbook](wireless/PVI_JOINT_ALLOCATION.md).
+Code, CPU/synthetic verification and operational tools are delivered; **real CUDA
+smoke, same-state probes, the R20 pilot and R200 learning results remain unperformed**
+in this delivery. R200 execution is guarded by explicit reviewed readiness evidence.
 
-The next research direction is **dense PVI on MNIST**, using the successful Stage 41
-training mechanisms as a starting point. Select a separate MNIST model, partition and
-hyperparameter profile; do not assume the CIFAR profile transfers. MNIST Stage 41 has
-not been implemented or tuned yet. Establish a dense reference before sparse MNIST work.
-Wait for an explicit experiment request before changing training code or launching queues.
+The completed CIFAR dense/fixed-retention benchmarks remain frozen. No FOLA tuning,
+P01 retuning, equal-cumulative-byte extension or MNIST experiment is authorized by this
+implementation. The earlier 2026-12-12 scope (freeze CIFAR and pursue dense MNIST next)
+is superseded only by this specific wireless study. MNIST remains unimplemented and
+its profile has not been selected. Historical results and archives remain unchanged.
 
 Work in `~/DungNDH/micl/bayesfl`, `conda activate dungndh`, `export PYTHONPATH="$PWD/src"`.
 Read [WORKFLOW](WORKFLOW.md). Preserve the main workspace; no alternative development tree.
@@ -43,8 +46,8 @@ original raw logs/checkpoints/exports remain local. See [RUNBOOK](RUNBOOK.md) an
 
 `src/bayesfl/stage41/` is frozen dense PVI-VI and matched FedAvg.
 `src/bayesfl/stage41_sparse/` is the additive sparse accepted-site protocol, documented
-in [SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md). No changes to their training algorithms are
-needed for this consolidation. `stage41_inspection/` and legacy `pvifl`, FOLA and
+in [SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md). The new wireless module reuses their trainer, codec and commit kernel without changing
+those algorithms. `stage41_inspection/` and legacy `pvifl`, FOLA and
 wireless code remain historical references. Do not use legacy PVIFL's failed MNIST
 settings as the default for the new MNIST development.
 
@@ -58,7 +61,8 @@ settings as the default for the new MNIST development.
 - No full original Stage 41 R600 reproduction or independent companion JSON check.
 - Logical modeled bytes, not physical traffic; optimizer steps are not FLOPs.
 - Full checkpoint reevaluation and GPU dense-equivalence proof not performed.
-- Wireless PVI and MNIST Stage 41 are not implemented.
+- Wireless PVI code is now additive and CPU-tested; no real wireless PVI learning result exists yet.
+- MNIST Stage 41 is not implemented; no selected MNIST configuration.
 
 ## Preserve and hand off
 

@@ -1,8 +1,9 @@
 # PVI research
 
 The completed CIFAR-10 Stage 41 PVI and PVI-FedKLS reference is frozen at
-R200/H200, alpha=.1. Next research direction: **dense MNIST PVI**; no MNIST
-Stage 41 implementation or chosen configuration yet. See [CURRENT_STATE](../CURRENT_STATE.md).
+R200/H200, alpha=.1. Active extension: [wireless PVI joint allocation](../wireless/PVI_JOINT_ALLOCATION.md),
+with the unchanged learner. Dense MNIST PVI is deferred; no MNIST Stage 41
+implementation or chosen configuration exists. See [CURRENT_STATE](../CURRENT_STATE.md).
 
 - [METHOD](METHOD.md): dense PVI mathematics, training and communication.
 - [BENCHMARK](BENCHMARK.md): frozen dense PVI/FedAvg settings and results.

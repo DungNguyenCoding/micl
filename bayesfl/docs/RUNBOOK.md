@@ -168,3 +168,12 @@ The summary directory is `reports/stage41/sparse_r200_summary/`; figures are in
 under `reports/benchmarks/`. No dataset, CUDA or checkpoint is required. For a future
 approved study, maintain exact directory/log conventions. MNIST commands will be provided
 after its new dense setting is designed and tested.
+
+
+## Wireless PVI allocation extension (2026-12-21)
+
+Use [the owning wireless PVI guide](wireless/PVI_JOINT_ALLOCATION.md) for the new
+`stage41_wireless` preflight, smoke/probe, R20 pilot, exact resume and combined export.
+The old dense/sparse runners above do not dispatch the new experiment. No R200 queue
+is automatically launched; an explicit reviewed readiness file is required. Keep the
+existing environment and frozen P01 profile; no dependency upgrade is performed.

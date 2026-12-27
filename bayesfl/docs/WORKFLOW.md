@@ -17,7 +17,8 @@ behavior. Never claim a GPU run, uploaded-source audit or checkpoint reevaluatio
 not performed. Reopen exact sources rather than reconstructing current code from old chat.
 
 Do not silently change frozen settings, data partitions, historical results or algorithms.
-The user's latest request determines scope. The completed CIFAR-10 PVI/FedAvg/FedKLS benchmarks are frozen; dense MNIST PVI is next.
+The user's latest request determines scope. The completed CIFAR-10 PVI/FedAvg/FedKLS benchmarks are frozen. The currently authorized
+new work is the additive wireless PVI KL-versus-DN2 study; dense MNIST PVI is deferred.
 FOLA is historical.
 A question about comparisons is not authorization to launch or implement another method.
 
@@ -121,7 +122,8 @@ Report sample SD (`ddof=1`) over matching seeds. Do not invent predictions at un
 interpolate them as observed measurements, or call SD a confidence interval.
 
 Recommend one bounded next decision. No automatic extra tuning queue when the user requests only
-a summary or explanation. The CIFAR dense and sparse configurations are frozen for now; MNIST needs its own design.
+a summary or explanation. The CIFAR dense and fixed-retention sparse configurations remain frozen. Wireless PVI
+uses the unchanged P01 profile; MNIST needs its own future design.
 
 ## 6. Statistical and communication conventions
 

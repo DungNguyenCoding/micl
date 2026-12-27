@@ -3,16 +3,18 @@
 **Start here:** [current state](docs/CURRENT_STATE.md) · [AI–user workflow](docs/WORKFLOW.md) ·
 [documentation map](docs/README.md)
 
-**Current direction: dense MNIST PVI.** CIFAR-10 PVI and PVI-FedKLS at P01 R200/H200,
-alpha=.1 are frozen, including the completed fixed-round sparsity sweep and multiseed results.
-No new CIFAR/FOLA tuning is requested. MNIST configuration and implementation are not yet selected.
-Completed FedKLS, wireless and legacy-PVIFL investigations are preserved as references.
-Dense, sparse and historical entry points are separate; do not interchange method names.
+**Current direction: additive wireless PVI allocation, KL versus canonical DN2.**
+The frozen P01 learner and completed CIFAR-10 dense/fixed-retention benchmarks remain
+unchanged. The new module is delivered with CPU/synthetic verification; real CUDA
+smoke/probes and the R20 pilot are the next execution gates. R200 is gated by explicit
+reviewed evidence. Dense MNIST PVI is deferred and remains unimplemented.
+Historical FOLA/wireless and legacy-PVIFL investigations remain separate references.
 
 | Pipeline | Entry point | Role |
 |---|---|---|
 | Stage 41 | `python -m bayesfl.stage41.runner` | PVI `pvi_vi` and matched ResNet-20 `fedavg`; logical multicast |
 | PVI-FedKLS | `python -m bayesfl.stage41_sparse.runner` | Sparse accepted-site extension; [design and runbook](docs/PVI/SPARSE_FEDKLS.md) |
+| Wireless PVI | `python -m bayesfl.stage41_wireless.runner` | New digital fixed-menu KL/DN2 allocation; [method and operations](docs/wireless/PVI_JOINT_ALLOCATION.md) |
 | Legacy / wireless | `python -m bayesfl.main` | Historical FedAvg, BBB, FOLA, legacy `pvifl`; opt-in wireless |
 
 ## Everyday setup

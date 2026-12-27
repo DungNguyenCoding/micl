@@ -16,8 +16,11 @@ bayesfl/
     stage41/
     stage41_inspection/        # bounded historical FOLA/heterogeneity inspection
     stage41_sparse/            # frozen additive CIFAR sparse PVI
+    stage41_wireless/          # new fixed-menu KL/DN2 digital wireless PVI
   scripts/
     configs/stage41/
+    experiments/stage41_wireless_queue.py
+    analysis/stage41_wireless_study.py
     experiments/stage41_queue.py
     experiments/stage41_sparse_queue.py
     experiments/stage41_sparse_remaining_queue.py
@@ -54,7 +57,9 @@ Its `--method fedavg` is the matched ResNet-20 baseline, not the old BasicCNN re
 
 The separate sparse entry point is `python -m bayesfl.stage41_sparse.runner`. It calls the
 unchanged dense local trainer. See [SPARSE_FEDKLS](PVI/SPARSE_FEDKLS.md). The bounded R200 inspection add-on and its historical source/results remain untouched.
-The next MNIST implementation will need its own setting/entry point; none is delivered here.
+The new `python -m bayesfl.stage41_wireless.runner` is a separate entry point for
+wireless PVI. See [its guide](wireless/PVI_JOINT_ALLOCATION.md). The next MNIST
+implementation still needs its own setting/entry point; none is delivered here.
 
 Stage 41 files:
 - `model.py`: ResNet-20, Gaussian layers, Flipout and BN split.

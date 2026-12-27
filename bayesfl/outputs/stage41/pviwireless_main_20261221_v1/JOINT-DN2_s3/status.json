@@ -1,0 +1,17 @@
+{
+  "completed_rounds": 200,
+  "cumulative": {
+    "array_bytes": 13075845996,
+    "core_bytes": 12853484396,
+    "modeled_active_seconds": 9952.901311129961,
+    "modeled_slot_seconds": 9964.168858055451,
+    "modeled_total_bytes": 13081849396,
+    "total_logical_bytes": 13081849396,
+    "total_logical_down_bytes": 434499400,
+    "total_logical_up_bytes": 12647349996
+  },
+  "requested_rounds": 200,
+  "status": "COMPLETE",
+  "stop_reason": "max_rounds",
+  "synthetic": false
+}
