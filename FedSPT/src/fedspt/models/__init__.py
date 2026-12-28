@@ -1,0 +1,1 @@
+"""FedSPT models components."""

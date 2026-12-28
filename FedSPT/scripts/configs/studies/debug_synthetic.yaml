@@ -1,0 +1,20 @@
+schema: fedspt_study_v1
+description: Synthetic CPU integration check. NOT CIFAR/MNIST research evidence.
+base_config: ../base/synthetic_test.yaml
+seeds:
+- 0
+methods:
+- fedspt
+- eq_fisher
+- matched_euclidean
+- matched_random
+- full_equal
+- pvi_unconstrained
+- sparse_fedavg
+cases:
+- name: mnist_shape
+  overrides: {}
+- name: cifar10_shape
+  overrides:
+    dataset:
+      name: cifar10

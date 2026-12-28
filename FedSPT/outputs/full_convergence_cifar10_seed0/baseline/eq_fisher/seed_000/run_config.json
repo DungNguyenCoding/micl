@@ -1,0 +1,100 @@
+{
+  "config": {
+    "allocation": {
+      "exact_max_variables": 10000,
+      "exact_time_limit": 30.0,
+      "mip_relative_gap": 1e-08,
+      "solver": "greedy_lp"
+    },
+    "dataset": {
+      "alpha": 0.1,
+      "clients": 100,
+      "min_client_samples": 2,
+      "name": "cifar10",
+      "partition": "legacy_cifar10",
+      "partition_seed": 0,
+      "subset_seed": 0,
+      "synthetic": false,
+      "test_size": 10000,
+      "train_size": 10000
+    },
+    "evaluation": {
+      "batch_size": 256,
+      "endpoint_mc_samples": 32,
+      "every": 10,
+      "mc_samples": 8,
+      "nelbo": true,
+      "nelbo_mc_samples": 4,
+      "progress_every_batches": 10
+    },
+    "learning": {
+      "batch_size": 32,
+      "cavity_policy": "strict",
+      "commit_policy": "strict",
+      "damping": 0.01,
+      "epochs": 2,
+      "fedavg_weight_decay": 0.0005,
+      "initialization": "centered_prior",
+      "kl_beta": 1.0,
+      "lr_min_fraction": 0.01,
+      "momentum": 0.9,
+      "mu_lr": 0.08,
+      "precision_floor": 1e-08,
+      "prior_sigma": 0.01,
+      "profile": "manuscript",
+      "rho_lr": 0.001,
+      "schedule_rounds": 200,
+      "sigma0": 0.01
+    },
+    "model": {
+      "initialization_order": "legacy",
+      "name": "resnet20"
+    },
+    "reporting": {
+      "mode": "adaptive",
+      "relative_tolerance": 1e-07,
+      "segments": 16
+    },
+    "schema": "fedspt_config_v1",
+    "training": {
+      "checkpoint_every": 10,
+      "client_progress_every": 10,
+      "keep_fraction": 0.25,
+      "keep_rounds": [],
+      "rounds": 200
+    },
+    "wireless": {
+      "bandwidth_hz": 8000000.0,
+      "distance_max_m": 200.0,
+      "distance_min_m": 50.0,
+      "fading": "rayleigh",
+      "noise_w_hz": 1e-17,
+      "path_loss_exponent": 3.5,
+      "payload_mode": "paper_core",
+      "power_w": 0.01,
+      "seed": 20261228,
+      "upload_seconds": 20.0
+    }
+  },
+  "data_sha256": "b27cec7c9c13aee6ce70c51832fd9cf27dbfaafeed7c4775159e0acc77614d2a",
+  "environment": {
+    "cuda_build": "12.8",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-40-generic-x86_64-with-glibc2.35",
+    "python": "3.10.20",
+    "scipy": "1.15.3",
+    "torch": "2.11.0+cu128"
+  },
+  "method": "eq_fisher",
+  "numerical_identity_sha256": "c95a6e49ef96132f4bc23089612c97c0ee8c659fa4978f69b45c995c7cf4c891",
+  "output": "outputs/full_convergence_cifar10_seed0/baseline/eq_fisher/seed_000",
+  "prior_mean_sha256": "c2a9b8077bc88f8ca6ad21b2154cb41f5087d7ba208f0c47206743be47fc6741",
+  "reference": null,
+  "schema": "fedspt_run_v1",
+  "seed": 0,
+  "source_sha256": "3df113d699c5b46b4c3edf2cb294fd92503f36c81625b3b71b7f4ae7894e9650",
+  "source_snapshot": {
+    "path": "outputs/full_convergence_cifar10_seed0/provenance/numerical_3df113d699c5b46b.zip",
+    "sha256": "8848af2957d5c109b361d5126c6569c5dc5c4023db27468bc9731ad5781cc252"
+  }
+}

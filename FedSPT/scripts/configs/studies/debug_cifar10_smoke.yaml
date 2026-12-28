@@ -1,0 +1,18 @@
+schema: fedspt_study_v1
+description: Real-data two-round CUDA smoke with CIFAR-10 P01 partition and proposal
+  learning settings.
+base_config: ../base/cifar10_manuscript.yaml
+seeds:
+- 0
+methods:
+- fedspt
+- eq_fisher
+cases:
+- name: baseline
+  overrides:
+    training:
+      rounds: 2
+      checkpoint_every: 1
+      keep_rounds: []
+    evaluation:
+      nelbo_mc_samples: 1

@@ -1,0 +1,17 @@
+schema: fedspt_config_v1
+dataset:
+  name: mnist
+  train_size: 10000
+  test_size: 10000
+  clients: 100
+  partition: dirichlet
+  alpha: 0.5
+model:
+  name: lenet
+training:
+  keep_rounds:
+  - 20
+  - 100
+  - 200
+wireless:
+  upload_seconds: 20.0

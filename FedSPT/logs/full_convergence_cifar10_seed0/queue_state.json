@@ -1,0 +1,75 @@
+{
+  "active": {},
+  "assigned_gpus": [
+    "0",
+    "1"
+  ],
+  "jobs": {
+    "baseline__eq_fisher__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__eq_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2103686,
+      "status": "COMPLETE"
+    },
+    "baseline__fedspt__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2069213,
+      "status": "COMPLETE"
+    },
+    "baseline__full_equal__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__full_equal__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2157640,
+      "status": "COMPLETE"
+    },
+    "baseline__matched_euclidean__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__matched_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2158151,
+      "status": "COMPLETE"
+    },
+    "baseline__matched_random__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__matched_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2194577,
+      "status": "COMPLETE"
+    },
+    "baseline__pvi_unconstrained__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__pvi_unconstrained__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2069212,
+      "status": "COMPLETE"
+    },
+    "baseline__sparse_fedavg__s000": {
+      "attempt_log": "logs/full_convergence_cifar10_seed0/attempts/baseline__sparse_fedavg__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2141137,
+      "status": "COMPLETE"
+    }
+  },
+  "pid": 2069201,
+  "status": "COMPLETE",
+  "updated_at": "2026-12-28T11:54:36.329280+00:00"
+}

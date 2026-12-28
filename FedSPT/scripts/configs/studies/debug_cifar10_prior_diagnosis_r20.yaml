@@ -1,0 +1,45 @@
+schema: fedspt_study_v1
+
+description: >
+  Fixed Gaussian prior diagnostic under zero sites, beta=1, and strict validity.
+  Complete the 2x2 center x sigma comparison, including a zero-center sigma=.05
+  control replay under the new source. Keep all other learning settings unchanged.
+
+base_config: ../base/cifar10_manuscript.yaml
+seeds: [0]
+methods: [pvi_unconstrained]
+
+cases:
+- name: centered_prior_sigma005
+  overrides:
+    learning:
+      initialization: centered_prior
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+- name: centered_prior_sigma001
+  overrides:
+    learning:
+      initialization: centered_prior
+      prior_sigma: 0.01
+      sigma0: 0.01
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+- name: zero_prior_sigma001
+  overrides:
+    learning:
+      prior_sigma: 0.01
+      sigma0: 0.01
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+- name: zero_prior_sigma005_control
+  overrides:
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []

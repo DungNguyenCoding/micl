@@ -1,0 +1,1 @@
+"""FedSPT allocation components."""

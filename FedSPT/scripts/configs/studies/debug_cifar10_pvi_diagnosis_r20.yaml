@@ -1,0 +1,60 @@
+schema: fedspt_study_v1
+
+description: >
+  Diagnose PVI learning without a wireless bottleneck.
+  Compare against completed manuscript R20 seed 0.
+
+base_config: ../base/cifar10_manuscript.yaml
+
+seeds: [0]
+
+methods: [pvi_unconstrained]
+
+cases:
+- name: weaker_kl
+  overrides:
+    learning:
+      profile: custom
+      kl_beta: 0.1
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+
+- name: p01_initialization
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      sigma0: 0.01
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+
+- name: p01_initialization_weaker_kl
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      sigma0: 0.01
+      kl_beta: 0.1
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []
+
+- name: p01_reference
+  overrides:
+    learning:
+      profile: p01_reference
+      initialization: p01
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.03
+      cavity_policy: p01_floor
+      commit_policy: reject
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []

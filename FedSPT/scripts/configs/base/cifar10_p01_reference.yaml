@@ -1,0 +1,21 @@
+schema: fedspt_config_v1
+dataset:
+  name: cifar10
+  partition: legacy_cifar10
+learning:
+  profile: p01_reference
+  initialization: p01
+  kl_beta: 0.1
+  sigma0: 0.01
+  prior_sigma: 0.05
+  damping: 0.03
+  cavity_policy: p01_floor
+  commit_policy: reject
+training:
+  rounds: 200
+  keep_rounds:
+  - 20
+  - 100
+  - 200
+wireless:
+  upload_seconds: 20.0

@@ -1,0 +1,35 @@
+schema: fedspt_study_v1
+
+description: >
+  R50 confirmation of centered-prior PVI and wireless
+  learning at an intermediate full-upload-feasibility regime.
+
+base_config: ../base/cifar10_manuscript.yaml
+
+seeds: [0]
+
+methods:
+- pvi_unconstrained
+- fedspt
+- eq_fisher
+- full_equal
+
+cases:
+- name: baseline
+  overrides:
+    learning:
+      profile: manuscript
+      initialization: centered_prior
+      prior_sigma: 0.01
+      sigma0: 0.01
+      kl_beta: 1.0
+      damping: 0.01
+      cavity_policy: strict
+      commit_policy: strict
+    wireless:
+      bandwidth_hz: 8000000.0
+      upload_seconds: 20.0
+    training:
+      rounds: 50
+      checkpoint_every: 10
+      keep_rounds: []

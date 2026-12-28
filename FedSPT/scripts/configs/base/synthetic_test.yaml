@@ -1,0 +1,33 @@
+schema: fedspt_config_v1
+dataset:
+  name: mnist
+  train_size: 20
+  test_size: 10
+  clients: 2
+  partition: iid
+  synthetic: true
+model:
+  name: tiny
+learning:
+  epochs: 1
+  batch_size: 4
+  schedule_rounds: 200
+training:
+  rounds: 2
+  checkpoint_every: 1
+  keep_rounds: []
+  client_progress_every: 1
+reporting:
+  segments: 4
+wireless:
+  bandwidth_hz: 1000.0
+  upload_seconds: 0.2
+  distance_min_m: 50.0
+  distance_max_m: 100.0
+evaluation:
+  every: 1
+  mc_samples: 2
+  endpoint_mc_samples: 3
+  batch_size: 10
+  nelbo_mc_samples: 1
+  progress_every_batches: 1

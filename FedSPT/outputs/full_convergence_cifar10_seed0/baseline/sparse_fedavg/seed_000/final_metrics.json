@@ -1,0 +1,14 @@
+{
+  "endpoint": true,
+  "evaluation_wall_seconds": 0.09479847177863121,
+  "mc_samples": 0,
+  "mean_accuracy_pct": 45.94,
+  "mean_brier": 0.7368771839514205,
+  "mean_ece_pct": 19.811887718886133,
+  "mean_nll": 1.7978959892834832,
+  "predictive_accuracy_pct": 45.94,
+  "predictive_brier": 0.7368771839514205,
+  "predictive_ece_pct": 19.811887718886133,
+  "predictive_nll": 1.7978959892834832,
+  "round": 200
+}

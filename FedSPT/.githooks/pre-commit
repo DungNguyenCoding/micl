@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+ROOT=$(git rev-parse --show-toplevel)
+exec "${FEDSPT_PYTHON:-python}" "$ROOT/scripts/maintenance/check_git_files.py" --root "$ROOT"

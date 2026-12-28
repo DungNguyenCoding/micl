@@ -1,0 +1,25 @@
+schema: fedspt_study_v1
+
+description: Real CIFAR-10 R20 learning and baseline pilot,
+  manuscript profile.
+
+base_config: ../base/cifar10_manuscript.yaml
+
+seeds: [0]
+
+methods:
+- pvi_unconstrained
+- fedspt
+- eq_fisher
+- sparse_fedavg
+- full_equal
+- matched_euclidean
+- matched_random
+
+cases:
+- name: baseline
+  overrides:
+    training:
+      rounds: 20
+      checkpoint_every: 5
+      keep_rounds: []

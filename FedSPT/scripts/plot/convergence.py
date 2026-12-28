@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from _bootstrap import ROOT, argv_with_root
+from fedspt.analysis.plotting import main
+if __name__ == "__main__":
+    sys.exit(main('convergence', argv_with_root()))

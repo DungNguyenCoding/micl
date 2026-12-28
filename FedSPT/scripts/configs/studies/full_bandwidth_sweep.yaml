@@ -1,0 +1,34 @@
+schema: fedspt_study_v1
+description: 'Item 6a: bandwidth sweep under fixed total transmit power. Full seven-method
+  manuscript baseline set; large matrix, preview before launch.'
+base_config: ../base/cifar10_manuscript.yaml
+seeds:
+- 0
+- 1
+- 2
+- 3
+methods:
+- fedspt
+- eq_fisher
+- matched_euclidean
+- matched_random
+- full_equal
+- pvi_unconstrained
+- sparse_fedavg
+cases:
+- name: bandwidth_250khz
+  overrides:
+    wireless:
+      bandwidth_hz: 250000.0
+- name: bandwidth_500khz
+  overrides:
+    wireless:
+      bandwidth_hz: 500000.0
+- name: bandwidth_1000khz
+  overrides:
+    wireless:
+      bandwidth_hz: 1000000.0
+- name: bandwidth_2000khz
+  overrides:
+    wireless:
+      bandwidth_hz: 2000000.0

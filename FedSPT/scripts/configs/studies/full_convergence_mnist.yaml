@@ -1,0 +1,16 @@
+schema: fedspt_study_v1
+description: MNIST extension template, not an optimized MNIST configuration.
+base_config: ../base/mnist_manuscript.yaml
+seeds:
+- 0
+- 1
+- 2
+- 3
+methods:
+- fedspt
+- eq_fisher
+- matched_euclidean
+- matched_random
+- full_equal
+- pvi_unconstrained
+- sparse_fedavg

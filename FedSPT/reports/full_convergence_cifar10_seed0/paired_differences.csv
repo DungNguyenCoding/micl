@@ -1,0 +1,7 @@
+case,reference,comparison,seed,accuracy_difference_pp,nll_difference
+baseline,fedspt,eq_fisher,0,-0.060000000000002274,0.0020243755579725242
+baseline,fedspt,full_equal,0,13.219999999999999,-0.3212029690792968
+baseline,fedspt,matched_euclidean,0,-0.0899999999999963,-0.0003305574663725608
+baseline,fedspt,matched_random,0,0.060000000000002274,0.0014665041886983143
+baseline,fedspt,pvi_unconstrained,0,-0.240000000000002,0.0030465888609778613
+baseline,fedspt,sparse_fedavg,0,-7.509999999999998,-0.022647602291296476

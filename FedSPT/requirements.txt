@@ -1,0 +1,9 @@
+# Install only into an explicitly selected environment. Never blindly upgrade
+# the lab's working CUDA stack. See docs/RUNBOOK.md for --no-deps editable install.
+numpy>=1.24,<3
+PyYAML>=6,<7
+scipy>=1.11,<2
+matplotlib>=3.6,<4
+torch>=2.1,<3
+torchvision>=0.16,<1
+pytest>=7,<10

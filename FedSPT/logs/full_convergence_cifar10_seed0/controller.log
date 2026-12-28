@@ -1,0 +1,17 @@
+2026-12-28T05:55:09.091663+00:00 QUEUE_START study=full_convergence_cifar10_seed0 jobs=7 gpus=0,1 shared=True min_free_mib=4096
+2026-12-28T05:55:09.143836+00:00 START job=baseline__pvi_unconstrained__s000 gpu=1 pid=2069212 attempt=1
+2026-12-28T05:55:09.144946+00:00 START job=baseline__fedspt__s000 gpu=0 pid=2069213 attempt=1
+2026-12-28T07:12:44.049486+00:00 PASS job=baseline__pvi_unconstrained__s000 gpu=1
+2026-12-28T07:12:44.107166+00:00 START job=baseline__eq_fisher__s000 gpu=1 pid=2103686 attempt=1
+2026-12-28T08:37:49.948620+00:00 PASS job=baseline__eq_fisher__s000 gpu=1
+2026-12-28T08:37:50.024987+00:00 START job=baseline__sparse_fedavg__s000 gpu=1 pid=2141137 attempt=1
+2026-12-28T09:12:29.436303+00:00 PASS job=baseline__fedspt__s000 gpu=0
+2026-12-28T09:12:29.493278+00:00 START job=baseline__full_equal__s000 gpu=0 pid=2157640 attempt=1
+2026-12-28T09:13:40.488308+00:00 PASS job=baseline__sparse_fedavg__s000 gpu=1
+2026-12-28T09:13:40.565003+00:00 START job=baseline__matched_euclidean__s000 gpu=1 pid=2158151 attempt=1
+2026-12-28T10:30:48.039461+00:00 PASS job=baseline__full_equal__s000 gpu=0
+2026-12-28T10:30:48.082784+00:00 START job=baseline__matched_random__s000 gpu=0 pid=2194577 attempt=1
+2026-12-28T10:40:48.884223+00:00 PASS job=baseline__matched_euclidean__s000 gpu=1
+2026-12-28T11:54:36.217328+00:00 PASS job=baseline__matched_random__s000 gpu=0
+2026-12-28T11:54:36.335471+00:00 QUEUE_FINISHED status=COMPLETE
+2026-12-28T11:54:36.892688+00:00 EXPORT /home/micl/DungNDH/micl/FedSPT/reports/full_convergence_cifar10_seed0/local_only/full_convergence_cifar10_seed0_review_20261228T115436373827Z.zip

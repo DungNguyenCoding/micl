@@ -1,0 +1,28 @@
+schema: fedspt_study_v1
+description: 'Item 6b: Dirichlet alpha sweep; explicit new partitions, not the frozen
+  legacy partition. Two-method focused subset.'
+base_config: ../base/cifar10_manuscript.yaml
+seeds:
+- 0
+- 1
+- 2
+- 3
+methods:
+- fedspt
+- eq_fisher
+cases:
+- name: alpha_0p1
+  overrides:
+    dataset:
+      partition: dirichlet
+      alpha: 0.1
+- name: alpha_0p3
+  overrides:
+    dataset:
+      partition: dirichlet
+      alpha: 0.3
+- name: alpha_1p0
+  overrides:
+    dataset:
+      partition: dirichlet
+      alpha: 1.0

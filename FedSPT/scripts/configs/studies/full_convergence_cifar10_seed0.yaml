@@ -1,0 +1,14 @@
+schema: fedspt_study_v1
+description: 'Section VI Items 1-3: convergence, predictive uncertainty and analysis
+  validation. R200, seed 0.'
+base_config: ../base/cifar10_manuscript_centered.yaml
+seeds:
+- 0
+methods:
+- pvi_unconstrained
+- fedspt
+- eq_fisher
+- sparse_fedavg
+- full_equal
+- matched_euclidean
+- matched_random

@@ -1,0 +1,17 @@
+schema: fedspt_study_v1
+description: Proposal items 1-3 share these runs. Template; requires real-data pilot
+  review before research use.
+base_config: ../base/cifar10_manuscript.yaml
+seeds:
+- 0
+- 1
+- 2
+- 3
+methods:
+- fedspt
+- eq_fisher
+- matched_euclidean
+- matched_random
+- full_equal
+- pvi_unconstrained
+- sparse_fedavg

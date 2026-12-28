@@ -1,0 +1,2 @@
+round,mc_samples,endpoint,mean_accuracy_pct,mean_nll,mean_ece_pct,mean_brier,predictive_accuracy_pct,predictive_nll,predictive_ece_pct,predictive_brier,global_nelbo,global_nelbo_per_example,global_prior_kl,expected_training_nll_sum,nelbo_mc_samples,tempered_training_objective,evaluation_wall_seconds
+200,32,True,38.29,1.7547377422469406,12.859442571550606,0.7686897563857514,38.37,1.7737818828034884,14.06980074722785,0.7733407256058161,22494.581324009232,2.2494581324009233,4231.647958664233,18262.933365345,4,22494.581324009232,6.277208016254008

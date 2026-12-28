@@ -1,0 +1,42 @@
+# Maintained source/config/docs/tests are tracked. Generated studies use exactly
+# debug_ (temporary) or full_ (official). See docs/GIT_GUIDELINES.md.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.runtime/
+
+/data/*
+!/data/README.md
+/outputs/*
+!/outputs/README.md
+!/outputs/full_*/
+/logs/*
+!/logs/README.md
+!/logs/full_*/
+/reports/*
+!/reports/README.md
+!/reports/full_*/
+/plots/*
+!/plots/README.md
+
+# Even a full_ study does not commit model tensors or exports containing duplicates.
+**/checkpoints/
+**/local_only/
+*.pt
+*.pth
+*.ckpt
+*.tmp
+*.lock
+*.pid
+*.swp
+.DS_Store
+
+# SIZE IS NOT A GITIGNORE RULE. The local pre-commit hook validates the actual
+# staged blob bytes and rejects any file > 50,000,000 bytes.

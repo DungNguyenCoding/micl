@@ -1,0 +1,33 @@
+schema: fedspt_study_v1
+description: 'Item 4: identical fixed counts across clients; error-free transport.'
+base_config: ../base/cifar10_manuscript.yaml
+seeds:
+- 0
+- 1
+- 2
+- 3
+methods:
+- fixed_fisher
+- fixed_euclidean
+- fixed_random
+cases:
+- name: keep_005pct
+  overrides:
+    training:
+      keep_fraction: 0.05
+- name: keep_010pct
+  overrides:
+    training:
+      keep_fraction: 0.1
+- name: keep_025pct
+  overrides:
+    training:
+      keep_fraction: 0.25
+- name: keep_050pct
+  overrides:
+    training:
+      keep_fraction: 0.5
+- name: keep_100pct
+  overrides:
+    training:
+      keep_fraction: 1.0

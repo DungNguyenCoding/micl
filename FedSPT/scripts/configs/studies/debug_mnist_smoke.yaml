@@ -1,0 +1,15 @@
+schema: fedspt_study_v1
+description: Real MNIST loading/training smoke; settings not tuned.
+base_config: ../base/mnist_manuscript.yaml
+seeds:
+- 0
+methods:
+- fedspt
+- eq_fisher
+cases:
+- name: baseline
+  overrides:
+    training:
+      rounds: 2
+      checkpoint_every: 1
+      keep_rounds: []
