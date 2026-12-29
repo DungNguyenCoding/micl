@@ -1,0 +1,54 @@
+schema: fedspt_study_v1
+description: 'Section VI Item 5: adaptive/common reporting N=4,8,16,32 and exact N=d
+  reference; frozen centered prior, 8 MHz, R200 seed 0. Exact reporting is a diagnostic,
+  not a deployable radio scheme.'
+base_config: ../base/cifar10_manuscript_centered.yaml
+seeds:
+- 0
+methods:
+- fedspt
+cases:
+- name: adaptive_segments_004
+  overrides:
+    reporting:
+      mode: adaptive
+      segments: 4
+- name: adaptive_segments_008
+  overrides:
+    reporting:
+      mode: adaptive
+      segments: 8
+- name: adaptive_segments_016
+  overrides:
+    reporting:
+      mode: adaptive
+      segments: 16
+- name: adaptive_segments_032
+  overrides:
+    reporting:
+      mode: adaptive
+      segments: 32
+- name: exact_reporting
+  overrides:
+    reporting:
+      mode: exact
+- name: common_segments_004
+  overrides:
+    reporting:
+      mode: common
+      segments: 4
+- name: common_segments_008
+  overrides:
+    reporting:
+      mode: common
+      segments: 8
+- name: common_segments_016
+  overrides:
+    reporting:
+      mode: common
+      segments: 16
+- name: common_segments_032
+  overrides:
+    reporting:
+      mode: common
+      segments: 32

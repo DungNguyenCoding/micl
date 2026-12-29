@@ -1,6 +1,6 @@
 # Experiment plan mapped to Section VI
 
-Configuration files are runnable experiment descriptions, not evidence that the new profile is tuned or that full studies should be launched immediately. Verify real data/CUDA, inspect a short pilot, then approve final choices. No automatic full-study trigger exists.
+Seed0 official studies now use the frozen centered-prior profile. Earlier full_ templates in the table below are historical starting matrices, NOT approved launch configs. Use the official names and base listed after the table; no automatic full-study trigger exists.
 
 | Manuscript group | Configuration(s) | Runs | Outputs |
 |---|---|---:|---|
@@ -32,3 +32,15 @@ Use fixed endpoints, same seed sets, arithmetic means/sample SD; maintain MC8 ve
 ## Template execution
 
 Use the corresponding YAML in `scripts/configs/studies/` with queue.py. The study ID must begin debug_ or full_ and may add a date. A preview prints every output/log/dependency without launching training. Full study timing/storage is not estimated from synthetic Tiny experiments.
+
+## Official single-seed phase
+
+| Items | Official config / study name (YAML without extension) | Seed0 runs | Status |
+|---|---|---:|---|
+|1–3|full_convergence_cifar10_seed0|7|Reviewed|
+|4|full_selection_isolation_cifar10_seed0|15|Reviewed|
+|5|full_score_reporting_cifar10_seed0|9|Next|
+|6(a)|full_bandwidth_sweep_cifar10_seed0|TBD|Pending sweep design|
+|6(b)|full_heterogeneity_sweep_cifar10_seed0|TBD|Pending sweep design|
+
+Each uses R200, seed0 and the frozen profile, except its declared experimental factor. Item5 has adaptive/common N=4,8,16,32 and one exact N=d reference (d=269034, greedy LP + integer recovery, not exact integer solver). Score reports are outside modeled paper-core payload deadline, but counted in logical bytes. The exact reference sends 3,228,436 bytes/client/round under this serialization (64.56872 GB per 100-client R200 run); not a deployable equal-total-communication baseline. Include actual omitted Fisher at endpoint, and optionally pooled/mean omission, interpolation error and reporting traffic. No additional full runs before reviewing this matrix. All items must be reviewed before seeds1–3; reuse compatible seed0 evidence via companion studies and future cross-study analysis; no manifest overwrites.

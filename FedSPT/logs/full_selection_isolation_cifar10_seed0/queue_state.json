@@ -1,0 +1,147 @@
+{
+  "active": {},
+  "assigned_gpus": [
+    "0",
+    "1"
+  ],
+  "jobs": {
+    "keep_005pct__fixed_euclidean__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_005pct__fixed_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2313816,
+      "status": "COMPLETE"
+    },
+    "keep_005pct__fixed_fisher__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_005pct__fixed_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2313815,
+      "status": "COMPLETE"
+    },
+    "keep_005pct__fixed_random__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_005pct__fixed_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2352414,
+      "status": "COMPLETE"
+    },
+    "keep_010pct__fixed_euclidean__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_010pct__fixed_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2388388,
+      "status": "COMPLETE"
+    },
+    "keep_010pct__fixed_fisher__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_010pct__fixed_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2383957,
+      "status": "COMPLETE"
+    },
+    "keep_010pct__fixed_random__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_010pct__fixed_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2418657,
+      "status": "COMPLETE"
+    },
+    "keep_025pct__fixed_euclidean__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_025pct__fixed_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2459854,
+      "status": "COMPLETE"
+    },
+    "keep_025pct__fixed_fisher__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_025pct__fixed_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2451448,
+      "status": "COMPLETE"
+    },
+    "keep_025pct__fixed_random__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_025pct__fixed_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2487182,
+      "status": "COMPLETE"
+    },
+    "keep_050pct__fixed_euclidean__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_050pct__fixed_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2532366,
+      "status": "COMPLETE"
+    },
+    "keep_050pct__fixed_fisher__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_050pct__fixed_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2520235,
+      "status": "COMPLETE"
+    },
+    "keep_050pct__fixed_random__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_050pct__fixed_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2556293,
+      "status": "COMPLETE"
+    },
+    "keep_100pct__fixed_euclidean__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_100pct__fixed_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2605768,
+      "status": "COMPLETE"
+    },
+    "keep_100pct__fixed_fisher__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_100pct__fixed_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2589942,
+      "status": "COMPLETE"
+    },
+    "keep_100pct__fixed_random__s000": {
+      "attempt_log": "logs/full_selection_isolation_cifar10_seed0/attempts/keep_100pct__fixed_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2627830,
+      "status": "COMPLETE"
+    }
+  },
+  "pid": 2313804,
+  "status": "COMPLETE",
+  "updated_at": "2026-12-29T05:21:29.448668+00:00"
+}

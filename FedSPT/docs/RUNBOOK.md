@@ -164,7 +164,7 @@ Use --seeds 0 1 2 3 for a completed four-seed study; omit to select all configur
 
 ## 9. Before a main benchmark
 
-Review the real smoke and a same-profile pilot, freeze source/configs, check disk/RAM from measured checkpoints and declare complete method/seed matrix. A preview for the primary matrix is:
+For the historical primary template, a preview is shown below. Do NOT launch it as the official study: the completed seed0 studies use the frozen centered profile. See CURRENT_STATE and EXPERIMENT_PLAN for the current official queue.
 
 ```bash
 python -B scripts/experiments/queue.py \
@@ -174,22 +174,47 @@ python -B scripts/experiments/queue.py \
 
 Only add --launch after review. This contains28 new runs (7methods×4seeds), not the old16-run KL/DN2 matrix. Checkpoints from bayesfl are not loadable here. Templates do not imply tuned accuracy or a verified theorem damping bound.
 
-## Current diagnostic: fixed Gaussian prior (0.1.1)
+## 10. Checkpoint lifecycle (0.1.2)
 
-Use after the completed R20 PVI diagnosis (see CURRENT_STATE/RESULTS). Stop or finish all existing FedSPT processes before source updates. Apply the supplied 0.1.1 centered-prior patch to the hotfixed release, then verify all packaged hashes, pytest (89), documentation checks. No environment upgrade is necessary. Old 0.1.0 numerical identities cannot be resumed under the new source. Do not overwrite old studies.
+`debug_` and `full_` both use the same tensor format. During active training keep the latest two checkpoints plus explicitly pinned rounds. Pause/failure does not trigger completion cleanup. After a successful CLI worker (`scripts/experiments/run.py`, including queue workers), the helper locks the run, verifies all numerical records and actual checkpoint hashes, loads the final tensor to verify schema/round/prior identity, and prunes unpinned earlier tensors. No final deletion is automatic. Direct Python calls to train() bypass the CLI completion hook; use maintenance if needed. If postprocessing fails it logs CHECKPOINT_LIFECYCLE_WARNING to the attempt log (stdout); training results remain COMPLETE and can be verified, and maintenance can be retried. Do not treat this as a new training failure.
+
+Completed studies from older versions can be trimmed without changing source identity or numerical evidence. Before modifying storage ensure the selected study has stopped and all requested jobs are complete. Run these commands from repository root:
 
 ```bash
-cd ~/DungNDH/micl/FedSPT
-conda activate dungndh
-STUDY=debug_cifar10_prior_diagnosis_r20_20261228
-CFG=scripts/configs/studies/debug_cifar10_prior_diagnosis_r20.yaml
-DATA="$HOME/DungNDH/micl/bayesfl/data"
-# Inspect disk/RAM/VRAM; recommend at least 15 GiB free disk for this queue.
-df -h .; free -h; nvidia-smi
-python -B scripts/experiments/queue.py --config "$CFG" --study "$STUDY" --gpus 0,1 --data-root "$DATA"
-mkdir -p "logs/$STUDY"
-nohup python -B -u scripts/experiments/queue.py --config "$CFG" --study "$STUDY" --gpus 0,1 --min-free-mib 4096 --data-root "$DATA" --launch >> "logs/$STUDY/launcher.log" 2>&1 < /dev/null &
-echo $! > "logs/$STUDY/launcher.pid"
+python -B scripts/maintenance/manage_checkpoints.py --study full_selection_isolation_cifar10_seed0
+# Dry run is the default; read selected files/size first.
+python -B scripts/maintenance/manage_checkpoints.py --study full_selection_isolation_cifar10_seed0 --apply
+python -B scripts/tools/verify.py --study full_selection_isolation_cifar10_seed0 --checkpoint --require-real
 ```
 
-Monitor and export with the standard commands in Sections 5 onward, using this new STUDY. Expect four independent R20 Unconstrained-PVI jobs. At R0 global_prior_kl should be numerically zero in all four. Do not tune while these runs are active. Check the control against the old result, compare center/sigma effects, and review before main studies.
+Use the same commands for `full_convergence_cifar10_seed0`. This retains one final tensor per run (plus explicitly pinned rounds), about 0.733 GiB per CIFAR PVI run. Old inventory and latest pointer are historical; `checkpoint_retirement.json` records authorized exact paths/hashes before unlinking, then completion. Unexplained missing files are rejected. Rerunning the same mode is safe for already retired entries; maintenance refuses active/paused/failed jobs, locked studies, hash mismatches and invalid paths. The dry run may acquire/create lock files, but removes no tensors. The two official studies together have about 15.516 GiB reclaimable if their original files remain. Do not bypass disk guards.
+
+Optional irreversible removal of ALL tensors, only when trained-state reuse is no longer needed: verify completed study, export it, retain a copy of the review ZIP and use its exact path:
+
+```bash
+# Set STUDY and REVIEW_ZIP to the actual selected study and existing completed review ZIP.
+python -B scripts/maintenance/manage_checkpoints.py --study "$STUDY" --mode remove-all --review-zip "$REVIEW_ZIP"
+# Only after inspecting the dry run and explicitly approving permanent removal:
+python -B scripts/maintenance/manage_checkpoints.py --study "$STUDY" --mode remove-all --review-zip "$REVIEW_ZIP" --apply
+python -B scripts/tools/verify.py --study "$STUDY" --require-real
+```
+
+No automatic final deletion. Review ZIPs are numerical evidence, not tensor backups; save actual tensors externally first if future model use or training continuation is needed. The utility verifies the actual exported bytes against the manifest and matching current evidence before permitting final removal. It does not remove metrics, configs, source snapshots, logs, reports, or other studies. --checkpoint remains strict and fails explicitly if final tensor is missing; omit only for numerical-only verification. Queue resume skips verified completed numerical runs, even when tensors retired. CLI direct resume refuses a completed run with missing final tensor without overwriting its status. Restore the original checkpoint if resumption is required, otherwise use a fresh study. Existing one-time debug cleanup receipts remain historical; do not run the new keep-final tool against already-deleted debug tensors.
+
+## 11. Next official study (Item 5 seed 0)
+
+After lifecycle update and retrospective trimming, check `df -h .`, `free -h`, `nvidia-smi`. Use `scripts/configs/studies/full_score_reporting_cifar10_seed0.yaml`; nine jobs (4 adaptive, 4 common, exact). Same 8MHz/20s, R200/H200, centered .01 prior; all seed0. Nine final PVI tensors ~6.60 GiB, plus active workers' previous checkpoints and temporary atomic writes. Require at least 20 GiB available at launch; account for shared filesystem usage. Exact report may increase host RAM and computation, and logical control traffic is counted separately, not constrained by paper-core deadline. The full-scale exact mode has not yet been run on the real server.
+
+```bash
+STUDY=full_score_reporting_cifar10_seed0
+CFG=scripts/configs/studies/full_score_reporting_cifar10_seed0.yaml
+DATA="$HOME/DungNDH/micl/bayesfl/data"
+python -B scripts/experiments/queue.py --config "$CFG" --study "$STUDY" --gpus 0,1 --data-root "$DATA"
+# Inspect preview and resources before adding --launch as in the standard queue launch section.
+# At completion:
+python -B scripts/tools/verify.py --study "$STUDY" --checkpoint --require-real
+python -B scripts/plot/score_reporting.py --study "$STUDY" --seeds 0
+python -B scripts/analysis/summarize.py --study "$STUDY" --export
+```
+
+Upload the newest review ZIP. After review, design Item 6(a/b) rather than launching outdated sweep templates. All six seed0 items before multi-seed expansion.

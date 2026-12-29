@@ -35,3 +35,7 @@ These references establish API behavior only; the supplied manuscript and code d
 ## 0.1.1 extension
 
 Built against the exact hotfixed 0.1.0 packaged source and the reviewed server diagnosis archive. The earlier numerical source SHA-256 is `67fd373ef2e76ec130ba495997c063ddfeef1ac1e5b00b69abc1729246f7f4fc`; the extension is `3df113d699c5b46b4c3edf2cb294fd92503f36c81625b3b71b7f4ae7894e9650`. Existing results and source snapshots are unchanged. The optional prior center is sampled only from the seeded constructor, before any client updates, not fitted to data.
+
+## 0.1.2 operational lifecycle extension
+
+Based on the exact 0.1.1 packaged source verified against the Item4 review archive. Changes are outside the numerical source manifest: CLI, orchestration lifecycle, tests, docs and official configs. Numerical source SHA-256 is unchanged: `3df113d699c5b46b4c3edf2cb294fd92503f36c81625b3b71b7f4ae7894e9650`. Existing studies and checkpoints are not migrated or rewritten by the patch.

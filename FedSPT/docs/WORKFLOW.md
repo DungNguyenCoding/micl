@@ -26,4 +26,4 @@ Numerical source hashes and environment are locked for resume. Scheduler/analysi
 
 > I am continuing FedSPT development. The attached repository and review archive contain the current implementation and evidence. Read README, docs/CURRENT_STATE.md, WORKFLOW.md and QUEUE_GUIDELINES.md, then inspect relevant code/configs. Confirm implemented versus validated features and the next action before modifying source or launching a new research matrix.
 
-At handover include source ZIP/Git identity, current study names, latest controller/run statuses provided by the user, known issues, exact next commands, and the available review archive. Do not require checkpoint tensors for normal review; retain them on the server for recovery.
+At handover include source ZIP/Git identity, current study names, latest controller/run statuses provided by the user, known issues, exact next commands, and the available review archive. Do not require checkpoint tensors for normal review; retain active recovery states on the server; use the documented completed checkpoint lifecycle after verification.

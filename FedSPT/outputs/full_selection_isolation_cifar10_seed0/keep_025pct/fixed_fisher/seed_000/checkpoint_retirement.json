@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "authorized_at_utc": "2026-12-29T06:34:03.099275+00:00",
+      "checkpoint": {
+        "bytes": 786837881,
+        "path": "checkpoints/state_round_000190.pt",
+        "round": 190,
+        "sha256": "ca1c941ccdbf280206e22e9d8a6b6c13398adb0ef3b41f0a35490fca2a6f26b6"
+      },
+      "mode": "keep-final",
+      "review_zip_sha256": null
+    }
+  ],
+  "schema": "fedspt_checkpoint_retirement_v1",
+  "state": "complete"
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — checkpoint lifecycle and Item 5 (2026-12-29)
+
+Operational-only update: new orchestration/checkpoint_lifecycle.py, CLI completion hook, explicit completed-study maintenance, strict missing-checkpoint message, tests, and official frozen CIFAR-10 seed0 configs. Keeps final checkpoint after verified CLI completion (plus explicitly pinned rounds); final deletion requires explicit apply and verified review ZIP. No numerical code or checkpoint schema changes, so numerical source SHA-256 remains unchanged. Historical inventories are preserved; checkpoint_retirement.json records authorization. See RUNBOOK and CURRENT_STATE.
+
 ## 0.1.1 — fixed centered prior diagnostic (2026-12-28)
 
 Optional `centered_prior` mode keeps seeded constructor means as the fixed Gaussian prior, sets q0=p and zero sites, reconstructs natural parameters with the prior mean, uses the same prior in NELBO, and stores/checks its center identity in checkpoints. Old default and P01 profiles are unchanged. Added the four-case prior diagnosis queue, seven regression cases and updated handoff/results. This is a numerical-source change; no old checkpoint resumes under the new version. No centered-prior real-data learning validation is claimed.

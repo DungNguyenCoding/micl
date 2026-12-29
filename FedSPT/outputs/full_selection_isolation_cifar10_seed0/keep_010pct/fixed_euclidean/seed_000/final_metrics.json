@@ -1,0 +1,20 @@
+{
+  "endpoint": true,
+  "evaluation_wall_seconds": 13.038139870390296,
+  "expected_training_nll_sum": 18513.013389587402,
+  "global_nelbo": 22036.954770462675,
+  "global_nelbo_per_example": 2.2036954770462676,
+  "global_prior_kl": 3523.9413808752724,
+  "mc_samples": 32,
+  "mean_accuracy_pct": 36.76,
+  "mean_brier": 0.7760670666576936,
+  "mean_ece_pct": 11.574122742637991,
+  "mean_nll": 1.780430745093909,
+  "nelbo_mc_samples": 4,
+  "predictive_accuracy_pct": 36.63,
+  "predictive_brier": 0.7802968182854388,
+  "predictive_ece_pct": 12.55509510269039,
+  "predictive_nll": 1.7979350717886597,
+  "round": 200,
+  "tempered_training_objective": 22036.954770462675
+}

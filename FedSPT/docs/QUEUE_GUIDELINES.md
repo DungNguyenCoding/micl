@@ -27,3 +27,7 @@ Unit/algebra verification → synthetic operational queue → real two-round CUD
 ## Completion and review
 
 Require all requested runs COMPLETE at the expected horizon and successful numerical verification. Controller COMPLETE and export COMPLETE are separate. A failed export is repaired by rerunning analysis/export, never by retraining completed runs. Review ZIPs omit datasets/checkpoints and contain numerical/source identities. Intermediate exports are explicitly partial observational snapshots, not checkpoint backups.
+
+## Storage and official phase (0.1.2)
+
+Before each queue, estimate final checkpoint storage plus active previous/temporary writes, check actual disk availability and enforce the declared headroom. Use completed-only keep-final maintenance where necessary (RUNBOOK). No final tensor deletion without a separate explicit apply and verified completed review export. All seed0 full-horizon Section VI groups must be reviewed before seeds1–3 expansion. Use new official configs against the frozen centered prior, not old zero-prior/sweep templates. Preserve numerical records even if scientific results are unfavorable.

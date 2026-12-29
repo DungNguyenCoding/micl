@@ -46,7 +46,8 @@ outputs/<study>/
     │   ├── endpoint_metrics.csv
     │   └── clients/round_000001.csv.gz
     ├── latest_checkpoint.json
-    ├── checkpoint_inventory.json
+    ├── checkpoint_retirement.json  # Completed-run retirement receipt, if applicable
+    ├── checkpoint_inventory.json   # Historical inventory (not live file listing)
     ├── checkpoints/             # Local tensors, excluded from Git
     └── local_only/              # Interrupted uncommitted record fragments
 logs/<study>/
@@ -70,3 +71,5 @@ Register metadata/raw loading in datasets/registry.py; expose images/labels thro
 ## Dependency boundaries
 
 The queue controller never loads a training model on GPU. Each worker uses a single physical GPU mapped via CUDA_VISIBLE_DEVICES; internal `cuda:0` is not necessarily physical GPU 0. Authoritative sites, persistent Adam memory, ages and candidate caches live on CPU. GPU owns only the active local network/minibatch. Plot/summary modules do not import torch, torchvision or scipy.
+
+Completed CLI workers use `orchestration/checkpoint_lifecycle.py` after successful numerical execution. The lifecycle helper and maintenance CLI are outside numerical source hashing; no checkpoint schema changes. See RUNBOOK for lock, verification and explicit retirement commands.

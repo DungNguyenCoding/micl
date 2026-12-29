@@ -1,0 +1,33 @@
+2026-12-28T15:14:58.730206+00:00 QUEUE_START study=full_selection_isolation_cifar10_seed0 jobs=15 gpus=0,1 shared=True min_free_mib=4096
+2026-12-28T15:14:58.783001+00:00 START job=keep_005pct__fixed_fisher__s000 gpu=0 pid=2313815 attempt=1
+2026-12-28T15:14:58.784406+00:00 START job=keep_005pct__fixed_euclidean__s000 gpu=1 pid=2313816 attempt=1
+2026-12-28T16:35:26.200052+00:00 PASS job=keep_005pct__fixed_fisher__s000 gpu=0
+2026-12-28T16:35:26.241918+00:00 START job=keep_005pct__fixed_random__s000 gpu=0 pid=2352414 attempt=1
+2026-12-28T17:49:30.915549+00:00 PASS job=keep_005pct__fixed_random__s000 gpu=0
+2026-12-28T17:49:30.956952+00:00 START job=keep_010pct__fixed_fisher__s000 gpu=0 pid=2383957 attempt=1
+2026-12-28T17:59:54.738342+00:00 PASS job=keep_005pct__fixed_euclidean__s000 gpu=1
+2026-12-28T17:59:54.777529+00:00 START job=keep_010pct__fixed_euclidean__s000 gpu=1 pid=2388388 attempt=1
+2026-12-28T19:10:43.165480+00:00 PASS job=keep_010pct__fixed_fisher__s000 gpu=0
+2026-12-28T19:10:43.206061+00:00 START job=keep_010pct__fixed_random__s000 gpu=0 pid=2418657 attempt=1
+2026-12-28T20:27:44.703605+00:00 PASS job=keep_010pct__fixed_random__s000 gpu=0
+2026-12-28T20:27:44.746800+00:00 START job=keep_025pct__fixed_fisher__s000 gpu=0 pid=2451448 attempt=1
+2026-12-28T20:47:28.856145+00:00 PASS job=keep_010pct__fixed_euclidean__s000 gpu=1
+2026-12-28T20:47:28.894921+00:00 START job=keep_025pct__fixed_euclidean__s000 gpu=1 pid=2459854 attempt=1
+2026-12-28T21:50:59.030423+00:00 PASS job=keep_025pct__fixed_fisher__s000 gpu=0
+2026-12-28T21:50:59.073478+00:00 START job=keep_025pct__fixed_random__s000 gpu=0 pid=2487182 attempt=1
+2026-12-28T23:08:29.855634+00:00 PASS job=keep_025pct__fixed_random__s000 gpu=0
+2026-12-28T23:08:29.892329+00:00 START job=keep_050pct__fixed_fisher__s000 gpu=0 pid=2520235 attempt=1
+2026-12-28T23:36:58.591482+00:00 PASS job=keep_025pct__fixed_euclidean__s000 gpu=1
+2026-12-28T23:36:58.667805+00:00 START job=keep_050pct__fixed_euclidean__s000 gpu=1 pid=2532366 attempt=1
+2026-12-29T00:32:55.827820+00:00 PASS job=keep_050pct__fixed_fisher__s000 gpu=0
+2026-12-29T00:32:55.866398+00:00 START job=keep_050pct__fixed_random__s000 gpu=0 pid=2556293 attempt=1
+2026-12-29T01:51:55.918150+00:00 PASS job=keep_050pct__fixed_random__s000 gpu=0
+2026-12-29T01:51:55.959567+00:00 START job=keep_100pct__fixed_fisher__s000 gpu=0 pid=2589942 attempt=1
+2026-12-29T02:29:03.475819+00:00 PASS job=keep_050pct__fixed_euclidean__s000 gpu=1
+2026-12-29T02:29:03.514065+00:00 START job=keep_100pct__fixed_euclidean__s000 gpu=1 pid=2605768 attempt=1
+2026-12-29T03:18:02.837926+00:00 PASS job=keep_100pct__fixed_fisher__s000 gpu=0
+2026-12-29T03:18:02.879437+00:00 START job=keep_100pct__fixed_random__s000 gpu=0 pid=2627830 attempt=1
+2026-12-29T04:37:40.856657+00:00 PASS job=keep_100pct__fixed_random__s000 gpu=0
+2026-12-29T05:21:29.357875+00:00 PASS job=keep_100pct__fixed_euclidean__s000 gpu=1
+2026-12-29T05:21:29.452984+00:00 QUEUE_FINISHED status=COMPLETE
+2026-12-29T05:21:32.031926+00:00 EXPORT /home/micl/DungNDH/micl/FedSPT/reports/full_selection_isolation_cifar10_seed0/local_only/full_selection_isolation_cifar10_seed0_review_20261229T052129493451Z.zip
