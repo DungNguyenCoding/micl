@@ -1,0 +1,29 @@
+schema: fedspt_study_v1
+description: >
+  Section VI Item 6(a), seed 0, R200. New bandwidths 1, 4, 32 MHz.
+  Reuse the verified 8 MHz convergence study full_convergence_cifar10_seed0
+  in the combined analysis; no duplicate reference training. Fixed centered
+  prior, all seven methods, 20 s uplink, N=16 adaptive reporting.
+base_config: ../base/cifar10_manuscript_centered.yaml
+seeds: [0]
+methods:
+- pvi_unconstrained
+- fedspt
+- eq_fisher
+- sparse_fedavg
+- full_equal
+- matched_euclidean
+- matched_random
+cases:
+- name: bandwidth_01mhz
+  overrides:
+    wireless:
+      bandwidth_hz: 1000000.0
+- name: bandwidth_04mhz
+  overrides:
+    wireless:
+      bandwidth_hz: 4000000.0
+- name: bandwidth_32mhz
+  overrides:
+    wireless:
+      bandwidth_hz: 32000000.0

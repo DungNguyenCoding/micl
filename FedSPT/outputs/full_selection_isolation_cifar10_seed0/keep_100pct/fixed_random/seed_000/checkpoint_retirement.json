@@ -10,6 +10,17 @@
       },
       "mode": "keep-final",
       "review_zip_sha256": null
+    },
+    {
+      "authorized_at_utc": "2026-12-31T12:57:21.895595+00:00",
+      "checkpoint": {
+        "bytes": 786844473,
+        "path": "checkpoints/state_round_000200.pt",
+        "round": 200,
+        "sha256": "8cce859300e9c8b2d6cc8957825e36d69c1c12af6330166bc7937f710a412742"
+      },
+      "mode": "remove-all",
+      "review_zip_sha256": "f9f974e58233302d79a6f1a5710acf03987640c0a0389a3f9ea0b4368390456d"
     }
   ],
   "schema": "fedspt_checkpoint_retirement_v1",

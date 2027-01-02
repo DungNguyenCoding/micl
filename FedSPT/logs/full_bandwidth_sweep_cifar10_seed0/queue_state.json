@@ -1,0 +1,201 @@
+{
+  "active": {},
+  "assigned_gpus": [
+    "0",
+    "1"
+  ],
+  "jobs": {
+    "bandwidth_01mhz__eq_fisher__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__eq_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3193284,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__fedspt__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3155262,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__full_equal__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__full_equal__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3248734,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__matched_euclidean__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__matched_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3275723,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__matched_random__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__matched_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3281984,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__pvi_unconstrained__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__pvi_unconstrained__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3155261,
+      "status": "COMPLETE"
+    },
+    "bandwidth_01mhz__sparse_fedavg__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_01mhz__sparse_fedavg__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3235620,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__eq_fisher__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__eq_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3351102,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__fedspt__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3350633,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__full_equal__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__full_equal__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3410843,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__matched_euclidean__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__matched_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3468986,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__matched_random__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__matched_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3481834,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__pvi_unconstrained__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__pvi_unconstrained__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3316859,
+      "status": "COMPLETE"
+    },
+    "bandwidth_04mhz__sparse_fedavg__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_04mhz__sparse_fedavg__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3395097,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__eq_fisher__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__eq_fisher__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3539766,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__fedspt__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3517012,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__full_equal__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__full_equal__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3604952,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__matched_euclidean__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__matched_euclidean__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3610748,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__matched_random__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__matched_random__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3638921,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__pvi_unconstrained__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__pvi_unconstrained__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3444196,
+      "status": "COMPLETE"
+    },
+    "bandwidth_32mhz__sparse_fedavg__s000": {
+      "attempt_log": "logs/full_bandwidth_sweep_cifar10_seed0/attempts/bandwidth_32mhz__sparse_fedavg__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3589650,
+      "status": "COMPLETE"
+    }
+  },
+  "pid": 3155254,
+  "status": "COMPLETE",
+  "updated_at": "2026-12-30T19:03:42.799146+00:00"
+}

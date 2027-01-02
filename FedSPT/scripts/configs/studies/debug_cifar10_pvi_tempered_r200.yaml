@@ -1,0 +1,52 @@
+schema: fedspt_study_v1
+
+description: >
+  Bounded R200 seed-0 tempered PVI diagnosis.
+  Test beta=.05 with centered prior and strict
+  P01-style initialization at beta=.1.
+  Diagnostic configurations only.
+
+base_config: ../base/cifar10_manuscript_centered.yaml
+
+seeds: [0]
+
+methods: [pvi_unconstrained]
+
+cases:
+- name: centered_beta005_rho001
+  overrides:
+    learning:
+      profile: custom
+      kl_beta: 0.05
+      damping: 0.01
+
+- name: centered_beta005_rho003
+  overrides:
+    learning:
+      profile: custom
+      kl_beta: 0.05
+      damping: 0.03
+
+- name: p01_init_strict_beta01_rho001
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      prior_sigma: 0.05
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.01
+      cavity_policy: strict
+      commit_policy: strict
+
+- name: p01_init_strict_beta01_rho003
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      prior_sigma: 0.05
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.03
+      cavity_policy: strict
+      commit_policy: strict

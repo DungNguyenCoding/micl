@@ -1,0 +1,39 @@
+schema: fedspt_study_v1
+description: 'R200 seed-0 dense PVI diagnosis. Cross beta and damping at fixed centered
+  prior sigma=.01, with the existing strict manuscript run as the fourth factorial
+  cell. Separately test two wider priors with beta=1 and damping=.01. Custom cases
+  are diagnostic only.
+
+  '
+base_config: ../base/cifar10_manuscript_centered.yaml
+seeds:
+- 0
+methods:
+- pvi_unconstrained
+cases:
+- name: centered_sigma002
+  overrides:
+    learning:
+      prior_sigma: 0.02
+      sigma0: 0.02
+- name: centered_sigma005
+  overrides:
+    learning:
+      prior_sigma: 0.05
+      sigma0: 0.05
+- name: centered_weaker_kl
+  overrides:
+    learning:
+      profile: custom
+      kl_beta: 0.1
+- name: centered_larger_damping
+  overrides:
+    learning:
+      profile: custom
+      damping: 0.03
+- name: centered_weaker_kl_larger_damping
+  overrides:
+    learning:
+      profile: custom
+      kl_beta: 0.1
+      damping: 0.03

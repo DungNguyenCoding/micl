@@ -1,0 +1,9 @@
+{
+  "completed_rounds": 200,
+  "finished_at": "2026-12-30T06:33:39.172127+00:00",
+  "invocation_wall_seconds": 4776.476791745983,
+  "last_durable_round": 200,
+  "requested_rounds": 200,
+  "status": "COMPLETE",
+  "synthetic": false
+}

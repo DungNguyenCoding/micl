@@ -1,0 +1,7 @@
+{
+  "client_records": 20000,
+  "rounds": 200,
+  "status": "PASS",
+  "synthetic": false,
+  "total_logical_bytes": 6280205640
+}

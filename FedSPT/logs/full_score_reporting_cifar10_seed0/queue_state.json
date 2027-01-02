@@ -1,0 +1,93 @@
+{
+  "active": {},
+  "assigned_gpus": [
+    "0",
+    "1"
+  ],
+  "jobs": {
+    "adaptive_segments_004__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/adaptive_segments_004__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2714131,
+      "status": "COMPLETE"
+    },
+    "adaptive_segments_008__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/adaptive_segments_008__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2714132,
+      "status": "COMPLETE"
+    },
+    "adaptive_segments_016__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/adaptive_segments_016__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2781217,
+      "status": "COMPLETE"
+    },
+    "adaptive_segments_032__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/adaptive_segments_032__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2821282,
+      "status": "COMPLETE"
+    },
+    "common_segments_004__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/common_segments_004__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2919072,
+      "status": "COMPLETE"
+    },
+    "common_segments_008__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/common_segments_008__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2941283,
+      "status": "COMPLETE"
+    },
+    "common_segments_016__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/common_segments_016__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2982538,
+      "status": "COMPLETE"
+    },
+    "common_segments_032__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/common_segments_032__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "1",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 3044535,
+      "status": "COMPLETE"
+    },
+    "exact_reporting__fedspt__s000": {
+      "attempt_log": "logs/full_score_reporting_cifar10_seed0/attempts/exact_reporting__fedspt__s000__attempt_001.log",
+      "attempts": 1,
+      "gpu": "0",
+      "last_exit_code": 0,
+      "oom_failures": 0,
+      "pid": 2853780,
+      "status": "COMPLETE"
+    }
+  },
+  "pid": 2714109,
+  "status": "COMPLETE",
+  "updated_at": "2026-12-29T23:06:49.993960+00:00"
+}

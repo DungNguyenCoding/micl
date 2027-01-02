@@ -1,0 +1,791 @@
+{
+  "configuration_sha256": "84a4461183351f3f57e82e61c6b1b223566d8a333e0b7b543608ccbdcd352636",
+  "description": "Section VI Item 5: adaptive/common reporting N=4,8,16,32 and exact N=d reference; frozen centered prior, 8 MHz, R200 seed 0. Exact reporting is a diagnostic, not a deployable radio scheme.",
+  "jobs": [
+    {
+      "case": "adaptive_segments_004",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "adaptive",
+          "relative_tolerance": 1e-07,
+          "segments": 4
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "adaptive_segments_004__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/adaptive_segments_004/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/adaptive_segments_004/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "adaptive_segments_008",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "adaptive",
+          "relative_tolerance": 1e-07,
+          "segments": 8
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "adaptive_segments_008__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/adaptive_segments_008/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/adaptive_segments_008/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "adaptive_segments_016",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "adaptive",
+          "relative_tolerance": 1e-07,
+          "segments": 16
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "adaptive_segments_016__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/adaptive_segments_016/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/adaptive_segments_016/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "adaptive_segments_032",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "adaptive",
+          "relative_tolerance": 1e-07,
+          "segments": 32
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "adaptive_segments_032__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/adaptive_segments_032/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/adaptive_segments_032/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "exact_reporting",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "exact",
+          "relative_tolerance": 1e-07,
+          "segments": 16
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "exact_reporting__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/exact_reporting/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/exact_reporting/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "common_segments_004",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "common",
+          "relative_tolerance": 1e-07,
+          "segments": 4
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "common_segments_004__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/common_segments_004/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/common_segments_004/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "common_segments_008",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "common",
+          "relative_tolerance": 1e-07,
+          "segments": 8
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "common_segments_008__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/common_segments_008/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/common_segments_008/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "common_segments_016",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "common",
+          "relative_tolerance": 1e-07,
+          "segments": 16
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "common_segments_016__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/common_segments_016/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/common_segments_016/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    },
+    {
+      "case": "common_segments_032",
+      "config": {
+        "allocation": {
+          "exact_max_variables": 10000,
+          "exact_time_limit": 30.0,
+          "mip_relative_gap": 1e-08,
+          "solver": "greedy_lp"
+        },
+        "dataset": {
+          "alpha": 0.1,
+          "clients": 100,
+          "min_client_samples": 2,
+          "name": "cifar10",
+          "partition": "legacy_cifar10",
+          "partition_seed": 0,
+          "subset_seed": 0,
+          "synthetic": false,
+          "test_size": 10000,
+          "train_size": 10000
+        },
+        "evaluation": {
+          "batch_size": 256,
+          "endpoint_mc_samples": 32,
+          "every": 10,
+          "mc_samples": 8,
+          "nelbo": true,
+          "nelbo_mc_samples": 4,
+          "progress_every_batches": 10
+        },
+        "learning": {
+          "batch_size": 32,
+          "cavity_policy": "strict",
+          "commit_policy": "strict",
+          "damping": 0.01,
+          "epochs": 2,
+          "fedavg_weight_decay": 0.0005,
+          "initialization": "centered_prior",
+          "kl_beta": 1.0,
+          "lr_min_fraction": 0.01,
+          "momentum": 0.9,
+          "mu_lr": 0.08,
+          "precision_floor": 1e-08,
+          "prior_sigma": 0.01,
+          "profile": "manuscript",
+          "rho_lr": 0.001,
+          "schedule_rounds": 200,
+          "sigma0": 0.01
+        },
+        "model": {
+          "initialization_order": "legacy",
+          "name": "resnet20"
+        },
+        "reporting": {
+          "mode": "common",
+          "relative_tolerance": 1e-07,
+          "segments": 32
+        },
+        "schema": "fedspt_config_v1",
+        "training": {
+          "checkpoint_every": 10,
+          "client_progress_every": 10,
+          "keep_fraction": 0.25,
+          "keep_rounds": [],
+          "rounds": 200
+        },
+        "wireless": {
+          "bandwidth_hz": 8000000.0,
+          "distance_max_m": 200.0,
+          "distance_min_m": 50.0,
+          "fading": "rayleigh",
+          "noise_w_hz": 1e-17,
+          "path_loss_exponent": 3.5,
+          "payload_mode": "paper_core",
+          "power_w": 0.01,
+          "seed": 20261228,
+          "upload_seconds": 20.0
+        }
+      },
+      "dependencies": [],
+      "id": "common_segments_032__fedspt__s000",
+      "log": "logs/full_score_reporting_cifar10_seed0/common_segments_032/fedspt/seed_000.log",
+      "method": "fedspt",
+      "output": "outputs/full_score_reporting_cifar10_seed0/common_segments_032/fedspt/seed_000",
+      "reference": null,
+      "seed": 0
+    }
+  ],
+  "schema": "fedspt_study_manifest_v1",
+  "study": "full_score_reporting_cifar10_seed0"
+}

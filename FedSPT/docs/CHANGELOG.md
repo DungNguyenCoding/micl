@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation milestone — 2027-01-02 (numerical release unchanged)
+
+Consolidate completed original-profile Items 5/6(a), dense PVI and wireless diagnostics, held-out results, provisional Candidate L decision, next research gates and collaboration preferences. Add conditional mathematical review including a proposed sharper Appendix A proof. No numerical code, configuration, manuscript PDF, checkpoint or historical study change. No certification of the empirical damping.
+
 ## 0.1.2 — checkpoint lifecycle and Item 5 (2026-12-29)
 
 Operational-only update: new orchestration/checkpoint_lifecycle.py, CLI completion hook, explicit completed-study maintenance, strict missing-checkpoint message, tests, and official frozen CIFAR-10 seed0 configs. Keeps final checkpoint after verified CLI completion (plus explicitly pinned rounds); final deletion requires explicit apply and verified review ZIP. No numerical code or checkpoint schema changes, so numerical source SHA-256 remains unchanged. Historical inventories are preserved; checkpoint_retirement.json records authorization. See RUNBOOK and CURRENT_STATE.

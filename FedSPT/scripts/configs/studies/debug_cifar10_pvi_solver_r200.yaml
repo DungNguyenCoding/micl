@@ -1,0 +1,29 @@
+schema: fedspt_study_v1
+
+description: >
+  Controlled local-solver sensitivity at beta=1, centered
+  prior sigma=.01, zero sites and damping=.01.
+  Seed 0, R200.
+
+base_config: ../base/cifar10_manuscript_centered.yaml
+
+seeds: [0]
+
+methods: [pvi_unconstrained]
+
+cases:
+- name: lower_mu_lr
+  overrides:
+    learning:
+      mu_lr: 0.02
+
+- name: more_local_epochs
+  overrides:
+    learning:
+      epochs: 5
+
+- name: lower_mu_lr_more_epochs
+  overrides:
+    learning:
+      mu_lr: 0.02
+      epochs: 5

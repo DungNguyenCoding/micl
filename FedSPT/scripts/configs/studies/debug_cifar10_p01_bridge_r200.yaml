@@ -1,0 +1,28 @@
+schema: fedspt_study_v1
+
+description: >
+  R200 seed-0 dense P01 engineering bridge in FedSPT.
+  Diagnostic only, not strict manuscript profile.
+
+base_config: ../base/cifar10_manuscript_centered.yaml
+
+seeds: [0]
+
+methods: [pvi_unconstrained]
+
+cases:
+- name: p01_reference
+  overrides:
+    learning:
+      profile: p01_reference
+      initialization: p01
+      prior_sigma: 0.05
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.03
+      cavity_policy: p01_floor
+      commit_policy: reject
+    training:
+      rounds: 200
+      checkpoint_every: 10
+      keep_rounds: []

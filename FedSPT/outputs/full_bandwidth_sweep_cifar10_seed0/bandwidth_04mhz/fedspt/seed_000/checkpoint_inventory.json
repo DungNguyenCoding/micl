@@ -1,0 +1,14 @@
+[
+  {
+    "bytes": 786848953,
+    "path": "checkpoints/state_round_000190.pt",
+    "round": 190,
+    "sha256": "61d4dcd62ba370cb30b81dafcb7aecfe9f3b76eade4e8725ea4372fd97413572"
+  },
+  {
+    "bytes": 786856057,
+    "path": "checkpoints/state_round_000200.pt",
+    "round": 200,
+    "sha256": "f1168a0a20ca1339c4fbb745cf95f1296d010292997fbf340a1312b60981dc87"
+  }
+]

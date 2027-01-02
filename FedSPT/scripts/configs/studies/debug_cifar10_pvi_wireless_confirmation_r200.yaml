@@ -1,0 +1,38 @@
+schema: fedspt_study_v1
+
+description: >
+  R200 seed-0 wireless confirmation of the strict P01-style tempered
+  candidate L. Compare FedSPT and equal-bandwidth Fisher selection at
+  1 and 8 MHz. Diagnostic only; theoretical damping is not certified.
+
+base_config: ../base/cifar10_manuscript_centered.yaml
+seeds: [0]
+methods: [fedspt, eq_fisher]
+
+cases:
+- name: bandwidth_01mhz
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      prior_sigma: 0.05
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.03
+      cavity_policy: strict
+      commit_policy: strict
+    wireless:
+      bandwidth_hz: 1000000.0
+- name: bandwidth_08mhz
+  overrides:
+    learning:
+      profile: custom
+      initialization: p01
+      prior_sigma: 0.05
+      sigma0: 0.01
+      kl_beta: 0.1
+      damping: 0.03
+      cavity_policy: strict
+      commit_policy: strict
+    wireless:
+      bandwidth_hz: 8000000.0

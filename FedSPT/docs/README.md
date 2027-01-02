@@ -12,6 +12,7 @@ The repository, not a conversation transcript, is the durable project handoff. S
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries, paths and extensions |
 | [CODING_CONVENTIONS.md](CODING_CONVENTIONS.md) | Numerical, naming and development conventions |
 | [MATHEMATICAL_FORMULATION.md](MATHEMATICAL_FORMULATION.md) | Implemented scientific definitions |
+| [MATHEMATICAL_REVIEW_20270102.md](MATHEMATICAL_REVIEW_20270102.md) | Conditional tempered extension and unresolved theory coverage |
 | [PAPER_MAPPING.md](PAPER_MAPPING.md) | Manuscript equations → source → tests |
 | [METHODS.md](METHODS.md) | Methods, references and matched-count semantics |
 | [SIMULATION_SPECIFICATION.md](SIMULATION_SPECIFICATION.md) | Profiles, values, data and evaluation policies |

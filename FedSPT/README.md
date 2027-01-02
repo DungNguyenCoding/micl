@@ -50,6 +50,7 @@ plots/convergence/full_convergence_cifar10/
 
 `debug_` means temporary verification/tuning; `full_` means official research evidence, not necessarily an already completed benchmark. Only eligible `full_` results of at most **50,000,000 bytes each** may be committed. Checkpoints, downloaded data, temporary artifacts and generated plots remain local. See [Git policy](docs/GIT_GUIDELINES.md).
 
+
 ## Validation status
 
-Real CIFAR-10 smoke, restart, diagnostic sequence and R50 centered-prior pilot are reviewed. Official Items 1–3 and Item 4 seed0 R200 are complete. Item 5 is next; use the frozen centered profile, not historical templates. [Current state](docs/CURRENT_STATE.md) and [results](docs/RESULTS.md) explain the evidence and limitations. Version 0.1.2 adds operational checkpoint lifecycle maintenance; numerical source identity remains unchanged from 0.1.1. See [runbook](docs/RUNBOOK.md) for retention and actual commands, [validation](docs/VALIDATION.md) for checks, [profiles](docs/SIMULATION_SPECIFICATION.md) and [provenance](PROVENANCE.md).
+Original-profile CIFAR-10 Items 1–5 and 6(a), seed0 R200, are complete. Dense PVI tuning and strict P01-style Candidate L wireless confirmation at 1/8 MHz, including held-out evaluation, are complete as diagnostics. Candidate L is provisionally selected; official improved-profile simulations and Item 6(b) are on hold until the mathematical, baseline and reporting gates are reviewed. See [current state](docs/CURRENT_STATE.md), [results](docs/RESULTS.md), [mathematical review](docs/MATHEMATICAL_REVIEW_20270102.md) and [runbook](docs/RUNBOOK.md). Numerical release 0.1.2 remains unchanged; documentation milestone 2027-01-02. Historical setup commands are not next actions.

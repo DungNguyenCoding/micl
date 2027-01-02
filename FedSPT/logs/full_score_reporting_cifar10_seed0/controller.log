@@ -1,0 +1,21 @@
+2026-12-29T06:38:07.661749+00:00 QUEUE_START study=full_score_reporting_cifar10_seed0 jobs=9 gpus=0,1 shared=True min_free_mib=4096
+2026-12-29T06:38:07.715192+00:00 START job=adaptive_segments_004__fedspt__s000 gpu=0 pid=2714131 attempt=1
+2026-12-29T06:38:07.716216+00:00 START job=adaptive_segments_008__fedspt__s000 gpu=1 pid=2714132 attempt=1
+2026-12-29T09:11:37.306111+00:00 PASS job=adaptive_segments_004__fedspt__s000 gpu=0
+2026-12-29T09:11:37.349345+00:00 START job=adaptive_segments_016__fedspt__s000 gpu=0 pid=2781217 attempt=1
+2026-12-29T10:44:59.184978+00:00 PASS job=adaptive_segments_008__fedspt__s000 gpu=1
+2026-12-29T10:44:59.261107+00:00 START job=adaptive_segments_032__fedspt__s000 gpu=1 pid=2821282 attempt=1
+2026-12-29T12:00:49.183098+00:00 PASS job=adaptive_segments_016__fedspt__s000 gpu=0
+2026-12-29T12:00:49.236620+00:00 START job=exact_reporting__fedspt__s000 gpu=0 pid=2853780 attempt=1
+2026-12-29T14:31:27.479138+00:00 PASS job=exact_reporting__fedspt__s000 gpu=0
+2026-12-29T14:31:27.516459+00:00 START job=common_segments_004__fedspt__s000 gpu=0 pid=2919072 attempt=1
+2026-12-29T15:22:50.321685+00:00 PASS job=adaptive_segments_032__fedspt__s000 gpu=1
+2026-12-29T15:22:50.398287+00:00 START job=common_segments_008__fedspt__s000 gpu=1 pid=2941283 attempt=1
+2026-12-29T16:56:02.486981+00:00 PASS job=common_segments_004__fedspt__s000 gpu=0
+2026-12-29T16:56:02.526178+00:00 START job=common_segments_016__fedspt__s000 gpu=0 pid=2982538 attempt=1
+2026-12-29T19:18:34.813638+00:00 PASS job=common_segments_008__fedspt__s000 gpu=1
+2026-12-29T19:18:34.865070+00:00 START job=common_segments_032__fedspt__s000 gpu=1 pid=3044535 attempt=1
+2026-12-29T19:21:28.229416+00:00 PASS job=common_segments_016__fedspt__s000 gpu=0
+2026-12-29T23:06:49.897481+00:00 PASS job=common_segments_032__fedspt__s000 gpu=1
+2026-12-29T23:06:50.001495+00:00 QUEUE_FINISHED status=COMPLETE
+2026-12-29T23:06:51.373784+00:00 EXPORT /home/micl/DungNDH/micl/FedSPT/reports/full_score_reporting_cifar10_seed0/local_only/full_score_reporting_cifar10_seed0_review_20261229T230650038128Z.zip
